@@ -20,6 +20,18 @@ export class ErrorPago extends Error {
   }
 }
 
+// El snapshot del pago se consulta SIN sesión (solo con el pagoId, para que el
+// invitado vea su estado al volver del checkout). Por eso no exponemos el correo
+// entero: se enmascara dejando la inicial y el dominio ('juan@gmail.com' ->
+// 'j***@gmail.com'), suficiente para que el comprador lo reconozca.
+export function enmascararEmail(email) {
+  if (typeof email !== 'string' || !email.includes('@')) return null
+  const [usuario, dominio] = email.split('@')
+  if (!usuario || !dominio) return null
+  const oculto = '*'.repeat(Math.max(usuario.length - 1, 1))
+  return `${usuario.slice(0, 1)}${oculto}@${dominio}`
+}
+
 // La pasarela por defecto es la falsa hasta enchufar Mercado Pago (CP4). El
 // proveedor real se seleccionará por entorno, igual que el transporte de correo.
 export function crearServicioPagos({
@@ -110,7 +122,14 @@ export function crearServicioPagos({
     },
 
     async obtenerEstadoParaCheckout(pagoId) {
-      return repositorio.obtenerEstadoParaCheckout(pagoId)
+      const snapshot = await repositorio.obtenerEstadoParaCheckout(pagoId)
+      if (!snapshot) return null
+      if (!snapshot.pedido) return snapshot
+      // Minimiza la PII del snapshot público: el correo va enmascarado.
+      return {
+        ...snapshot,
+        pedido: { ...snapshot.pedido, contactoEmail: enmascararEmail(snapshot.pedido.contactoEmail) },
+      }
     },
 
     // Procesa una notificación del proveedor (webhook). Traduce el payload a

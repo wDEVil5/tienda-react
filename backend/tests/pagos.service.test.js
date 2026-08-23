@@ -116,6 +116,38 @@ test('obtenerEstadoParaCheckout delega el snapshot del pago al repositorio', asy
   assert.deepEqual(resultado, { id: 'pago-1', estado: 'PENDIENTE' })
 })
 
+test('obtenerEstadoParaCheckout enmascara el correo del cliente en el snapshot público', async () => {
+  const servicio = crearServicioPagos({
+    repositorio: {
+      async obtenerEstadoParaCheckout(pagoId) {
+        return {
+          id: pagoId,
+          estado: 'APROBADO',
+          proveedor: 'fake',
+          pedido: {
+            id: 'ped-1',
+            numero: 42,
+            estado: 'PREPARANDO',
+            modalidad: 'DESPACHO',
+            contactoEmail: 'juan@gmail.com',
+            dirComuna: 'Providencia',
+            total: 12990,
+          },
+        }
+      },
+    },
+    pasarela: crearPasarelaFalsa(),
+  })
+
+  const resultado = await servicio.obtenerEstadoParaCheckout('pago-1')
+
+  // El correo nunca se expone entero en este endpoint sin sesión.
+  assert.equal(resultado.pedido.contactoEmail, 'j***@gmail.com')
+  // El resto del snapshot se mantiene intacto (la comuna es un dato grueso).
+  assert.equal(resultado.pedido.dirComuna, 'Providencia')
+  assert.equal(resultado.pedido.total, 12990)
+})
+
 // --- Webhook: procesarNotificacion ---
 
 function crearPasarelaWebhook(interpretacion) {

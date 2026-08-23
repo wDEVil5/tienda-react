@@ -101,6 +101,22 @@ Banners, **Reseñas** (moderación) y Equipo. Control por rol (`ADMIN` / `OPERAD
 - Correo transaccional con plantillas HTML (confirmación, cambio de estado,
   recuperación, boletín, reposición de stock).
 
+### 🔒 Seguridad
+- **Autenticación:** contraseñas con Argon2id; sesiones con token hasheado en cookie
+  `httpOnly` (`Secure` + `SameSite` en producción); login con Google verificando la
+  **audiencia** del ID token en el servidor.
+- **Autorización:** la identidad sale **siempre de la sesión** (nunca del cuerpo de la
+  petición); el acceso a datos se acota por dueño (sin IDOR) y el panel va por rol
+  (`ADMIN`/`OPERADOR`).
+- **Entrada validada** con Zod en modo estricto (bloquea *mass assignment*) y **rate
+  limit** por IP —con cuotas separadas— en login, registro y login con Google.
+- **Cabeceras de seguridad** con Helmet (HSTS, `nosniff`, `Referrer-Policy: no-referrer`),
+  **CORS** restringido a un origen y **PII minimizada** en endpoints sin sesión (p. ej. el
+  correo va enmascarado en el estado de pago).
+- **Base de datos** con RLS *deny-all* en Supabase: solo el backend accede como dueño.
+- Revisión **whitebox** siguiendo el **OWASP API Security Top 10** (2026-08), con los
+  hallazgos accionables corregidos.
+
 ## 🏗️ Arquitectura
 
 Frontend y `backend/` son aplicaciones separadas en el mismo repo. La API es un

@@ -27,3 +27,4 @@ backend/BACKEND.md
 *.njsproj
 *.sln
 *.sw?
+.claude/

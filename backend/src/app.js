@@ -1,5 +1,6 @@
 import cors from 'cors'
 import express from 'express'
+import helmet from 'helmet'
 import categoriasRouter from './modules/categorias/categorias.routes.js'
 import marcasRouter from './modules/marcas/marcas.routes.js'
 import productosRouter from './modules/productos/productos.routes.js'
@@ -33,6 +34,19 @@ const app = express()
 if (process.env.NODE_ENV === 'production') {
   app.set('trust proxy', 1)
 }
+
+// Cabeceras de seguridad (HSTS, nosniff, X-Frame-Options, etc.). Dos ajustes a
+// la medida de esta API JSON servida en un origen distinto al frontend:
+//  - referrerPolicy 'no-referrer': el navegador nunca manda la URL de retorno del
+//    pago (que lleva el pagoId) a terceros vía la cabecera Referer.
+//  - crossOriginResourcePolicy 'cross-origin': el default 'same-origin' bloquearía
+//    que el frontend (otro origen) lea las respuestas; CORS ya restringe quién puede.
+app.use(
+  helmet({
+    referrerPolicy: { policy: 'no-referrer' },
+    crossOriginResourcePolicy: { policy: 'cross-origin' },
+  }),
+)
 
 const frontendOrigin = process.env.FRONTEND_ORIGIN || 'http://localhost:5173'
 

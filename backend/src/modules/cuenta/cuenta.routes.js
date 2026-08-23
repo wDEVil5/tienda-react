@@ -50,12 +50,18 @@ export function crearRouterCuenta(
     obtenerEstadoSuscripcion,
     establecerSuscripcion,
   },
-  { limitarLogin = crearLimitadorIntentosLogin() } = {},
+  {
+    limitarLogin = crearLimitadorIntentosLogin(),
+    // Presupuestos por IP independientes: el registro y el login con Google no
+    // deben gastar el cupo del login por contraseña (ni entre sí).
+    limitarRegistro = crearLimitadorIntentosLogin(),
+    limitarGoogle = crearLimitadorIntentosLogin(),
+  } = {},
 ) {
   const cuentaRouter = Router()
   const requerirCliente = crearRequerirCliente(servicio)
 
-  cuentaRouter.post('/registro', async (request, response, next) => {
+  cuentaRouter.post('/registro', limitarRegistro, async (request, response, next) => {
     const validacion = validarRegistroCliente(request.body)
     if (!validacion.success) {
       return response.status(422).json({
@@ -120,7 +126,7 @@ export function crearRouterCuenta(
 
   // Login con Google: recibe el ID token del frontend y desemboca en la misma
   // cookie de sesión que el login por contraseña. Sin sesión previa requerida.
-  cuentaRouter.post('/google', async (request, response, next) => {
+  cuentaRouter.post('/google', limitarGoogle, async (request, response, next) => {
     const idToken = typeof request.body?.idToken === 'string' ? request.body.idToken : ''
     if (!idToken) {
       return response.status(400).json({

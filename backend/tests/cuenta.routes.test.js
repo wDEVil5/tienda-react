@@ -4,15 +4,23 @@ import express from 'express'
 import request from 'supertest'
 import { crearRouterCuenta } from '../src/modules/cuenta/cuenta.routes.js'
 import { ErrorCuenta } from '../src/modules/cuenta/cuenta.service.js'
+import { crearLimitadorIntentosLogin } from '../src/modules/auth/limite-intentos.js'
 
-// Router de cuenta con servicio falso y el limitador desactivado, para probar la
-// ruta (validación, cookies, códigos) sin base de datos ni rate-limit.
-function crearApp(servicio) {
+const pasar = (_request, _response, next) => next()
+
+// Router de cuenta con servicio falso y los limitadores desactivados, para probar
+// la ruta (validación, cookies, códigos) sin base de datos ni rate-limit.
+function crearApp(servicio, limitadores = {}) {
   const app = express()
   app.use(express.json())
   app.use(
     '/api/cuenta',
-    crearRouterCuenta(servicio, { limitarLogin: (_request, _response, next) => next() }),
+    crearRouterCuenta(servicio, {
+      limitarLogin: pasar,
+      limitarRegistro: pasar,
+      limitarGoogle: pasar,
+      ...limitadores,
+    }),
   )
   return app
 }
@@ -31,6 +39,28 @@ test('POST /registro crea la cuenta y setea la cookie de cliente', async () => {
   assert.equal(response.status, 201)
   assert.equal(response.body.data.cliente.email, 'w@c.cl')
   assert.match(response.headers['set-cookie'][0], /sesion_cliente=tok/)
+})
+
+test('POST /registro corta con 429 tras superar el límite de intentos por IP', async () => {
+  const app = crearApp(
+    {
+      async registrar() {
+        return { token: 'tok', expiraEn: new Date(), cliente: { id: 'c1', email: 'w@c.cl' } }
+      },
+    },
+    { limitarRegistro: crearLimitadorIntentosLogin({ maxIntentos: 2 }) },
+  )
+
+  const enviar = () =>
+    request(app)
+      .post('/api/cuenta/registro')
+      .send({ nombre: 'Wilnes', email: 'w@c.cl', contrasena: 'Cliente2026!' })
+
+  assert.equal((await enviar()).status, 201)
+  assert.equal((await enviar()).status, 201)
+  const tercero = await enviar()
+  assert.equal(tercero.status, 429)
+  assert.equal(tercero.body.error.code, 'TOO_MANY_LOGIN_ATTEMPTS')
 })
 
 test('POST /registro responde 422 ante datos inválidos', async () => {

@@ -200,9 +200,11 @@ cd backend && npm test                      # backend
 
 ## 🗺️ Próximos pasos
 
-1. Dominio propio para unificar front y API bajo el mismo origen (resuelve las
+1. **CI/CD con seguridad automatizada:** SAST y análisis de dependencias (SCA) en el
+   pipeline, continuando la revisión OWASP API hecha a mano.
+2. Dominio propio para unificar front y API bajo el mismo origen (resuelve las
    cookies cross-site en Safari).
-2. App móvil con React Native / Expo (fase posterior del roadmap).
+3. App móvil con React Native / Expo (fase posterior del roadmap).
 
 El alcance y las decisiones de producto se mantienen en PRD (product required document).
 

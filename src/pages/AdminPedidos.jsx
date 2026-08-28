@@ -145,12 +145,17 @@ function filaCsv(pedido) {
   ];
 }
 
+// Excel en configuración regional es-CL (y buena parte de Europa/LatAm) usa el punto
+// y coma como separador de columnas, no la coma. Con "," Excel mete toda la fila en
+// una sola celda; con ";" reparte bien las columnas al abrir el archivo.
+const DELIMITADOR_CSV = ";";
+
 function generarCsv(pedidos) {
-  // Cada celda entre comillas y con las comillas internas duplicadas: así comas,
-  // saltos de línea o comillas en un nombre no rompen las columnas.
+  // Cada celda entre comillas y con las comillas internas duplicadas: así el propio
+  // delimitador, saltos de línea o comillas dentro de un nombre no rompen las columnas.
   const escapar = (valor) => `"${String(valor).replaceAll('"', '""')}"`;
   const lineas = [COLUMNAS_CSV, ...pedidos.map(filaCsv)].map((fila) =>
-    fila.map(escapar).join(","),
+    fila.map(escapar).join(DELIMITADOR_CSV),
   );
   // El prefijo BOM (\uFEFF) hace que Excel lea el UTF-8 y muestre bien acentos y ñ.
   return `\uFEFF${lineas.join("\r\n")}`;

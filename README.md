@@ -206,7 +206,7 @@ cd backend && npm test                      # backend
    cookies cross-site en Safari).
 3. App móvil con React Native / Expo (fase posterior del roadmap).
 
-El alcance y las decisiones de producto se mantienen en PRD (product required document).
+El alcance y las decisiones de producto se mantienen en un PRD (Product Requirements Document).
 
 ---
 

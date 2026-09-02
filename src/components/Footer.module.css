@@ -360,6 +360,14 @@
 
 /* Móvil (≤767): newsletter apilado y columnas como acordeones de 48px. */
 @media (max-width: 767px) {
+  /* Sin cortina en móvil: el footer suele ser más alto que el viewport (acordeones),
+     y un fixed más alto que la pantalla dejaría su parte superior inaccesible. Vuelve
+     a flujo normal y se anula la parallax. El lienzo suelta su margen (App.module.css). */
+  .footer {
+    position: static;
+    --footer-parallax: 0px;
+  }
+
   .newsletter {
     flex-direction: column;
     align-items: flex-start;

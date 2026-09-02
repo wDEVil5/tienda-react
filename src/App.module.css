@@ -54,6 +54,13 @@
   .contenidoCheckout {
     padding: 0;
   }
+
+  /* Sin cortina en móvil: el footer va en flujo normal (ver Footer.module.css), así
+     que el lienzo no reserva hueco ni marca el filo. */
+  .lienzo {
+    margin-bottom: 0;
+    box-shadow: none;
+  }
 }
 
 .cargando {

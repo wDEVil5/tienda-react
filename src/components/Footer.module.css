@@ -349,6 +349,13 @@
   .colTitulo {
     pointer-events: none;
   }
+
+  /* Cortina más ágil: se recorta el aire vertical de las bandas (40 → 26px) para
+     bajar el alto del footer (~600 → ~515px). Así revelarlo pide menos scroll y el
+     efecto se siente más elegante, sobre todo en laptops. */
+  .banda {
+    padding: 26px 0;
+  }
 }
 
 /* Móvil (≤767): newsletter apilado y columnas como acordeones de 48px. */

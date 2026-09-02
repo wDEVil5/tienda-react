@@ -97,7 +97,8 @@ export function crearServicioProductos(repositorio = repositorioProductos) {
       // página vacía. El filtro real por hija sigue funcionando en cuanto se
       // etiqueta al menos un producto.
       if (total === 0 && filtros.subcategoriaHija) {
-        const { subcategoriaHija: _hija, ...filtrosSinHija } = filtros
+        const filtrosSinHija = { ...filtros }
+        delete filtrosSinHija.subcategoriaHija
         ;[productos, total] = await Promise.all([
           repositorio.listarPublicados({ ...filtrosSinHija, page, limit, orden }),
           repositorio.contarPublicados(filtrosSinHija),
@@ -159,7 +160,8 @@ export function crearServicioProductos(repositorio = repositorioProductos) {
       // Mismo fallback que el listado: si la hija no tiene productos, las facetas
       // se calculan sobre la subcategoría padre para que coincidan con la lista.
       if (filtros.subcategoriaHija && (await repositorio.contarPublicados(filtros)) === 0) {
-        const { subcategoriaHija: _hija, ...filtrosSinHija } = filtros
+        const filtrosSinHija = { ...filtros }
+        delete filtrosSinHija.subcategoriaHija
         return repositorio.facetasPublicadas(filtrosSinHija)
       }
       return repositorio.facetasPublicadas(filtros)

@@ -1,8 +1,25 @@
 .app {
     min-height: 100vh;          /* al menos el alto de la pantalla */
+    min-height: 100dvh;         /* dvh: descuenta la barra del navegador en móvil */
     min-width: 320px;           /* piso: bajo esto hay scroll, no se rompe el layout */
     display: flex;
     flex-direction: column;
+}
+
+/* Lienzo de la "cortina": capa OPACA y full-width que cubre el footer fijo
+   (position:fixed, z-index:0) mientras se scrollea. En reposo tapa el footer; al
+   llegar abajo, el margin-bottom (= alto real del footer, medido en runtime y
+   publicado como --footer-h) deja el hueco que lo revela como una persiana. La
+   sombra con spread negativo marca el filo de la cortina, cayendo solo hacia abajo. */
+.lienzo {
+    position: relative;
+    z-index: 10;
+    flex: 1;                    /* llena el alto disponible: contenido corto igual tapa */
+    display: flex;
+    flex-direction: column;
+    background-color: var(--color-fondo);
+    margin-bottom: var(--footer-h, 0px);
+    box-shadow: 0 8px 24px -16px rgba(0, 0, 0, 0.12);
 }
 
 /* Columna centrada del contenido. El ancho/padding de la página vive AQUÍ

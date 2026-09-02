@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { suscribirNewsletter, ErrorNewsletterApi } from "../services/newsletterApi.js";
 import { useIdentidad } from "../context/IdentidadContext.jsx";
@@ -58,6 +58,27 @@ function Footer({ productos, onAbrirAcceso }) {
     identidad.tiktok && { url: identidad.tiktok, icono: "fa-tiktok", nombre: "TikTok" },
   ].filter(Boolean);
 
+  // Efecto "cortina": el footer va fijo al fondo, detrás del contenido. Para que
+  // el contenido reserve exactamente el hueco que revela al scrollear, medimos el
+  // alto REAL del footer (responsive) y lo publicamos como --footer-h en :root; el
+  // lienzo del contenido lo consume con margin-bottom. Al desmontar (checkout y
+  // pantallas privadas no montan footer) se resetea a 0 para no dejar hueco vacío.
+  const footerRef = useRef(null);
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el) return undefined;
+    const publicar = () => {
+      document.documentElement.style.setProperty("--footer-h", `${el.offsetHeight}px`);
+    };
+    publicar();
+    const observador = new ResizeObserver(publicar);
+    observador.observe(el);
+    return () => {
+      observador.disconnect();
+      document.documentElement.style.setProperty("--footer-h", "0px");
+    };
+  }, []);
+
   const [emailNL, setEmailNL] = useState("");
   const [cargandoNL, setCargandoNL] = useState(false);
   const [exitoNL, setExitoNL] = useState(false);
@@ -84,7 +105,7 @@ function Footer({ productos, onAbrirAcceso }) {
   };
 
   return (
-    <footer id="footer" className={styles.footer}>
+    <footer id="footer" ref={footerRef} className={styles.footer}>
       <div className={styles.contenedor}>
         {/* Banda 1: Newsletter. El envío real requiere backend (Fase 2). */}
         <div className={styles.banda}>

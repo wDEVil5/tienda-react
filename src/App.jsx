@@ -266,6 +266,10 @@ function App() {
         />
       )}
 
+      {/* Lienzo de la "cortina": capa full-width y OPACA (z-index 10) que tapa el
+          footer fijo mientras se scrollea. El <main> centrado va dentro sin cambios;
+          el header (sticky, z-index 100) queda por encima de esta capa. */}
+      <div className={styles.lienzo}>
       {/* Contenido centrado: el Header y el Footer viven FUERA de este
           envoltorio para poder ir de borde a borde . */}
       <main
@@ -368,6 +372,7 @@ function App() {
           />
         </Routes>
       </main>
+      </div>
 
       {/* El overlay Si es condicional: aparece solo cuando el carrito está abierto */}
       {carritoAbierto && (

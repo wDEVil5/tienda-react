@@ -1,5 +1,11 @@
+/* Efecto "cortina": el footer queda FIJO al fondo del viewport y detrás del
+   contenido (z-index 0). El lienzo del contenido (z-index 10) lo tapa en reposo y
+   lo va revelando al scrollear hasta abajo, como una persiana. */
 .footer {
-  margin-top: auto; /* pega el footer al fondo aunque haya poco contenido */
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 0;
   background-color: var(--color-texto); /* #1c1b18 */
   color: var(--color-sobre-oscuro);
 }

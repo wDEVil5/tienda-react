@@ -79,6 +79,37 @@ function Footer({ productos, onAbrirAcceso }) {
     };
   }, []);
 
+  // Parallax de la cortina: el footer "sube" un poco más lento que el contenido al
+  // revelarse, dando profundidad. Publicamos --footer-rev (0 tapado → 1 revelado)
+  // según cuánto falta para el fondo; el CSS lo traduce en un translateY que va de un
+  // pequeño desfase a 0. rAF para no recalcular en cada evento; pasivo para no
+  // bloquear el scroll; se desactiva con prefers-reduced-motion.
+  useEffect(() => {
+    const el = footerRef.current;
+    if (!el) return undefined;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    let cuadro = 0;
+    const actualizar = () => {
+      cuadro = 0;
+      const alto = el.offsetHeight || 1;
+      const distanciaAlFondo =
+        document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
+      const revelado = Math.min(Math.max(alto - distanciaAlFondo, 0), alto);
+      el.style.setProperty("--footer-rev", String(revelado / alto));
+    };
+    const alScroll = () => {
+      if (!cuadro) cuadro = window.requestAnimationFrame(actualizar);
+    };
+    actualizar();
+    window.addEventListener("scroll", alScroll, { passive: true });
+    window.addEventListener("resize", alScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", alScroll);
+      window.removeEventListener("resize", alScroll);
+      if (cuadro) window.cancelAnimationFrame(cuadro);
+    };
+  }, []);
+
   const [emailNL, setEmailNL] = useState("");
   const [cargandoNL, setCargandoNL] = useState(false);
   const [exitoNL, setExitoNL] = useState(false);

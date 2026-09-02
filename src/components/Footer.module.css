@@ -8,6 +8,13 @@
   z-index: 0;
   background-color: var(--color-texto); /* #1c1b18 */
   color: var(--color-sobre-oscuro);
+  /* Parallax: --footer-rev (0 tapado → 1 revelado) lo publica el JS al scrollear.
+     El footer arranca desfasado hacia abajo y llega a 0 cuando está del todo a la
+     vista → aparenta subir más lento que el contenido. Sin JS o con movimiento
+     reducido, --footer-rev cae a 1 y --footer-parallax a 0: sin transform. */
+  --footer-parallax: 48px;
+  transform: translateY(calc((1 - var(--footer-rev, 1)) * var(--footer-parallax)));
+  will-change: transform;
 }
 
 /* Columna centrada, alineada con el resto de la página. */
@@ -461,5 +468,9 @@
 @media (prefers-reduced-motion: reduce) {
   .colLinks {
     transition: none;
+  }
+  /* Sin parallax: el footer queda en su posición final, sin desfase. */
+  .footer {
+    --footer-parallax: 0px;
   }
 }

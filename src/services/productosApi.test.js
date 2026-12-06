@@ -216,4 +216,43 @@ describe("obtenerCatalogo", () => {
     );
     expect(resultado.productos[0].nombre).toBe("Producto de respaldo");
   });
+
+  it("filtra las sugerencias por texto cuando usa el catálogo de respaldo", async () => {
+    const fetchImpl = vi
+      .fn()
+      .mockRejectedValueOnce(new Error("API local detenida"))
+      .mockResolvedValueOnce({
+        ok: true,
+        json: async () => [
+          {
+            id: 1,
+            title: "Fjallraven backpack",
+            price: 109.95,
+            image: "https://ejemplo.cl/mochila.jpg",
+            category: "men's clothing",
+            description: "Mochila para computador.",
+          },
+          {
+            id: 2,
+            title: "Samsung Gaming Monitor",
+            price: 999.99,
+            image: "https://ejemplo.cl/monitor.jpg",
+            category: "electronics",
+            description: "Monitor curvo.",
+          },
+        ],
+      });
+
+    const resultado = await obtenerCatalogo({
+      fetchImpl,
+      apiUrl: "http://localhost:3000/api",
+      busqueda: "monito",
+      limit: 6,
+    });
+
+    expect(resultado.productos.map((producto) => producto.nombre)).toEqual([
+      "Samsung Gaming Monitor",
+    ]);
+    expect(resultado.meta.total).toBe(1);
+  });
 });

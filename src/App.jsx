@@ -158,10 +158,19 @@ function App() {
 
     const id = ubicacion.hash.slice(1);
     const cuadro = requestAnimationFrame(() => {
-      document.getElementById(id)?.scrollIntoView({
-        behavior: "smooth",
-        block: "start",
-      });
+      if (id === "footer") {
+        // El footer usa position: fixed en escritorio y se revela como cortina;
+        // scrollIntoView sobre ese elemento fijo no desplaza el documento.
+        window.scrollTo({
+          top: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
+          behavior: "smooth",
+        });
+      } else {
+        document.getElementById(id)?.scrollIntoView({
+          behavior: "smooth",
+          block: "start",
+        });
+      }
       navegar(`${ubicacion.pathname}${ubicacion.search}`, { replace: true });
     });
 

@@ -62,7 +62,7 @@
 .volver {
   color: var(--color-texto-suave);
   text-decoration: none;
-  font-size: 13.5px;
+  font-size: var(--type-small);
   white-space: nowrap;
 }
 
@@ -263,7 +263,7 @@
 
 .nombre {
   font-family: var(--font-display);
-  font-size: 30px;
+  font-size: clamp(24px, 2.2vw, 28px);
   font-weight: 400;
   line-height: 1.15;
   color: var(--color-texto);
@@ -294,7 +294,7 @@
 }
 
 .ahorro {
-  font-size: 12.5px;
+  font-size: var(--type-caption);
   font-weight: 500;
   color: var(--color-oferta);
 }
@@ -313,7 +313,7 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-size: 13.5px;
+  font-size: var(--type-small);
   color: var(--color-texto-suave);
 }
 
@@ -391,7 +391,7 @@
   background: transparent;
   color: var(--color-texto-2);
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--type-small);
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
@@ -513,7 +513,7 @@
 
 .detalleProducto dd {
   margin: 3px 0 0;
-  font-size: 12.5px;
+  font-size: var(--type-caption);
   color: var(--color-texto-suave);
 }
 
@@ -583,7 +583,7 @@
   }
 
   .nombre {
-    font-size: 36px;
+    font-size: 30px;
     line-height: 1.08;
   }
 
@@ -623,7 +623,7 @@
   }
 
   .nombre {
-    font-size: 30px;
+    font-size: 27px;
   }
 
   .compra {
@@ -640,7 +640,7 @@
 
   .infoRow {
     gap: var(--e-sm);
-    font-size: 12.5px;
+    font-size: var(--type-caption);
   }
 
   .infoLabel {
@@ -722,7 +722,7 @@
 
   .infoRow {
     gap: var(--e-sm);
-    font-size: 12.5px;
+    font-size: var(--type-caption);
   }
 
   .infoLabel {

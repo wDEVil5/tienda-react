@@ -1,12 +1,23 @@
-/* Header claro de DOS pisos, fondo crema. Piso 1: logo + comuna + buscador +
+/* Header claro de DOS pisos, fondo crema. Piso 1: logo + buscador +
    cuenta + carrito. Piso 2: Categorías (desplegable) + enlaces. Fijo al scroll;
    al bajar, el piso 2 se colapsa y el piso 1 queda pegado arriba. */
 .header {
+  /* Azul tinta + cobalto + amarillo: identidad más viva, sin recurrir al verde. */
+  --bnv-verde: #172942;
+  --bnv-verde-claro: #3659d9;
+  --bnv-tinta: #172942;
+  --bnv-crema: #fffefa;
+  --bnv-neblina: #eef1fb;
+  --bnv-gris: #f3f5fa;
+  --bnv-texto-2: #586575;
+  --bnv-tenue: #818b98;
+  --bnv-borde: #e1e6ed;
+  --bnv-sombra: 0 12px 32px rgba(23, 41, 66, 0.12);
   position: sticky;
   top: 0;
   z-index: 100;
-  background-color: var(--bnv-crema);
-  border-bottom: 1px solid var(--bnv-borde);
+  background-color: #172942;
+  border-bottom: 1px solid #263b55;
   font-family: var(--bnv-sans);
 }
 
@@ -14,51 +25,23 @@
 .barra {
   display: flex;
   align-items: center;
-  gap: 18px;
+  gap: 24px;
   max-width: 1280px;
   margin: 0 auto;
   padding: 12px 24px;
 }
 
 .logo {
-  font-family: var(--bnv-serif);
-  font-size: 26px;
+  font-family: var(--bnv-sans);
+  font-size: 23px;
+  font-weight: 700;
   line-height: 1;
-  letter-spacing: -0.01em;
-  color: var(--bnv-tinta);
+  letter-spacing: -0.055em;
+  color: #fff;
   text-decoration: none;
   white-space: nowrap;
   flex-shrink: 0;
 }
-.logo em {
-  font-style: italic;
-  color: var(--bnv-verde-claro);
-}
-
-.comuna {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  height: 44px;
-  padding: 0 10px;
-  background: none;
-  border: none;
-  border-radius: var(--radio-pill);
-  font-family: inherit;
-  font-size: 14px;
-  color: var(--bnv-texto-2);
-  cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-  transition: color 0.18s ease;
-}
-.comuna:hover {
-  color: var(--bnv-tinta);
-}
-.comuna svg:first-child {
-  color: var(--bnv-verde-claro);
-}
-
 /* Buscador permanente: ocupa el espacio central. */
 .buscador {
   position: relative;
@@ -67,16 +50,16 @@
   gap: 10px;
   flex: 1;
   min-width: 0;
-  height: 46px;
+  height: 48px;
   padding: 0 6px 0 16px;
   background-color: #fff;
   border: 1px solid var(--bnv-borde);
-  border-radius: var(--radio-pill);
+  border-radius: 9px;
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .buscador:focus-within {
-  border-color: var(--bnv-verde);
-  box-shadow: 0 0 0 3px rgba(31, 79, 58, 0.1);
+  border-color: #8299f3;
+  box-shadow: 0 0 0 3px rgba(130, 153, 243, 0.24);
 }
 .buscadorLupa {
   display: inline-flex;
@@ -101,14 +84,14 @@
   height: 36px;
   flex-shrink: 0;
   border: none;
-  border-radius: 50%;
-  background-color: var(--bnv-verde);
+  border-radius: 7px;
+  background-color: #3659d9;
   color: #fff;
   cursor: pointer;
   transition: background-color 0.18s ease;
 }
 .buscadorEnviar:hover {
-  background-color: #173d2c;
+  background-color: #2646be;
 }
 
 /* Panel de sugerencias: se ancla bajo el buscador (form position:relative). El
@@ -120,6 +103,10 @@
   right: 0;
   z-index: 60;
   display: flex;
+  box-sizing: border-box;
+  max-height: min(68vh, 560px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
   padding: 20px 10px;
   background: #fff;
   border: 1px solid var(--bnv-borde);
@@ -136,7 +123,7 @@
 }
 .buscadorColTitulo {
   margin: 0 0 12px;
-  font-size: 12.5px;
+  font-size: var(--type-caption);
   font-weight: 600;
   color: var(--bnv-tinta);
 }
@@ -202,7 +189,7 @@
   border-radius: var(--radio-pill);
   background: #fff;
   font: inherit;
-  font-size: 13.5px;
+  font-size: var(--type-small);
   color: var(--bnv-tinta);
   cursor: pointer;
   transition: background 0.15s ease, border-color 0.15s ease;
@@ -255,6 +242,9 @@
   display: flex;
   flex-direction: column;
   gap: 2px;
+  max-height: min(48vh, 380px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .sugerenciaItem {
   display: flex;
@@ -316,7 +306,7 @@
 .sugerenciaVacio {
   margin: 0;
   padding: 10px;
-  font-size: 13.5px;
+  font-size: var(--type-small);
   color: var(--bnv-tenue);
 }
 
@@ -355,13 +345,13 @@
   border-radius: var(--radio-pill);
   font-family: inherit;
   font-size: 14px;
-  color: var(--bnv-tinta);
+  color: #fff;
   cursor: pointer;
   white-space: nowrap;
   transition: color 0.18s ease;
 }
 .cuentaBoton:hover {
-  color: var(--bnv-verde);
+  color: #f4cc5b;
 }
 
 .carrito {
@@ -370,21 +360,32 @@
   gap: 8px;
   height: 44px;
   padding: 0 18px;
-  background-color: var(--bnv-verde);
-  border: none;
-  border-radius: var(--radio-pill);
+  background-color: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 8px;
   color: #fff;
   font-family: inherit;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
-  transition: background-color 0.18s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
 }
 .carrito:hover {
-  background-color: #173d2c;
+  background-color: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.5);
 }
 .carritoContador {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 50%;
+  background: #3659d9;
+  color: #fff;
+  font-size: 12px;
   font-variant-numeric: tabular-nums;
 }
 
@@ -406,7 +407,7 @@
 .barraNav {
   height: 47px;
   overflow: visible;
-  background-color: var(--bnv-neblina);
+  background-color: #f7f8fa;
   border-top: 1px solid var(--bnv-borde);
   transition: height 0.24s ease, opacity 0.2s ease;
 }
@@ -431,21 +432,22 @@
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 36px;
-  padding: 0 16px;
+  height: 38px;
+  padding: 0 12px;
   border: none;
-  border-radius: var(--radio-pill);
-  background-color: var(--bnv-verde);
+  border-radius: 8px;
+  background-color: #3659d9;
   color: #fff;
   font-family: inherit;
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.18s ease;
+  transition: background-color 0.18s ease, color 0.18s ease;
 }
 .categoriasBoton:hover,
 .categoriasBotonActivo {
-  background-color: #173d2c;
+  background-color: #2646be;
+  color: #fff;
 }
 
 /* Capa bajo el header sticky y el mega-menú. Oscurece suavemente la tienda y
@@ -469,26 +471,31 @@
    tercer nivel: cada enlace viene de Categoria → Subcategoria en la API. */
 .megaPanel {
   position: absolute;
-  /* El botón termina unos píxeles antes del borde del segundo piso. Subimos
-     el área real del panel y dejamos este borde transparente como puente de
-     hover: visualmente no cambia, pero el puntero nunca cae en un vacío. */
-  top: calc(100% - 6px);
+  /* Flota bajo la navegación. El pseudo-elemento crea un puente transparente
+     para que el cursor pueda cruzar el pequeño espacio sin cerrar el menú. */
+  top: calc(100% + 4px);
   left: max(24px, calc((100vw - 1280px) / 2 + 24px));
   z-index: 120;
   display: flex;
   /* Menú contenido, no una banda completa: deja visible el storefront a los
      lados y se percibe como un desplegable anclado al botón. */
-  width: min(1040px, calc(100vw - 48px));
-  min-height: 360px;
-  max-height: min(520px, calc(100vh - 132px));
+  width: min(960px, calc(100vw - 48px));
+  max-height: min(500px, calc(100vh - 132px));
   background-color: #fff;
   border: 1px solid var(--bnv-borde);
-  border-top: 6px solid transparent;
-  background-clip: padding-box;
   border-radius: var(--bnv-radio-card);
   box-shadow: var(--bnv-sombra);
-  overflow: hidden;
+  overflow: visible;
   animation: desplegarMega 0.2s ease both;
+}
+
+.megaPanel::before {
+  position: absolute;
+  top: -5px;
+  right: 0;
+  left: 0;
+  height: 5px;
+  content: "";
 }
 
 @keyframes desplegarMega {
@@ -498,20 +505,21 @@
 .megaCategorias {
   list-style: none;
   margin: 0;
-  padding: 14px 12px;
-  width: 280px;
+  padding: 10px;
+  width: 250px;
   flex-shrink: 0;
   overflow-y: auto;
   background: #fff;
   border-right: 1px solid var(--bnv-borde);
+  border-radius: var(--bnv-radio-card) 0 0 var(--bnv-radio-card);
 }
 .megaCategoria {
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
-  min-height: 52px;
-  padding: 12px 14px;
+  min-height: 44px;
+  padding: 9px 11px;
   border: none;
   border-radius: 10px;
   background: none;
@@ -520,16 +528,16 @@
   color: var(--bnv-texto-2);
   text-align: left;
   cursor: pointer;
-  transition: background-color 0.14s ease, color 0.14s ease, box-shadow 0.14s ease;
+  transition: background-color 0.14s ease, color 0.14s ease;
 }
-.megaCategoria:hover,
-.megaCategoriaActiva {
-  background-color: #e8f5e9;
+.megaCategoria:hover {
+  background-color: #f6f7fa;
   color: var(--bnv-tinta);
 }
-/* Resaltado de la categoría activa: acento verde a la izquierda (como Jumbo). */
 .megaCategoriaActiva {
-  box-shadow: inset 3px 0 0 var(--bnv-verde);
+  background-color: #eef1fb;
+  color: var(--bnv-tinta);
+  font-weight: 600;
 }
 .megaCategoriaIcono {
   display: inline-flex;
@@ -552,9 +560,10 @@
 .megaContenido {
   flex: 1;
   min-width: 0;
-  padding: 30px 38px 36px;
+  padding: 24px 28px 28px;
   overflow-y: auto;
-  background: #f5f5f3;
+  background: #f7f8fb;
+  border-radius: 0 var(--bnv-radio-card) var(--bnv-radio-card) 0;
 }
 .megaCabecera {
   display: flex;
@@ -562,25 +571,16 @@
   justify-content: space-between;
   gap: 12px;
   position: relative;
-  margin-bottom: 28px;
-  padding: 0 0 17px;
+  margin-bottom: 20px;
+  padding: 0 0 13px;
   border-bottom: 1px solid var(--bnv-borde);
-}
-.megaCabecera::after {
-  position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: min(44%, 240px);
-  height: 3px;
-  background: var(--bnv-verde);
-  content: "";
 }
 .megaCabecera h3 {
   margin: 0;
   display: flex;
   align-items: center;
   gap: 12px;
-  font-size: 25px;
+  font-size: 20px;
   font-weight: 600;
   color: var(--bnv-tinta);
 }
@@ -609,8 +609,8 @@
 .megaSubs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  column-gap: 34px;
-  row-gap: 30px;
+  column-gap: 24px;
+  row-gap: 22px;
 }
 .megaGrupo {
   min-width: 0;
@@ -671,8 +671,10 @@
 }
 .megaSubVerTodo:hover { text-decoration: underline; }
 .megaVacio {
+  margin: 0;
+  padding: 4px 0;
   color: var(--bnv-tenue);
-  font-size: 13.5px;
+  font-size: 13px;
 }
 
 .navLinks {
@@ -708,6 +710,16 @@
 
 /* ---- Panel de cuenta (portaleado a document.body) ---- */
 .cuentaPanel {
+  --bnv-verde: #172942;
+  --bnv-verde-claro: #3659d9;
+  --bnv-tinta: #172942;
+  --bnv-crema: #fffefa;
+  --bnv-neblina: #eef1fb;
+  --bnv-gris: #f3f5fa;
+  --bnv-texto-2: #586575;
+  --bnv-tenue: #818b98;
+  --bnv-borde: #e1e6ed;
+  --bnv-sombra: 0 12px 32px rgba(23, 41, 66, 0.12);
   position: fixed;
   z-index: 130;
   width: 300px;
@@ -738,7 +750,7 @@
 }
 .cuentaBeneficio {
   margin-top: 4px;
-  font-size: 13.5px;
+  font-size: var(--type-small);
   line-height: 1.5;
   color: var(--bnv-texto-2);
 }
@@ -764,7 +776,7 @@
   transition: background-color 0.18s ease;
 }
 .cuentaAccionPrimaria:hover {
-  background-color: #173d2c;
+  background-color: #2646be;
 }
 .cuentaAccionSecundaria {
   margin-top: 10px;
@@ -877,17 +889,16 @@
 }
 .menuCrear {
   border: none;
-  background-color: var(--bnv-verde);
+  background-color: var(--bnv-verde-claro);
   color: #fff;
 }
 
 /* ---- Responsive ---- */
 @media (max-width: 1023px) {
-  /* La navegación (piso 2), la comuna y el nombre de cuenta se van al menú. */
+  /* La navegación (piso 2) y el nombre de cuenta se van al menú. */
   .barraNav {
     display: none;
   }
-  .comuna,
   .cuentaMenu {
     display: none;
   }

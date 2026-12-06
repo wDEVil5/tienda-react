@@ -1,418 +1,423 @@
-/* Efecto "cortina": el footer queda FIJO al fondo del viewport y detrás del
-   contenido (z-index 0). El lienzo del contenido (z-index 10) lo tapa en reposo y
-   lo va revelando al scrollear hasta abajo, como una persiana. */
 .footer {
   position: fixed;
   inset-inline: 0;
   bottom: 0;
   z-index: 0;
-  background-color: var(--color-texto); /* #1c1b18 */
-  color: var(--color-sobre-oscuro);
-  /* Parallax: --footer-rev (0 tapado → 1 revelado) lo publica el JS al scrollear.
-     El footer arranca desfasado hacia abajo y llega a 0 cuando está del todo a la
-     vista → aparenta subir más lento que el contenido. Sin JS o con movimiento
-     reducido, --footer-rev cae a 1 y --footer-parallax a 0: sin transform. */
-  --footer-parallax: 48px;
+  --footer-parallax: 32px;
   transform: translateY(calc((1 - var(--footer-rev, 1)) * var(--footer-parallax)));
   will-change: transform;
+  background: #121a28;
+  color: #edf1f6;
 }
 
-/* Columna centrada, alineada con el resto de la página. */
 .contenedor {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 0 var(--e-lg);
+  width: min(100% - 48px, 1240px);
+  margin-inline: auto;
 }
 
-/* Cada banda se separa de la siguiente con una línea fina translúcida. */
+.newsletterBanda,
 .banda {
-  padding: var(--e-2xl) 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  border-bottom: 1px solid rgba(231, 238, 248, 0.1);
 }
 
-/* Marca en el newsletter: solo visible en móvil. */
-.marcaMovil {
-  display: none;
+.newsletterBanda {
+  padding: 30px 0;
 }
 
-/* ---- Banda 1: Newsletter ---- */
 .newsletter {
-  display: flex;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(360px, .78fr);
   align-items: center;
-  justify-content: space-between;
-  gap: var(--e-2xl);
-  flex-wrap: wrap;
+  gap: clamp(28px, 5vw, 68px);
+}
+
+.nlEyebrow {
+  margin-bottom: 7px;
+  color: #a9b7c9;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
 }
 
 .nlTitulo {
-  font-family: var(--font-display);
-  font-size: clamp(26px, 2vw, 30px);
-  line-height: 1.1;
   color: #fff;
-  font-weight: 400;
+  font-size: clamp(21px, 2vw, 26px);
+  font-weight: 550;
+  letter-spacing: -.035em;
+  line-height: 1.15;
 }
 
 .nlSub {
-  font-size: 14px;
-  color: var(--color-sobre-oscuro);
-  margin-top: var(--e-xs);
-  max-width: 42ch;
+  margin-top: 6px;
+  color: #aeb9c8;
+  font-size: 13px;
+  line-height: 1.5;
 }
 
-/* Columna derecha del newsletter: form + nota legal debajo. */
 .nlFormWrap {
   display: flex;
   flex-direction: column;
-  gap: var(--e-sm);
-}
-
-/* Nota solo-móvil (debajo del form). Oculta en escritorio. */
-.nlNotaMovil {
-  display: none;
+  gap: 9px;
 }
 
 .nlForm {
   display: flex;
   align-items: center;
-  gap: var(--e-sm);
-  height: 52px;
-  padding: 6px 6px 6px var(--e-lg);
-  background-color: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: var(--radio-control);
+  gap: 8px;
+  min-height: 52px;
+  padding: 4px 4px 4px 14px;
+  border: 1px solid #e1e6ed;
+  border-radius: 9px;
+  background: #fff;
+}
+
+.nlCampo {
+  flex: 1;
+  min-width: 0;
 }
 
 .nlForm input {
-  flex: 1;
-  min-width: 200px;
-  border: none;
-  outline: none;
+  width: 100%;
+  border: 0;
+  outline: 0;
   background: transparent;
-  font-family: inherit;
-  font-size: 14px;
-  color: #fff;
+  color: #202735;
+  font: inherit;
+  font-size: var(--type-small);
 }
 
 .nlForm input::placeholder {
-  color: var(--color-tenue-oscuro);
+  color: #7d8796;
+}
+
+.nlForm:focus-within {
+  border-color: #7590db;
+  box-shadow: 0 0 0 3px rgba(78, 112, 226, .18);
 }
 
 .nlForm button {
-  height: 40px;
-  padding: 0 var(--e-lg);
-  background-color: var(--color-acento);
+  min-height: 42px;
+  padding: 0 17px;
+  border: 0;
+  border-radius: 7px;
+  background: #3158c9;
   color: #fff;
-  border: none;
-  border-radius: var(--radio-control);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  font: inherit;
+  font-size: var(--type-small);
+  font-weight: 600;
   cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.2s ease;
+  transition: background-color 160ms ease;
 }
 
-.nlForm button:hover {
-  background-color: #285d40;
+.nlForm button:hover:not(:disabled) {
+  background: #4169dc;
+}
+
+.nlForm button:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.nlForm button:focus-visible,
+.colTitulo:focus-visible,
+.enlace:focus-visible,
+.datoEnlace:focus-visible,
+.redes a:focus-visible,
+.marca:focus-visible {
+  outline: 2px solid #91a9ef;
+  outline-offset: 3px;
 }
 
 .nlNota {
-  font-size: 11.5px;
-  color: var(--color-tenue-oscuro);
+  color: #9eacbd;
+  font-size: 11px;
+  line-height: 1.45;
 }
 
-/* ---- Banda 2: 5 columnas ---- */
+.nlNota a {
+  color: #dbe5f2;
+  text-underline-offset: 2px;
+}
+
+.nlError {
+  color: #ffb6a9;
+  font-size: var(--type-caption);
+}
+
+.nlExito {
+  padding: 14px 16px;
+  border: 1px solid rgba(137, 170, 229, .28);
+  border-radius: 9px;
+  background: rgba(75, 108, 179, .14);
+  color: #d9f2e5;
+}
+
+.nlExito strong {
+  font-size: var(--type-small);
+}
+
+.nlExito p {
+  margin-top: 3px;
+  color: #c0ccdc;
+  font-size: var(--type-caption);
+}
+
+.banda {
+  padding: 28px 0;
+}
+
 .columnas {
   display: grid;
-  grid-template-columns: 1.25fr 1fr 1fr 1fr 1fr;
-  gap: var(--e-2xl);
+  grid-template-columns: minmax(220px, 1.5fr) repeat(3, minmax(130px, 1fr));
+  gap: clamp(24px, 4vw, 52px);
+}
+
+.colMarca {
+  max-width: 290px;
 }
 
 .marca {
-  font-family: var(--font-display);
-  font-size: 22px;
+  display: inline-block;
+  margin-bottom: 16px;
   color: #fff;
-  margin-bottom: var(--e-md);
-}
-
-.marca em {
-  font-style: italic;
-  color: var(--color-acento-claro);
+  font-size: 24px;
+  font-weight: 550;
+  letter-spacing: -0.055em;
+  line-height: 1;
+  text-decoration: none;
 }
 
 .dato {
-  font-size: 13.5px;
-  color: var(--color-sobre-oscuro);
-  margin-bottom: 6px;
+  margin-top: 7px;
+  color: #aeb9c8;
+  font-size: 12px;
+  line-height: 1.5;
 }
 
-/* Enlaces tel:/mailto: dentro de un .dato: heredan el color, subrayan al hover. */
 .datoEnlace {
   color: inherit;
   text-decoration: none;
+  text-underline-offset: 3px;
 }
+
 .datoEnlace:hover {
+  color: #fff;
   text-decoration: underline;
 }
 
 .abierto {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: 13.5px;
-  color: var(--color-sobre-oscuro);
-  margin-top: var(--e-sm);
+  gap: 8px;
+  margin-top: 14px;
+  color: #d4deeb;
+  font-size: var(--type-caption);
 }
 
 .punto {
-  width: 8px;
-  height: 8px;
-  border-radius: var(--radio-pill);
-  background-color: var(--color-acento-claro);
-  flex-shrink: 0;
+  width: 7px;
+  height: 7px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: #83a5f5;
 }
-/* Cerrado: el punto pierde el verde y queda apagado. */
+
 .cerrado .punto {
-  background-color: var(--color-texto-tenue);
+  background: #8f9bad;
 }
 
-/* Título de columna (botón). Eyebrow mono en escritorio, no interactivo. */
+.col {
+  min-width: 0;
+}
+
 .colTitulo {
-  background: none;
-  border: none;
+  display: block;
+  margin-bottom: 14px;
   padding: 0;
+  border: 0;
+  background: none;
+  color: #d8e0eb;
+  font: inherit;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: .12em;
   text-align: left;
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--color-tenue-oscuro);
-  margin-bottom: 9px;
-  cursor: default;
 }
 
-/* En escritorio los enlaces se ven siempre (columna normal). */
 .colLinks {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 9px;
+  gap: 10px;
 }
 
 .enlace {
-  background: none;
-  border: none;
   padding: 0;
-  font-family: inherit;
-  font-size: 13.5px;
-  color: var(--color-sobre-oscuro);
-  text-decoration: none;
+  border: 0;
+  background: none;
+  color: #aeb9c8;
+  font: inherit;
+  font-size: 13px;
+  line-height: 1.4;
   text-align: left;
+  text-decoration: none;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color 150ms ease;
 }
 
-.enlace:hover {
+.enlace:hover:not(:disabled) {
   color: #fff;
 }
+
 .enlace:disabled {
   cursor: wait;
   opacity: 0.55;
 }
 
-/* ---- Banda 3: pagos + redes + selector ---- */
 .utilidades {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--e-lg);
-  flex-wrap: wrap;
+  gap: 24px;
+  padding-block: 17px;
 }
 
 .pagos {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--e-sm);
+  color: #a9b5c4;
+  font-size: 11px;
 }
 
-.chipPago {
-  display: inline-flex;
-  align-items: center;
-  height: 30px;
-  padding: 0 var(--e-md);
-  background-color: rgba(255, 255, 255, 0.07);
-  border-radius: var(--radio-badge);
-  font-size: 12px;
-  color: var(--color-sobre-oscuro);
+.pagos strong {
+  color: #e8edf4;
+  font-weight: 600;
 }
 
-.derecha {
-  display: flex;
-  align-items: center;
-  gap: var(--e-lg);
-}
-
+.derecha,
 .redes {
   display: flex;
-  gap: var(--e-xs);
+  align-items: center;
+  gap: 8px;
 }
 
 .redes a {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 34px;
-  height: 34px;
-  border-radius: var(--radio-pill);
-  color: var(--color-sobre-oscuro);
-  font-size: 16px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid rgba(231, 238, 248, 0.18);
+  border-radius: 50%;
+  color: #c9d3e0;
+  font-size: 15px;
   text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease;
+  transition: color 150ms ease, background-color 150ms ease, border-color 150ms ease;
 }
 
 .redes a:hover {
+  border-color: #829ff8;
+  background: rgba(78, 112, 226, 0.18);
   color: #fff;
-  background-color: rgba(255, 255, 255, 0.08);
 }
 
-.selector {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--e-sm);
-  height: 34px;
-  padding: 0 var(--e-md);
-  background: none;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-radius: var(--radio-control);
-  color: var(--color-sobre-oscuro);
-  font-family: inherit;
-  font-size: 13px;
-  cursor: pointer;
-  white-space: nowrap;
-  transition: background-color 0.2s ease;
-}
-
-.selector i {
-  font-size: 9px;
-}
-
-.selector:hover {
-  background-color: rgba(255, 255, 255, 0.08);
-}
-
-/* ---- Banda 4: legal (sin línea inferior, es la última) ---- */
 .legal {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--e-md);
-  flex-wrap: wrap;
-  padding: var(--e-lg) 0;
+  gap: 18px;
+  padding: 15px 0 18px;
 }
 
 .copyright {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 12px;
-  color: var(--color-tenue-oscuro);
-}
-
-/* Atribución del desarrollador: iconos discretos junto al copyright. */
-.dev {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 14px;
-}
-.dev a {
-  color: inherit;
-  opacity: 0.75;
-  transition: opacity 0.15s ease;
-}
-.dev a:hover {
-  opacity: 1;
+  color: #8795a8;
+  font-size: 11px;
 }
 
 .legalLinks {
   display: flex;
-  gap: var(--e-lg);
+  flex-wrap: wrap;
+  gap: 18px;
 }
 
 .legalLinks .enlace {
-  font-size: 12px;
-  color: var(--color-tenue-oscuro);
+  color: #9eacbd;
+  font-size: 11px;
 }
 
-/* Escritorio (≥768): el título no es interactivo (los enlaces ya se ven). */
+.legalLinks .enlace:hover {
+  color: #fff;
+}
+
+.soloLectores {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
 @media (min-width: 768px) {
   .colTitulo {
     pointer-events: none;
-  }
-
-  /* Cortina más ágil: se recorta el aire vertical de las bandas (40 → 26px) para
-     bajar el alto del footer (~600 → ~515px). Así revelarlo pide menos scroll y el
-     efecto se siente más elegante, sobre todo en laptops. */
-  .banda {
-    padding: 26px 0;
+    cursor: default;
   }
 }
 
-/* Móvil (≤767): newsletter apilado y columnas como acordeones de 48px. */
+@media (max-width: 900px) {
+  .columnas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 36px;
+  }
+
+  .newsletter {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 0.9fr);
+    gap: 28px;
+  }
+}
+
 @media (max-width: 767px) {
-  /* Sin cortina en móvil: el footer suele ser más alto que el viewport (acordeones),
-     y un fixed más alto que la pantalla dejaría su parte superior inaccesible. Vuelve
-     a flujo normal y se anula la parallax. El lienzo suelta su margen (App.module.css). */
   .footer {
     position: static;
     --footer-parallax: 0px;
   }
 
+  .contenedor {
+    width: min(100% - 32px, 560px);
+  }
+
+  .newsletterBanda {
+    padding: 30px 0;
+  }
+
   .newsletter {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--e-lg);
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .nlTitulo {
+    max-width: 24ch;
+    font-size: 24px;
+  }
+
+  .nlSub {
+    max-width: 42ch;
   }
 
   .nlForm {
-    width: 100%;
+    min-height: 50px;
   }
 
-  .nlFormWrap {
-    width: 100%;
+  .nlForm button {
+    min-height: 40px;
+    padding-inline: 13px;
   }
 
-  /* En móvil se usa una sola nota debajo del form; las dos de escritorio
-     (subtítulo bajo el título + legal) se ocultan. */
-  .nlSub,
-  .nlNota {
-    display: none;
-  }
-
-  .nlNotaMovil {
-    display: block;
-    font-size: 12px;
-    color: var(--color-tenue-oscuro);
-  }
-
-  /* La marca aparece arriba del newsletter (serif, Express en verde). */
-  .marcaMovil {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 22px;
-    color: #fff;
-    margin-bottom: var(--e-lg);
-  }
-
-  .marcaMovil em {
-    font-style: italic;
-    color: var(--color-acento-claro);
-  }
-
-  /* El bloque de marca/dirección de la banda de columnas se oculta en móvil
-     (la marca ya está arriba; la dirección no va en el footer móvil). */
-  .colMarca {
-    display: none;
+  .banda {
+    padding: 24px 0;
   }
 
   .columnas {
@@ -420,72 +425,106 @@
     gap: 0;
   }
 
+  .colMarca {
+    max-width: none;
+    padding-bottom: 22px;
+  }
+
   .col {
-    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 1px solid rgba(231, 238, 248, 0.12);
   }
 
-  /* La banda del newsletter ya deja su propio separador: evitar una segunda
-     línea justo debajo si utilidades es lo que sigue en móvil. */
-  .banda.utilidades {
-    border-top: none;
-  }
-
-  /* La cabecera del acordeón: 48px, texto normal + signo +/−. */
   .colTitulo {
     display: flex;
     align-items: center;
     justify-content: space-between;
     width: 100%;
-    min-height: 48px;
-    margin-bottom: 0;
-    font-family: var(--font-ui);
-    font-size: 15px;
-    letter-spacing: normal;
-    text-transform: none;
-    color: var(--color-sobre-oscuro);
+    min-height: 50px;
+    margin: 0;
+    color: #edf1f6;
+    font-size: 13px;
+    letter-spacing: 0;
     cursor: pointer;
+    text-transform: none;
   }
 
   .colTitulo::after {
     content: "+";
-    font-size: 18px;
-    color: var(--color-tenue-oscuro);
+    color: #a9b5c4;
+    font-size: 19px;
+    font-weight: 400;
   }
 
-  /* Al abrir (aria-expanded=true) el signo cambia a "−". */
   .colTitulo[aria-expanded="true"]::after {
     content: "−";
   }
 
-  /* Enlaces plegados: se conserva la caja para poder animar tanto la apertura
-     como el cierre, sin afectar las columnas estáticas de escritorio. */
   .colLinks {
     max-height: 0;
     overflow: hidden;
     padding-bottom: 0;
     opacity: 0;
-    transform: translateY(-4px);
+    transform: translateY(-3px);
     visibility: hidden;
-    transition: max-height 0.22s ease, padding 0.22s ease, opacity 0.16s ease,
-      transform 0.22s ease, visibility 0s linear 0.22s;
+    transition: max-height 200ms ease, padding 200ms ease, opacity 160ms ease,
+      transform 200ms ease, visibility 0s linear 200ms;
   }
 
   .colAbierto {
-    max-height: 360px;
-    padding-bottom: var(--e-md);
+    max-height: 320px;
+    padding-bottom: 16px;
     opacity: 1;
     transform: translateY(0);
     visibility: visible;
     transition-delay: 0s;
   }
+
+  .utilidades {
+    align-items: flex-start;
+    padding-block: 17px;
+  }
+
+  .legal {
+    align-items: flex-start;
+    flex-direction: column;
+    padding-bottom: 22px;
+  }
+
+  .legalLinks {
+    gap: 10px 16px;
+  }
+}
+
+@media (max-width: 420px) {
+  .nlForm {
+    align-items: stretch;
+    flex-direction: column;
+    padding: 12px;
+  }
+
+  .nlForm input {
+    min-height: 35px;
+  }
+
+  .nlForm button {
+    width: 100%;
+  }
+
+  .utilidades {
+    flex-direction: column;
+    gap: 14px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .colLinks {
-    transition: none;
-  }
-  /* Sin parallax: el footer queda en su posición final, sin desfase. */
   .footer {
     --footer-parallax: 0px;
+  }
+
+  .colLinks,
+  .nlForm button,
+  .enlace,
+  .redes a {
+    transition: none;
   }
 }

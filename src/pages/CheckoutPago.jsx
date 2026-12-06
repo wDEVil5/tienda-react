@@ -190,18 +190,9 @@ function CheckoutPago() {
             <article className={`${styles.metodoPago} ${styles.metodoPagoActivo}`}>
               <span className={styles.iconoMetodo} aria-hidden="true"><i className="fa-solid fa-wallet" /></span>
               <strong>Mercado Pago</strong>
-              <p>Débito, crédito y saldo</p>
+              <p>Tarjeta de débito, crédito o saldo disponible en Mercado Pago.</p>
             </article>
-            <article className={styles.metodoPago} aria-disabled="true">
-              <span className={styles.iconoMetodo} aria-hidden="true"><i className="fa-regular fa-credit-card" /></span>
-              <strong>Tarjeta</strong>
-              <p>Vía Stripe</p>
-            </article>
-            <article className={styles.metodoPago} aria-disabled="true">
-              <span className={styles.iconoMetodo} aria-hidden="true"><i className="fa-solid fa-building-columns" /></span>
-              <strong>Transferencia</strong>
-              <p>Confirmación manual</p>
-            </article>
+            <p className={styles.masMetodos}>Más medios de pago se incorporarán próximamente.</p>
           </div>
 
           <section className={styles.cuotasPago} aria-labelledby="titulo-cuotas">
@@ -248,9 +239,8 @@ function CheckoutPago() {
             })}
           </ul>
 
-          <div className={styles.cupon} aria-label="Código de descuento, disponible próximamente">
-            <span>Código de descuento</span>
-            <span className={styles.cuponAccion}>Aplicar</span>
+          <div className={styles.cupon} aria-label="Cupones de descuento">
+            <span>Los cupones estarán disponibles próximamente</span>
           </div>
           <div className={styles.montos}>
             <div className={styles.filaMonto}><span>Subtotal</span><span>{clp(cotizacion.subtotal)}</span></div>

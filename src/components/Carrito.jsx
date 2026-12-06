@@ -126,7 +126,7 @@ function Carrito({ onCerrar, abierto, productos }) {
         <h2 id="carrito-titulo" className={styles.titulo}>
           Tu carrito{totalItems > 0 && ` (${totalItems})`}
         </h2>
-        <button className={styles.cerrar} onClick={onCerrar}>
+        <button className={styles.cerrar} type="button" onClick={onCerrar} aria-label="Cerrar carrito">
           <i className="fa-solid fa-xmark"></i>
         </button>
       </div>
@@ -138,6 +138,7 @@ function Carrito({ onCerrar, abierto, productos }) {
         <BarraEnvioGratis
           subtotal={subtotalOriginal}
           umbral={envioGratisDesde}
+          variante="drawer"
         />
       )}
 
@@ -186,6 +187,7 @@ function Carrito({ onCerrar, abierto, productos }) {
                   {/* Boton eliminar */}
                   <button
                     className={styles.eliminar}
+                    type="button"
                     onClick={() => eliminarDelCarrito(item.id)}
                     aria-label={`Eliminar ${item.nombre}`}
                   >

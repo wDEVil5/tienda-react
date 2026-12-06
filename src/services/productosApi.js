@@ -117,18 +117,49 @@ export async function obtenerCatalogo({
     throw new Error("Fake Store devolvió un catálogo inválido.");
   }
 
+  const terminoNormalizado = normalizarTexto(busqueda);
+  const categoriaNormalizada = normalizarTexto(categoria);
+  const limiteSeguro = Math.max(1, Number(limit) || 10);
+  const paginaSegura = Math.max(1, Number(page) || 1);
+  const productosNormalizados = productos.map(normalizarProductoFakeStore);
+  const productosFiltrados = productosNormalizados.filter((producto) => {
+    if (terminoNormalizado) {
+      const campos = [producto.nombre, producto.categoria, producto.marca?.nombre]
+        .filter(Boolean)
+        .map(normalizarTexto);
+      if (!campos.some((campo) => campo.includes(terminoNormalizado))) return false;
+    }
+    if (categoriaNormalizada && normalizarTexto(producto.categoriaSlug) !== categoriaNormalizada) {
+      return false;
+    }
+    if (soloOfertas && typeof producto.precioAnterior !== "number") return false;
+    if (soloDisponibles && producto.stock <= 0) return false;
+    if (Number.isFinite(precioMin) && producto.precio < precioMin) return false;
+    if (Number.isFinite(precioMax) && producto.precio > precioMax) return false;
+    return true;
+  });
+  const inicio = (paginaSegura - 1) * limiteSeguro;
+
   return {
-    productos: productos.map(normalizarProductoFakeStore),
-    // Fake Store no pagina en el servidor. Esta metadata permite que el
-    // catálogo mantenga su botón local "Cargar más" durante la transición.
+    productos: productosFiltrados.slice(inicio, inicio + limiteSeguro),
+    // Fake Store no pagina en el servidor; aplicamos búsqueda, filtros básicos
+    // y paginación local para que el respaldo respete el mismo contrato visual.
     meta: {
-      page: 1,
-      limit: productos.length,
-      total: productos.length,
-      totalPages: 1,
+      page: paginaSegura,
+      limit: limiteSeguro,
+      total: productosFiltrados.length,
+      totalPages: Math.max(1, Math.ceil(productosFiltrados.length / limiteSeguro)),
     },
     fuente: "fallback",
   };
+}
+
+function normalizarTexto(valor = "") {
+  return String(valor)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim()
+    .toLocaleLowerCase("es");
 }
 
 /**

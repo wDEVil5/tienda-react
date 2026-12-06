@@ -6,7 +6,14 @@ import { calcularEstadoApertura } from "../services/identidadApi.js";
 import { useCuenta } from "../context/CuentaContext.jsx";
 import styles from "./Footer.module.css";
 
-const LIMITE_CATEGORIAS_FOOTER = 4;
+const LIMITE_CATEGORIAS_FOOTER = 3;
+const NOMBRES_CATEGORIA = {
+  "women's clothing": "Moda mujer",
+  "men's clothing": "Moda hombre",
+  jewelery: "Joyería",
+  jewelry: "Joyería",
+  electronics: "Electrónica",
+};
 
 // Columna del footer. En escritorio se ve como columna (CSS muestra los enlaces
 // siempre); en móvil es un acordeón: el botón alterna el estado y CSS muestra
@@ -138,22 +145,12 @@ function Footer({ productos, onAbrirAcceso }) {
   return (
     <footer id="footer" ref={footerRef} className={styles.footer}>
       <div className={styles.contenedor}>
-        {/* Banda 1: Newsletter. El envío real requiere backend (Fase 2). */}
-        <div className={styles.banda}>
-          {/* La marca solo se muestra aquí en móvil (en escritorio vive en la
-              columna de marca de la banda de abajo). */}
-          <p className={styles.marcaMovil}>
-            Sumarket<em>Express</em>
-          </p>
-
+        <div className={styles.newsletterBanda}>
           <div className={styles.newsletter}>
             <div className={styles.nlTexto}>
-              <h2 className={styles.nlTitulo}>
-                Las ofertas, cada lunes en tu correo
-              </h2>
-              <p className={styles.nlSub}>
-                Una vez por semana · te sales con un clic.
-              </p>
+              <p className={styles.nlEyebrow}>Ofertas por correo</p>
+              <h2 className={styles.nlTitulo}>Recibe ofertas y novedades.</h2>
+              <p className={styles.nlSub}>Promociones de la tienda, directo a tu correo.</p>
             </div>
             <div className={styles.nlFormWrap}>
               {exitoNL ? (
@@ -163,53 +160,45 @@ function Footer({ productos, onAbrirAcceso }) {
                 </div>
               ) : (
                 <form className={styles.nlForm} onSubmit={onSubmitNL}>
-                  <input
-                    type="email"
-                    placeholder="tu@correo.cl"
-                    aria-label="Tu correo electrónico"
-                    required
-                    value={emailNL}
-                    onChange={(e) => setEmailNL(e.target.value)}
-                    disabled={cargandoNL}
-                  />
+                  <label className={styles.nlCampo}>
+                    <span className={styles.soloLectores}>Correo electrónico</span>
+                    <input
+                      type="email"
+                      placeholder="tu@correo.cl"
+                      aria-label="Tu correo electrónico"
+                      required
+                      value={emailNL}
+                      onChange={(e) => setEmailNL(e.target.value)}
+                      disabled={cargandoNL}
+                    />
+                  </label>
                   <button type="submit" disabled={cargandoNL}>
-                    {cargandoNL ? "Enviando..." : "Suscribirme"}
+                    {cargandoNL ? "Enviando…" : "Suscribirme"}
                   </button>
                 </form>
               )}
               {errorNL && <p className={styles.nlError} role="alert">{errorNL}</p>}
-              {!exitoNL && (
-                <p className={styles.nlNota}>
-                  Al suscribirte aceptas la política de privacidad.
-                </p>
-              )}
+              {!exitoNL && <p className={styles.nlNota}>Al suscribirte aceptas la <Link to="/privacidad">política de privacidad</Link>.</p>}
             </div>
           </div>
-          {/* Nota solo-móvil: va debajo del form (en escritorio se usan las dos
-              notas de arriba: subtítulo bajo el título + legal bajo el form). */}
-          <p className={styles.nlNotaMovil}>
-            Una vez por semana · te sales con un clic.
-          </p>
         </div>
 
-        {/* Banda 2: 5 columnas (marca + 4 grupos de enlaces). */}
+        {/* Marca y tres grupos con destinos funcionales. */}
         <div className={`${styles.banda} ${styles.columnas}`}>
           <div className={styles.colMarca}>
-            <p className={styles.marca}>
-              Sumarket<em>Express</em>
-            </p>
-            <p className={styles.dato}>{identidad.direccion}</p>
-            <p className={styles.dato}>{identidad.horarioTexto}</p>
-            <p className={styles.dato}>
+            <Link to="/" className={styles.marca}>Sumarket</Link>
+            {identidad.direccion && <p className={styles.dato}>{identidad.direccion}</p>}
+            {identidad.horarioTexto && <p className={styles.dato}>{identidad.horarioTexto}</p>}
+            {identidad.telefono && <p className={styles.dato}>
               <a className={styles.datoEnlace} href={`tel:${identidad.telefono.replace(/\s+/g, "")}`}>
                 {identidad.telefono}
               </a>
-            </p>
-            <p className={styles.dato}>
+            </p>}
+            {identidad.email && <p className={styles.dato}>
               <a className={styles.datoEnlace} href={`mailto:${identidad.email}`}>
                 {identidad.email}
               </a>
-            </p>
+            </p>}
             {estadoApertura && (
               <p
                 className={`${styles.abierto} ${estadoApertura.abierta ? "" : styles.cerrado}`}
@@ -221,13 +210,12 @@ function Footer({ productos, onAbrirAcceso }) {
             )}
           </div>
 
-          {/* En escritorio se ven como columnas; en móvil son acordeones. */}
-          <AcordeonCol titulo="Comprar">
+          <AcordeonCol titulo="Explorar">
             <Link to="/catalogo" className={styles.enlace}>
-              Todo el catálogo
+              Catálogo completo
             </Link>
             <Link to="/ofertas" className={styles.enlace}>
-              Ofertas de la semana
+              Ofertas
             </Link>
             {categorias.map((categoria) => (
               <Link
@@ -235,12 +223,12 @@ function Footer({ productos, onAbrirAcceso }) {
                 to={`/categoria/${categoria.slug}`}
                 className={styles.enlace}
               >
-                {categoria.nombre}
+                {NOMBRES_CATEGORIA[categoria.nombre.toLowerCase()] ?? categoria.nombre}
               </Link>
             ))}
           </AcordeonCol>
 
-          <AcordeonCol titulo="Tu cuenta">
+          <AcordeonCol titulo="Mi cuenta">
             {estaAutenticado ? (
               <Link to="/mi-cuenta" className={styles.enlace}>Mi cuenta</Link>
             ) : (
@@ -263,55 +251,20 @@ function Footer({ productos, onAbrirAcceso }) {
                 </button>
               </>
             )}
-            <Link to="/mi-cuenta/pedidos" className={styles.enlace}>Mis pedidos</Link>
-            <Link to="/mi-cuenta/datos" className={styles.enlace}>Mi perfil</Link>
-            <Link to="/catalogo" className={styles.enlace}>
-              Volver a comprar
-            </Link>
+            {estaAutenticado && <Link to="/mi-cuenta/pedidos" className={styles.enlace}>Mis pedidos</Link>}
+            {estaAutenticado && <Link to="/mi-cuenta/datos" className={styles.enlace}>Mis datos</Link>}
           </AcordeonCol>
 
-          <AcordeonCol titulo="Ayuda">
-            <Link to="/como-comprar" className={styles.enlace}>
-              Cómo comprar
-            </Link>
-            <button className={styles.enlace} type="button">
-              Retiro y despacho
-            </button>
-            <button className={styles.enlace} type="button">
-              Medios de pago
-            </button>
-            <button className={styles.enlace} type="button">
-              Cambios y devoluciones
-            </button>
-            <Link to="/faq" className={styles.enlace}>
-              Preguntas frecuentes
-            </Link>
-          </AcordeonCol>
-
-          <AcordeonCol titulo="La tienda">
-            <Link to="/nosotros" className={styles.enlace}>
-              Sobre nosotros
-            </Link>
-            <button className={styles.enlace} type="button">
-              Dónde estamos
-            </button>
-            <button className={styles.enlace} type="button">
-              Trabaja con nosotros
-            </button>
-            <button className={styles.enlace} type="button">
-              Contacto
-            </button>
+          <AcordeonCol titulo="Información">
+            <Link to="/como-comprar" className={styles.enlace}>Cómo comprar</Link>
+            <Link to="/faq" className={styles.enlace}>Preguntas frecuentes</Link>
+            <Link to="/nosotros" className={styles.enlace}>Sobre Sumarket</Link>
           </AcordeonCol>
         </div>
 
-        {/* Banda 3: medios de pago + redes + selector de moneda/idioma. */}
+        {/* Métodos anunciados, redes configuradas y enlaces legales. */}
         <div className={`${styles.banda} ${styles.utilidades}`}>
-          <div className={styles.pagos}>
-            <span className={styles.chipPago}>Mercado Pago</span>
-            <span className={styles.chipPago}>Débito</span>
-            <span className={styles.chipPago}>Crédito</span>
-            <span className={styles.chipPago}>Transferencia</span>
-          </div>
+          <p className={styles.pagos}>Pago seguro con <strong>Mercado Pago</strong></p>
 
           <div className={styles.derecha}>
             {/* Redes de la tienda: solo las cargadas en la identidad. */}
@@ -332,39 +285,12 @@ function Footer({ productos, onAbrirAcceso }) {
               </div>
             )}
 
-            {/* Placeholder: cambio de moneda/idioma en un paso futuro. */}
-            <button className={styles.selector} type="button">
-              CLP $ · Español
-              <i className="fa-solid fa-chevron-down" aria-hidden="true"></i>
-            </button>
           </div>
         </div>
 
         {/* Banda 4: legal. */}
         <div className={styles.legal}>
-          <p className={styles.copyright}>
-            © {new Date().getFullYear()} {identidad.nombre} · Desarrollado por Wilnes
-            <span className={styles.dev}>
-              <a
-                href="https://github.com/wDEVil5"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub del desarrollador"
-                title="GitHub"
-              >
-                <i className="fa-brands fa-github" aria-hidden="true"></i>
-              </a>
-              <a
-                href="https://www.linkedin.com/in/wilnes-devil-5ab6b81a6/?locale=es"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="LinkedIn del desarrollador"
-                title="LinkedIn"
-              >
-                <i className="fa-brands fa-linkedin" aria-hidden="true"></i>
-              </a>
-            </span>
-          </p>
+          <p className={styles.copyright}>© {new Date().getFullYear()} {identidad.nombre || "Sumarket"}</p>
           <nav className={styles.legalLinks} aria-label="Legal">
             <Link to="/terminos" className={styles.enlace}>
               Términos de servicio
@@ -372,9 +298,6 @@ function Footer({ productos, onAbrirAcceso }) {
             <Link to="/privacidad" className={styles.enlace}>
               Política de privacidad
             </Link>
-            <button className={styles.enlace} type="button">
-              Accesibilidad
-            </button>
           </nav>
         </div>
       </div>

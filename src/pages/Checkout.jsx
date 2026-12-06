@@ -534,10 +534,9 @@ function Checkout() {
               que el backend defina validación, vigencia y efecto en totales. */}
           <div
             className={styles.cupon}
-            aria-label="Código de descuento, disponible próximamente"
+            aria-label="Cupones de descuento"
           >
-            <span>Código de descuento</span>
-            <span className={styles.cuponAccion}>Aplicar</span>
+            <span>Los cupones estarán disponibles próximamente</span>
           </div>
 
           {/* Incentivo de envío: solo en despacho (el retiro es gratis siempre).
@@ -603,8 +602,7 @@ function Checkout() {
           </button>
 
           <p className={styles.notaServidor}>
-            Montos calculados en el servidor. El pago con pasarela llega en la
-            Fase 4.
+            Continuarás a Mercado Pago para completar el pago de forma segura.
           </p>
         </aside>
       </div>

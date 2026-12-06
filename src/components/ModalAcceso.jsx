@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { Link } from "react-router-dom";
 import { Login, Registro } from "../pages/Acceso.jsx";
 import styles from "./ModalAcceso.module.css";
 
@@ -42,8 +43,9 @@ function ModalAcceso({ alCerrar, alCompletar, modoInicial = "login", mensaje = "
         aria-labelledby="titulo-acceso"
       >
         <header className={styles.cabecera}>
+          <Link to="/" className={styles.marca} onClick={alCerrar}>Sumarket</Link>
           <button className={styles.cerrar} type="button" onClick={alCerrar} aria-label="Cerrar acceso">
-            ×
+            <span aria-hidden="true">×</span>
           </button>
         </header>
         {mensaje && (
@@ -88,9 +90,9 @@ function ModalAcceso({ alCerrar, alCompletar, modoInicial = "login", mensaje = "
           aria-labelledby={modo === "login" ? "pestana-iniciar-sesion" : "pestana-crear-cuenta"}
         >
           {modo === "login" ? (
-            <Login key="login" enModal alCompletar={completar} alCambiarModo={setModo} />
+            <Login key="login" enModal alCompletar={completar} />
           ) : (
-            <Registro key="registro" enModal alCompletar={completar} alCambiarModo={setModo} />
+            <Registro key="registro" enModal alCompletar={completar} />
           )}
         </div>
       </section>

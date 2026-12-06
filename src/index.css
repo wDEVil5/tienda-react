@@ -12,7 +12,7 @@
   --color-borde:        #e3e0d7;
   --color-borde-2:      #eeebe3;  /* hairlines internos */
   --color-borde-3:      #ddd9cf;  /* bordes sobre fondo crudo */
-  --color-fondo:        #fbfaf7;  /* fondo de página */
+  --color-fondo:        #f5f7fb;  /* fondo de página frío, alineado al azul de marca */
   --color-superficie:   #ffffff;  /* tarjetas, campos */
   --color-crudo:        #f2efe9;  /* bandas y chips */
   --color-acento:       #2f6b4a;  /* verde mercado: CTA primario, badge del carrito */
@@ -31,6 +31,16 @@
   --font-display: var(--font-ui); /* titulares: sans neutra, propia de e-commerce */
   --font-ui:      "Instrument Sans", system-ui, sans-serif;
   --font-mono:    "IBM Plex Mono", ui-monospace, monospace;  /* eyebrows, SKU, IDs */
+
+  /* Escala tipográfica compartida por las páginas de la tienda. */
+  --type-caption: 13px;
+  --type-small: 14px;
+  --type-body: 16px;
+  --type-lead: 18px;
+  --type-card-title: 20px;
+  --type-section-title: 26px;
+  --type-page-title: clamp(28px, 2.6vw, 36px);
+  --type-hero-title: clamp(42px, 5.3vw, 68px);
 
   /* ---- Precios ----
      Contrato único para todos los montos comerciales. El contexto solo elige
@@ -73,9 +83,8 @@
   --bnv-tenue:        #83867f;  /* texto tenue: rótulos, metadatos */
   --bnv-borde:        #e4e8e3;  /* hairlines de la sección */
 
-  --bnv-serif: "Instrument Serif", Georgia, serif;
-  --bnv-sans:  "DM Sans", system-ui, sans-serif;
-  --bnv-mono:  "DM Mono", ui-monospace, monospace;
+  --bnv-sans:  var(--font-ui);
+  --bnv-mono:  var(--font-mono);
 
   --bnv-radio-card: 16px;
   --bnv-sombra: 0 8px 24px rgba(21, 32, 26, 0.08);

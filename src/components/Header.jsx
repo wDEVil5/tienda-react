@@ -29,12 +29,6 @@ function Svg({ children, size = 18 }) {
     </svg>
   );
 }
-const IconoPin = () => (
-  <Svg size={15}>
-    <path d="M20 10c0 4.4-8 12-8 12s-8-7.6-8-12a8 8 0 0 1 16 0Z" />
-    <circle cx="12" cy="10" r="2.6" />
-  </Svg>
-);
 const IconoChevron = () => (
   <Svg size={13}>
     <path d="m6 9 6 6 6-6" />
@@ -103,11 +97,12 @@ function iconoCategoria(nombre) {
   return <Icono />;
 }
 
-// Enlaces del segundo piso (además del desplegable de Categorías). Los hashes
-// también funcionan desde una ficha de producto.
+// Enlaces del segundo piso (además del desplegable de Categorías).
 const NAV = [
   { etiqueta: "Ofertas", hash: "/ofertas" },
-  { etiqueta: "Nuestra tienda", hash: "/#nuestra-tienda" },
+  // El pie contiene la dirección y los datos reales de la tienda; a diferencia
+  // del carrusel de marcas, siempre está disponible aunque la API no responda.
+  { etiqueta: "Nuestra tienda", hash: "/#footer" },
 ];
 
 // Dos umbrales evitan que el alto variable del header haga oscilar el estado
@@ -227,6 +222,7 @@ function Header({
     };
 
     const alScroll = () => {
+      setCategoriasAbierto((abierto) => (abierto ? false : abierto));
       if (frame === null) frame = window.requestAnimationFrame(actualizarCondensado);
     };
 
@@ -300,6 +296,13 @@ function Header({
     navegar(`/buscar?q=${encodeURIComponent(limpio)}`);
   };
 
+  const cambiarBusquedaHeader = (evento) => {
+    const valor = evento.target.value;
+    setSugerencias([]);
+    setCargandoSugerencias(valor.trim().length >= MIN_CARACTERES_SUGERENCIA);
+    onBuscar?.(valor);
+  };
+
   const buscarEnCatalogo = (evento) => {
     evento.preventDefault();
     ejecutarBusqueda(busqueda);
@@ -334,6 +337,10 @@ function Header({
     cerrarMenu();
     navegar(`/categoria/${cat.slug}?sub=${encodeURIComponent(sub.slug)}&nivel3=${encodeURIComponent(hija.slug)}`);
   };
+
+  const cerrarCategorias = useCallback(() => {
+    setCategoriasAbierto(false);
+  }, []);
 
   // Abre el mega-menú y asegura una categoría activa (la primera por defecto).
   const abrirCategorias = () => {
@@ -389,10 +396,10 @@ function Header({
   useEffect(() => {
     if (!categoriasAbierto) return undefined;
     const alClicFuera = (evento) => {
-      if (!categoriasRef.current?.contains(evento.target)) setCategoriasAbierto(false);
+      if (!categoriasRef.current?.contains(evento.target)) cerrarCategorias();
     };
     const alEscape = (evento) => {
-      if (evento.key === "Escape") setCategoriasAbierto(false);
+      if (evento.key === "Escape") cerrarCategorias();
     };
     document.addEventListener("mousedown", alClicFuera);
     document.addEventListener("keydown", alEscape);
@@ -400,7 +407,7 @@ function Header({
       document.removeEventListener("mousedown", alClicFuera);
       document.removeEventListener("keydown", alEscape);
     };
-  }, [categoriasAbierto]);
+  }, [categoriasAbierto, cerrarCategorias]);
 
   const contenidoCuenta = estaAutenticado ? (
     <>
@@ -480,14 +487,8 @@ function Header({
       {/* ---- Piso 1: identidad, buscador y acciones ---- */}
       <div className={styles.barra}>
         <Link to="/" className={styles.logo}>
-          Sumarket<em>Express</em>
+          Sumarket
         </Link>
-
-        <button className={styles.comuna} type="button">
-          <IconoPin />
-          <span className={styles.comunaTexto}>Providencia</span>
-          <IconoChevron />
-        </button>
 
         <form className={styles.buscador} role="search" onSubmit={buscarEnCatalogo} ref={buscadorRef}>
           <span className={styles.buscadorLupa}>
@@ -497,16 +498,18 @@ function Header({
             type="text"
             placeholder="Busca productos, marcas o categorías"
             value={busqueda}
-            onChange={(e) => onBuscar?.(e.target.value)}
+            onChange={cambiarBusquedaHeader}
             onFocus={() => setBuscadorAbierto(true)}
             aria-label="Buscar productos"
+            aria-expanded={buscadorAbierto}
+            aria-controls="sugerencias-busqueda"
           />
           <button className={styles.buscadorEnviar} type="submit" aria-label="Buscar">
             <IconoLupa />
           </button>
 
           {buscadorAbierto && (mostrandoSugerencias || recientes.length > 0 || populares.length > 0) && (
-            <div className={styles.buscadorPanel} role="dialog" aria-label="Sugerencias de búsqueda">
+            <div id="sugerencias-busqueda" className={styles.buscadorPanel} role="dialog" aria-label="Sugerencias de búsqueda">
               {mostrandoSugerencias ? (
                 <div className={styles.sugerencias}>
                   <button
@@ -521,7 +524,9 @@ function Header({
                       Buscar <strong>“{terminoBusqueda}”</strong>
                     </span>
                   </button>
-                  {sugerencias.length > 0 ? (
+                  {cargandoSugerencias ? (
+                    <p className={styles.sugerenciaVacio} role="status">Buscando productos…</p>
+                  ) : sugerencias.length > 0 ? (
                     <ul className={styles.sugerenciaLista}>
                       {sugerencias.map((producto) => (
                         <li key={producto.slug}>
@@ -550,9 +555,7 @@ function Header({
                     </ul>
                   ) : (
                     <p className={styles.sugerenciaVacio}>
-                      {cargandoSugerencias
-                        ? "Buscando…"
-                        : `Sin coincidencias directas. Pulsa Enter para ver todos los resultados de “${terminoBusqueda}”.`}
+                      No encontramos productos para “{terminoBusqueda}”. Pulsa Enter para ver los resultados.
                     </p>
                   )}
                 </div>
@@ -633,7 +636,7 @@ function Header({
             <IconoCarrito />
             <span className={styles.carritoTexto}>Carrito</span>
             <span className={styles.carritoContador} aria-label={`${totalItems} productos en el carrito`}>
-              · {totalItems}
+              {totalItems}
             </span>
           </button>
 
@@ -660,14 +663,13 @@ function Header({
             className={styles.categorias}
             ref={categoriasRef}
             onMouseEnter={abrirCategorias}
-            onMouseLeave={() => setCategoriasAbierto(false)}
           >
             <button
               className={`${styles.categoriasBoton} ${categoriasAbierto ? styles.categoriasBotonActivo : ""}`}
               type="button"
               aria-haspopup="menu"
               aria-expanded={categoriasAbierto}
-              onClick={() => (categoriasAbierto ? setCategoriasAbierto(false) : abrirCategorias())}
+              onClick={() => (categoriasAbierto ? cerrarCategorias() : abrirCategorias())}
             >
               <IconoGrilla />
               <span>Categorías</span>
@@ -735,7 +737,7 @@ function Header({
                     </div>
                   ) : (
                     <p className={styles.megaVacio}>
-                      Esta categoría aún no tiene subcategorías. Usa “Ver todo”.
+                      Sin subcategorías.
                     </p>
                   )}
                 </div>
@@ -744,7 +746,7 @@ function Header({
           </div>
 
           <nav className={styles.navLinks} aria-label="Navegación principal">
-            {NAV.map((item) => (
+            {NAV.filter((item) => item.etiqueta !== "Ofertas").map((item) => (
               <Link
                 key={item.etiqueta}
                 to={item.hash}

@@ -118,7 +118,7 @@
 }
 
 .etiquetaCampo {
-  font-size: 13.5px;
+  font-size: var(--type-small);
   font-weight: 600;
   color: var(--color-texto);
 }

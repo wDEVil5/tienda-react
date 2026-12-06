@@ -42,12 +42,12 @@
 }
 
 .iconoExito {
-  font-size: 48px;
+  font-size: clamp(30px, 4vw, 40px);
   color: var(--color-exito-texto, #0f5132);
 }
 
 .iconoError {
-  font-size: 48px;
+  font-size: clamp(30px, 4vw, 40px);
   color: var(--color-error, #d93025);
 }
 

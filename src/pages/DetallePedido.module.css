@@ -11,9 +11,9 @@
 .navPendiente { cursor: help; }
 .contenidoPedido { min-width: 0; padding: 42px 54px 48px; }
 .cabeceraPedido { display: flex; align-items: flex-start; justify-content: space-between; gap: 24px; }
-.identificador { color: var(--color-texto-suave); font-family: var(--font-mono); font-size: 12.5px; letter-spacing: .07em; }
+.identificador { color: var(--color-texto-suave); font-family: var(--font-mono); font-size: var(--type-caption); letter-spacing: .07em; }
 .identificador span { margin: 0 7px; color: var(--color-texto-tenue); }
-.cabeceraPedido h1 { margin-top: 14px; color: var(--color-texto); font-family: var(--font-display); font-size: 43px; font-weight: 400; letter-spacing: -.02em; line-height: 1; }
+.cabeceraPedido h1 { margin-top: 14px; color: var(--color-texto); font-family: var(--font-display); font-size: var(--type-page-title); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
 .estadoPedido { margin-top: 2px; padding: 6px 14px; border-radius: 8px; background: var(--color-crudo); color: var(--color-texto-suave); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .estadoENVIADO { background: var(--color-info-bg); color: var(--color-info); }
 .estadoPENDIENTE, .estadoPREPARANDO, .estadoLISTO_PARA_RETIRO { background: var(--color-aviso-bg); color: var(--color-aviso); }

@@ -47,7 +47,7 @@
   margin-top: 27px;
   color: var(--color-texto);
   font-family: var(--font-display);
-  font-size: clamp(35px, 5vw, 47px);
+  font-size: clamp(28px, 3.2vw, 38px);
   font-weight: 400;
   letter-spacing: -.025em;
   line-height: 1.05;
@@ -140,4 +140,73 @@
   .resumenPedido dt, .resumenPedido dd { font-size: 13px; }
   .acciones { width: 100%; flex-direction: column; }
   .botonOscuro, .botonSecundario { width: 100%; }
+}
+
+/* Confirmación y estados del pago, con la misma paleta sobria del checkout. */
+.pantalla {
+  width: min(100%, 760px);
+  overflow: visible;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.logo {
+  width: fit-content;
+  padding: 10px 0;
+  border: 0;
+  color: #465366;
+  font-weight: 550;
+}
+.logo > span { color: #3158c9; font-size: 18px; }
+.logo:hover { color: #3158c9; }
+
+.contenido {
+  align-items: center;
+  margin-top: 34px;
+  padding: clamp(28px, 5vw, 52px);
+  border: 1px solid #e1e6ed;
+  border-radius: 16px;
+  background: #fff;
+  box-shadow: 0 12px 36px rgba(24, 37, 56, .045);
+  text-align: center;
+}
+
+.iconoEstado { width: 56px; height: 56px; font-size: 21px; }
+.iconoPendiente { background: #eef1fc; color: #3158c9; }
+.iconoExito { background: #e8f3ed; color: #28704c; }
+.iconoError { background: #f9ebe7; color: #a83d2b; }
+.contenido h1 { margin-top: 22px; font-size: clamp(26px, 3vw, 34px); font-weight: 600; letter-spacing: -.035em; }
+.contenido > p { max-width: 46ch; margin-top: 11px; font-size: 14px; }
+.contenido > p strong { color: #182538; font-weight: 600; }
+.progreso { height: 4px; margin-top: 24px; background: #e9edf2; }
+.progreso::after { background: #3158c9; }
+
+.resumenPedido {
+  margin-top: 24px;
+  padding: 12px 20px;
+  border-color: #e1e6ed;
+  border-radius: 11px;
+  background: #f8f9fb;
+  text-align: left;
+}
+.resumenPedido > div { padding: 11px 0; }
+.resumenPedido dt { font-size: 12px; }
+.resumenPedido dd { font-size: 13px; }
+.etiquetaPagada { background: #e8f3ed; color: #28704c; }
+.resumenPedido .total dd { color: #182538; font-size: 24px; }
+
+.acciones { justify-content: center; margin-top: 22px; }
+.botonPrimario, .botonOscuro, .botonSecundario { min-height: 46px; border-radius: 9px; font-size: 13px; }
+.botonPrimario, .botonOscuro { background: #182538; }
+.botonPrimario:hover, .botonOscuro:hover { background: #263a59; }
+.botonSecundario { border-color: #dfe4eb; color: #465366; }
+.botonSecundario:hover { border-color: #aebbd0; background: #f7f8fa; }
+
+@media (max-width: 680px) {
+  .pantalla { width: 100%; }
+  .logo { padding: 12px 18px; }
+  .contenido { margin: 18px 16px 0; padding: 28px 20px; border-radius: 13px; }
+  .resumenPedido { padding: 10px 14px; }
 }

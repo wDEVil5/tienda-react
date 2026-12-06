@@ -5,17 +5,17 @@
   bottom: 0;
   width: 400px;
   max-width: 90vw;
-  background-color: var(--color-fondo);
-  border-left: 1px solid var(--color-borde);
+  background-color: #fff;
+  border-left: 1px solid #e2e7ee;
   z-index: 1000;
-  box-shadow: -4px 0 24px rgba(28, 27, 24, 0.12);
+  box-shadow: -18px 0 48px rgba(20, 31, 48, 0.16);
 
   /* columna flex de altura completa */
   display: flex;
   flex-direction: column;
 
   transform: translateX(100%); /* cerrado: fuera de pantalla (derecha) */
-  transition: transform 0.3s ease; /* anima el movimiento en AMBOS sentidos */
+  transition: transform 280ms cubic-bezier(.22, .8, .24, 1);
   will-change: transform;
 }
 
@@ -28,42 +28,56 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: var(--e-lg);
-  border-bottom: 1px solid var(--color-borde-2);
+  min-height: 76px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #edf0f4;
+  background: #fff;
   flex-shrink: 0;
 }
 
 .titulo {
   font-family: var(--font-display);
-  font-size: 23px;
-  font-weight: 400;
-  color: var(--color-texto);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -.025em;
+  color: #202735;
 }
 
 .cerrar {
   display: flex;
   align-items: center;
   justify-content: center;
-  width: 32px;
-  height: 32px;
-  background-color: var(--color-crudo);
-  border: none;
-  border-radius: var(--radio-control);
-  color: var(--color-texto);
+  width: 38px;
+  height: 38px;
+  background-color: #f6f7f9;
+  border: 1px solid #e7ebf0;
+  border-radius: 10px;
+  color: #354052;
   font-size: 15px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 
 .cerrar:hover {
-  background-color: var(--color-borde);
+  border-color: #d7e0f5;
+  background-color: #eef2fc;
+  color: #3158c9;
+}
+
+.cerrar:focus-visible,
+.eliminar:focus-visible,
+.pagar:focus-visible,
+.seguir:focus-visible,
+.vaciar:focus-visible {
+  outline: 2px solid #3158c9;
+  outline-offset: 3px;
 }
 
 /* Zona 2: lista scrolleable */
 .lista {
   flex: 1;
   overflow-y: auto;
-  padding: 0 var(--e-lg);
+  padding: 4px 24px 0;
   display: flex;
   flex-direction: column;
 }
@@ -72,22 +86,22 @@
   position: relative;
   display: flex;
   align-items: flex-start;
-  gap: var(--e-md);
-  padding: var(--e-lg) 0;
-  border-bottom: 1px solid var(--color-borde-2);
+  gap: 14px;
+  padding: 17px 0;
+  border-bottom: 1px solid #edf0f4;
 }
 
 .imagenWrap {
-  flex: 0 0 64px;
-  width: 64px;
-  height: 64px;
+  flex: 0 0 72px;
+  width: 72px;
+  height: 72px;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: var(--e-sm);
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde-2);
-  border-radius: var(--radio-campo);
+  padding: 7px;
+  background-color: #f6f7f9;
+  border: 1px solid #eef0f3;
+  border-radius: 11px;
 }
 
 /* El item enlaza a su producto: el ancla llena el cuadro de la imagen. */
@@ -122,15 +136,15 @@
 }
 
 .itemNombre {
-  display: block;
-  font-size: 13.5px;
-  font-weight: 500;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  font-size: var(--type-small);
+  font-weight: 550;
   line-height: 1.35;
   color: var(--color-texto);
   text-decoration: none;
   overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
 }
 
 .itemNombre:hover {
@@ -141,7 +155,7 @@
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
-  font-size: 11.5px;
+  font-size: 12px;
   color: var(--color-texto-tenue);
 }
 
@@ -163,7 +177,8 @@
 }
 
 .eliminar:hover {
-  color: var(--color-oferta);
+  color: #b43b3b;
+  background: #fff1f1;
 }
 
 .filaInferior {
@@ -177,7 +192,7 @@
 .subtotal {
   flex-shrink: 0;
   font-family: var(--font-precio);
-  font-size: var(--tam-precio-drawer-subtotal);
+  font-size: 15px;
   font-weight: var(--peso-precio);
   letter-spacing: var(--tracking-precio);
   font-variant-numeric: var(--numeros-precio);
@@ -273,11 +288,11 @@
 
 /* Zona 3: total fijo abajo */
 .pie {
-  padding: var(--e-lg);
-  border-top: 1px solid var(--color-borde);
+  padding: 18px 24px 20px;
+  border-top: 1px solid #e7ebf1;
   flex-shrink: 0;
-  background-color: var(--color-fondo);
-  box-shadow: 0 -8px 12px -8px rgba(28, 27, 24, 0.1);
+  background-color: #fff;
+  box-shadow: 0 -10px 24px -22px rgba(20, 31, 48, .2);
 }
 
 /* Desglose de precios sobre el total. */
@@ -303,7 +318,7 @@
 }
 
 .envioGratis {
-  color: var(--color-acento); /* verde: envío gratis */
+  color: #3158c9;
   font-weight: 500;
 }
 
@@ -333,8 +348,8 @@
   width: 100%;
   height: 50px;
   border: none;
-  border-radius: var(--radio-control);
-  background-color: var(--color-acento);
+  border-radius: 10px;
+  background-color: #1d2b40;
   color: #fff;
   font-family: inherit;
   font-size: 14.5px;
@@ -344,7 +359,7 @@
 }
 
 .pagar:hover {
-  background-color: #285d40;
+  background-color: #2b4263;
 }
 
 /* Fila secundaria: "Seguir comprando" (izq) y "Vaciar carrito" (der). */
@@ -371,7 +386,7 @@
 }
 
 .seguir:hover {
-  color: var(--color-texto);
+  color: #202735;
 }
 
 .vaciar {
@@ -379,7 +394,7 @@
 }
 
 .vaciar:hover {
-  color: var(--color-oferta);
+  color: #b43b3b;
 }
 
 /* Escritorio: drawer más amplio y filas de producto con mejor jerarquía. */
@@ -390,22 +405,22 @@
 
   .cabecera,
   .pie {
-    padding: 20px var(--e-xl);
+    padding: 18px 24px;
   }
 
   .lista {
-    padding: 0 var(--e-xl);
+    padding: 4px 24px 0;
   }
 
   .item {
-    gap: var(--e-lg);
-    padding: 20px 0;
+    gap: 14px;
+    padding: 17px 0;
   }
 
   .imagenWrap {
-    flex-basis: 72px;
-    width: 72px;
-    height: 72px;
+    flex-basis: 76px;
+    width: 76px;
+    height: 76px;
   }
 
   .itemNombre {
@@ -474,11 +489,11 @@
   }
 
   .titulo {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .lista {
-    padding: 0 var(--e-md);
+    padding: 4px 16px 0;
   }
 
   .item {
@@ -487,9 +502,9 @@
   }
 
   .imagenWrap {
-    flex-basis: 56px;
-    width: 56px;
-    height: 56px;
+    flex-basis: 62px;
+    width: 62px;
+    height: 62px;
     padding: var(--e-xs);
   }
 
@@ -503,7 +518,7 @@
   }
 
   .filaResumen {
-    font-size: 12.5px;
+    font-size: var(--type-caption);
   }
 
   .total {
@@ -543,5 +558,16 @@
     min-width: 0;
     padding: 0 var(--e-sm);
     white-space: nowrap;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrito,
+  .cerrar,
+  .eliminar,
+  .pagar,
+  .seguir,
+  .vaciar {
+    transition: none;
   }
 }

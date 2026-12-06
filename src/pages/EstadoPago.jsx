@@ -141,7 +141,7 @@ function PagoAprobado({ pago, estaAutenticado }) {
     <EstadoBase>
       <span className={`${styles.iconoEstado} ${styles.iconoExito}`} aria-hidden="true"><i className="fa-solid fa-check" /></span>
       <h1>¡Gracias por tu compra!</h1>
-      <p>Pago confirmado por webhook. Te enviamos el detalle a <strong>{pedido.contactoEmail}</strong>.</p>
+      <p>Te enviamos el detalle de la compra a <strong>{pedido.contactoEmail}</strong>.</p>
       <dl className={styles.resumenPedido}>
         <div><dt>Pedido</dt><dd>#SE-{pedido.numero}</dd></div>
         <div><dt>Estado</dt><dd><span className={styles.etiquetaPagada}>Pagada</span></dd></div>

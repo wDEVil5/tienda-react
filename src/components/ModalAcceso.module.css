@@ -4,35 +4,41 @@
   z-index: 1000;
   display: grid;
   place-items: center;
-  padding: 24px;
+  padding: 20px;
   overflow-y: auto;
-  background: rgba(26, 31, 28, .42);
-  /* El prefijo -webkit- va PRIMERO y la estándar al final: en ese orden es
-     como la cascada deja ganar a la estándar, y además evita que el
-     minificador de rolldown-vite funda ambas en solo la -webkit- (lo que
-     dejaba a Firefox/algunos Android sin blur en producción). */
-  -webkit-backdrop-filter: blur(9px);
-  backdrop-filter: blur(9px);
-  animation: aparecer .2s ease-out;
+  background: rgba(17, 27, 43, 0.48);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
+  animation: aparecer 180ms ease-out;
 }
 
 .dialogo {
   width: min(100%, 500px);
-  overflow: hidden;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-tarjeta);
-  background: var(--color-fondo);
-  box-shadow: 0 26px 70px rgba(18, 23, 20, .24);
-  animation: subir .26s cubic-bezier(.16, 1, .3, 1);
+  max-height: calc(100dvh - 40px);
+  overflow-y: auto;
+  border: 1px solid #e2e7ee;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 28px 80px rgba(9, 20, 36, 0.28);
+  animation: subir 220ms cubic-bezier(.16, 1, .3, 1);
 }
 
-/* Sin wordmark: la cabecera solo aloja la X, arrinconada arriba a la derecha.
-   Sin borde ni fondo para que las pestañas sean lo primero (aspecto pleno). */
 .cabecera {
+  min-height: 62px;
   display: flex;
-  justify-content: flex-end;
-  padding: 12px 12px 0;
-  background: transparent;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 26px;
+  border-bottom: 1px solid #edf0f4;
+}
+
+.marca {
+  color: #172942;
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.06em;
+  line-height: 1;
+  text-decoration: none;
 }
 
 .cerrar {
@@ -40,97 +46,141 @@
   height: 34px;
   display: grid;
   place-items: center;
-  border: none;
+  border: 1px solid transparent;
   border-radius: 50%;
-  background: var(--color-crudo);
-  color: var(--color-texto-2);
+  background: #f1f3f6;
+  color: #526174;
   font: inherit;
-  font-size: 26px;
-  line-height: 1;
   cursor: pointer;
-  transition: background-color .18s ease, color .18s ease;
+  transition: color 150ms ease, background-color 150ms ease;
 }
-.cerrar:hover { background: var(--color-borde); color: var(--color-texto); }
-.cerrar:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 2px; }
 
-/* Aviso dinámico: por qué se pide iniciar sesión (favoritos, calificar, etc.). */
+.cerrar span {
+  font-size: 23px;
+  line-height: 1;
+}
+
+.cerrar:hover {
+  background: #e7ebf1;
+  color: #172942;
+}
+
+.cerrar:focus-visible,
+.pestana:focus-visible {
+  outline: 2px solid #3158c9;
+  outline-offset: 2px;
+}
+
 .aviso {
   display: flex;
-  align-items: center;
-  gap: 8px;
-  margin: 4px 24px 0;
-  padding: 11px 14px;
-  border-radius: var(--radio-caja, 10px);
-  background: var(--color-acento-bg, #e8f0ea);
-  color: var(--color-acento);
-  font-size: 13.5px;
-  font-weight: 600;
-  line-height: 1.4;
+  align-items: flex-start;
+  gap: 9px;
+  margin: 18px 30px 0;
+  padding: 11px 13px;
+  border: 1px solid #dce5f3;
+  border-radius: 9px;
+  background: #f3f6fb;
+  color: #344d6d;
+  font-size: var(--type-small);
+  line-height: 1.45;
+}
+
+.aviso i {
+  margin-top: 2px;
+  color: #3158c9;
 }
 
 .pestanas {
   position: relative;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 4px;
-  margin: 10px 34px 0;
+  gap: 3px;
+  margin: 18px 30px 0;
   padding: 4px;
-  border-radius: var(--radio-control);
-  background: var(--color-crudo);
+  border: 1px solid #e5e9ef;
+  border-radius: 10px;
+  background: #f2f4f7;
 }
 
-/* Un solo indicador se desliza entre ambas opciones. Evita el salto visual de
-   pintar/despintar dos botones independientes al cambiar de modo. */
 .indicadorPestana {
   position: absolute;
   top: 4px;
   bottom: 4px;
   left: 4px;
-  width: calc(50% - 6px);
-  border-radius: calc(var(--radio-control) - 4px);
-  background: var(--color-superficie);
-  box-shadow: 0 1px 3px rgba(28, 27, 24, .08);
-  transition: transform .3s cubic-bezier(.16, 1, .3, 1);
+  width: calc(50% - 5.5px);
+  border: 1px solid #e3e8ef;
+  border-radius: 7px;
+  background: #fff;
+  box-shadow: 0 1px 2px rgba(17, 27, 43, 0.06);
+  transition: transform 260ms cubic-bezier(.2, .8, .2, 1);
 }
-.pestanasRegistro .indicadorPestana { transform: translateX(calc(100% + 4px)); }
+
+.pestanasRegistro .indicadorPestana {
+  transform: translateX(calc(100% + 3px));
+}
 
 .pestana {
   position: relative;
   z-index: 1;
-  min-height: 38px;
-  border: none;
-  border-radius: calc(var(--radio-control) - 4px);
+  min-height: 39px;
+  border: 0;
+  border-radius: 7px;
   background: transparent;
-  color: var(--color-texto-suave);
+  color: #667487;
   font: inherit;
-  font-size: 13px;
+  font-size: var(--type-small);
   cursor: pointer;
-  transition: background-color .18s ease, color .18s ease, box-shadow .18s ease;
+  transition: color 150ms ease;
 }
+
 .pestanaActiva {
-  color: var(--color-texto);
+  color: #172942;
   font-weight: 600;
 }
-.pestana:focus-visible { outline: 2px solid var(--color-acento); outline-offset: 2px; }
 
-/* El panel se vuelve a montar al cambiar de pestaña: esta entrada corta evita
-   un intercambio seco sin demorar el foco ni la disponibilidad del formulario. */
-.panelModo { animation: cambiarModo .22s cubic-bezier(.16, 1, .3, 1); }
+.panelModo {
+  animation: cambiarModo 200ms ease-out;
+}
 
 @keyframes cambiarModo {
-  from { opacity: 0; transform: translateY(6px); }
+  from { opacity: 0; transform: translateY(4px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-@keyframes aparecer { from { opacity: 0; } to { opacity: 1; } }
-@keyframes subir { from { opacity: 0; transform: translateY(12px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes aparecer {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes subir {
+  from { opacity: 0; transform: translateY(8px) scale(.99); }
+  to { opacity: 1; transform: none; }
+}
 
 @media (max-width: 520px) {
-  .overlay { padding: 12px; place-items: start center; }
-  .dialogo { margin-block: 12px; }
-  .pestanas { margin-inline: 22px; }
+  .overlay {
+    align-items: start;
+    padding: 10px;
+  }
+
+  .dialogo {
+    max-height: calc(100dvh - 20px);
+    margin-block: 0;
+    border-radius: 14px;
+  }
+
+  .cabecera { padding-inline: 20px; }
+  .pestanas { margin-inline: 20px; }
+  .aviso { margin-inline: 20px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .overlay, .dialogo, .panelModo { animation: none; }
+  .overlay,
+  .dialogo,
+  .panelModo,
+  .indicadorPestana,
+  .cerrar {
+    animation: none;
+    transition: none;
+  }
 }

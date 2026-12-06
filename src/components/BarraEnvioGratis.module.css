@@ -16,9 +16,20 @@
   border-radius: var(--radio-caja);
 }
 
+.drawer {
+  padding: 12px 24px;
+  border-bottom: 1px solid #e7ebf1;
+  background: #f7f8fa;
+}
+
+.drawer .texto { color: #526074; }
+.drawer .texto i { margin-right: 5px; color: #3158c9; }
+.drawer .pista { height: 5px; background: #e4e8ef; }
+.drawer .relleno { background: #3158c9; }
+
 .texto {
   color: var(--color-texto-2);
-  font-size: 12.5px;
+  font-size: var(--type-caption);
   line-height: 1.4;
 }
 

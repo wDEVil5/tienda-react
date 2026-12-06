@@ -93,7 +93,7 @@
   margin-top: 11px;
   color: var(--color-texto);
   font-family: var(--font-display);
-  font-size: 43px;
+  font-size: var(--type-page-title);
   font-weight: 400;
   letter-spacing: -.02em;
   line-height: 1;
@@ -134,7 +134,7 @@
 .cabeceraTarjeta p {
   margin-top: 6px;
   color: var(--color-texto-suave);
-  font-size: 13.5px;
+  font-size: var(--type-small);
   line-height: 1.45;
 }
 
@@ -199,7 +199,7 @@
   font-size: 11px;
 }
 
-.aviso p { color: var(--color-texto-suave); font-size: 12.5px; line-height: 1.5; }
+.aviso p { color: var(--color-texto-suave); font-size: var(--type-caption); line-height: 1.5; }
 
 .acciones {
   grid-column: span 2;
@@ -313,7 +313,7 @@
   transition: transform .2s ease;
 }
 .interruptorActivo .interruptorBolita { transform: translateX(21px); }
-.errorBoletin { margin-top: 6px; color: var(--color-oferta); font-size: 12.5px; }
+.errorBoletin { margin-top: 6px; color: var(--color-oferta); font-size: var(--type-caption); }
 
 .accionDestructiva {
   border-color: #c2472d !important;
@@ -381,14 +381,14 @@
 .cerrarModal:disabled { cursor: wait; opacity: .7; }
 
 .formularioContrasena { display: flex; flex-direction: column; gap: 17px; padding: 26px 30px 30px; }
-.introduccionModal { color: var(--color-texto-suave); font-size: 13.5px; line-height: 1.5; }
+.introduccionModal { color: var(--color-texto-suave); font-size: var(--type-small); line-height: 1.5; }
 .campoContrasena { display: flex; flex-direction: column; gap: 7px; color: var(--color-texto-2); font-size: 13px; }
 .campoContrasena input { min-height: 48px; padding: 11px 13px; border: 1px solid var(--color-borde); border-radius: var(--radio-campo); background: var(--color-superficie); color: var(--color-texto); font: inherit; font-size: 15px; }
 .campoContrasena input:focus { outline: none; border-color: var(--color-acento); box-shadow: 0 0 0 3px var(--color-acento-bg); }
 
 .avisoSesiones { display: flex; align-items: flex-start; gap: 11px; padding: 14px 15px; border-radius: var(--radio-caja); background: var(--color-crudo); color: var(--color-texto-suave); }
 .avisoSesiones i { margin-top: 2px; color: var(--color-acento); font-size: 13px; }
-.avisoSesiones p { font-size: 12.5px; line-height: 1.45; }
+.avisoSesiones p { font-size: var(--type-caption); line-height: 1.45; }
 .errorModal { margin: -4px 0 0; color: var(--color-oferta); font-size: 13px; line-height: 1.45; }
 
 .accionesModal { display: flex; justify-content: flex-end; gap: 10px; margin-top: 3px; }
@@ -424,7 +424,7 @@
   .navegacion { min-height: auto; flex-direction: row; overflow-x: auto; padding: 12px 16px; border-right: 0; border-bottom: 1px solid var(--color-borde); }
   .navegacion a, .navActiva { width: auto; flex: 0 0 auto; padding: 9px 12px; font-size: 13px; white-space: nowrap; }
   .contenido { padding: 30px 18px 36px; }
-  .encabezadoPagina h1 { font-size: 36px; }
+  .encabezadoPagina h1 { font-size: 30px; }
   .tarjeta { padding: 24px 20px; }
   .cabeceraTarjeta, .ajuste { align-items: flex-start; flex-direction: column; }
   .formulario { grid-template-columns: 1fr; }

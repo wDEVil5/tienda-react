@@ -165,7 +165,7 @@
 
 .marca {
   color: var(--color-texto-2);
-  font-size: 12.5px;
+  font-size: var(--type-caption);
   font-weight: 700;
   line-height: 1.2;
   /* Reservada aunque el producto no tenga marca (espacio en blanco). */

@@ -1,223 +1,141 @@
-/* Sección "Categorías" — layout bento asimétrico. Colores/tipografías por tokens
-   del handoff (--color-*, --font-*), no hex sueltos. */
-
 .seccion {
-  padding: var(--e-2xl) 0;
+  padding: clamp(34px, 5vw, 64px) 0;
+  background: #f5f7fb;
 }
 
-/* Mismo contenedor que los carruseles → el contenido alinea con el resto del Home. */
 .inner {
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 var(--e-2xl);
+  width: min(100% - 48px, 1320px);
+  margin-inline: auto;
 }
 
-/* Recuadro de fondo de la sección (llena el ancho alineado). */
-.caja {
-  padding: 44px 40px 48px;
-  background: var(--color-fondo);
-  border: 1px solid var(--color-borde-2);
-  border-radius: 20px;
-}
-
-/* ---- Encabezado ---- */
 .header {
-  margin-bottom: 26px;
-}
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-acento);
-  margin: 0 0 8px;
-}
-.titulo {
-  font-family: var(--font-display);
-  font-size: 34px;
-  font-weight: 600;
-  letter-spacing: -0.03em;
-  line-height: 1.05;
-  color: var(--color-texto);
-  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 18px;
 }
 
-/* ---- Grilla bento ---- */
+.titulo {
+  color: #202735;
+  font-family: var(--font-ui);
+  font-size: clamp(22px, 2vw, 27px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.2;
+}
+
+.accion {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #3158c9;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.accion span,
+.flecha { transition: transform 180ms ease, background-color 180ms ease, color 180ms ease; }
+.accion:hover span { transform: translate(2px, -2px); }
+
 .grid {
   display: grid;
-  grid-template-columns: 1.35fr 1fr 1fr;
-  grid-auto-rows: 150px;
-  gap: 14px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+  gap: 12px;
 }
 
-/* Tarjeta base: toda el área es clickeable; contenido pegado abajo. */
 .tarjeta {
-  position: relative;
-  overflow: hidden;
-  border-radius: 18px;
+  min-height: 106px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 34px;
+  grid-template-rows: auto auto;
+  align-content: center;
+  align-items: center;
+  column-gap: 16px;
+  padding: 18px 20px;
+  border: 1px solid #e1e6ee;
+  border-radius: 12px;
+  background: #fff;
+  color: #202735;
   text-decoration: none;
-  color: inherit;
-  transition: transform 0.18s ease;
+  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
-.tarjeta:hover {
-  transform: translateY(-3px);
+
+a.tarjeta:hover {
+  border-color: #c8d3e8;
+  background: #fcfdff;
+  box-shadow: 0 5px 16px rgba(27, 42, 69, .06);
 }
-.tarjeta:focus-visible {
-  outline: 2px solid var(--color-acento);
+
+.tarjeta:focus-visible,
+.accion:focus-visible {
+  outline: 2px solid #3158c9;
   outline-offset: 3px;
 }
 
-/* Textura diagonal sutil (queda bajo el texto). */
-.textura {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image: repeating-linear-gradient(135deg, rgba(255, 255, 255, 0.06) 0 2px, transparent 2px 12px);
-}
-
-.imagen {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-/* Contenido por encima de textura/imagen. */
-.contenido {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-}
-
-/* ---- Destacada ---- */
-.destacada {
-  grid-column: 1;
-  grid-row: span 2;
-  background: var(--color-acento);
-  padding: 26px;
-}
-.destacada .contenido {
-  justify-content: space-between;
-}
-/* Con imagen: overlay para mantener contraste del texto. */
-.destacada .imagen + .contenido::before {
-  content: "";
-  position: absolute;
-  inset: -26px;
-  z-index: -1;
-  background: linear-gradient(to top, rgba(10, 32, 22, 0.85), rgba(10, 32, 22, 0.15));
-}
-.badge {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.65);
-}
-.nombreDestacada {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 32px;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  line-height: 1.05;
-  color: #fff;
-}
-.metaDestacada {
-  display: block;
-  margin-top: 6px;
-  font-size: 14px;
-  color: rgba(255, 255, 255, 0.72);
-}
-
-/* ---- Secundarias ---- */
-.secundaria {
-  background: var(--color-crudo);
-  padding: 22px;
-}
-.secundaria .contenido {
-  justify-content: flex-end;
-}
-.secundaria .textura {
-  background-image: repeating-linear-gradient(135deg, rgba(47, 107, 74, 0.06) 0 2px, transparent 2px 12px);
-}
 .nombre {
-  font-family: var(--font-display);
-  font-size: 20px;
+  min-width: 0;
+  grid-column: 1;
+  grid-row: 1;
+  font-size: 16px;
   font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--color-texto);
-}
-.conteo {
-  margin-top: 2px;
-  font-size: 13px;
-  color: var(--color-texto-tenue);
+  letter-spacing: -.015em;
+  line-height: 1.3;
 }
 
-/* Próximamente: sin relleno, solo borde; no es enlace. */
-.proximamente {
-  background: transparent;
-  border: 1px solid var(--color-borde);
-  cursor: default;
-}
-.proximamente:hover {
-  transform: none;
+.detalle {
+  grid-column: 1;
+  grid-row: 2;
+  margin-top: 4px;
+  color: #768194;
+  font-size: 12px;
+  line-height: 1.3;
 }
 
-/* ---- CTA ---- */
-.cta {
-  background: var(--color-acento-bg);
-  padding: 22px;
-}
-.cta .contenido {
-  justify-content: space-between;
-}
-.ctaTexto {
-  font-family: var(--font-display);
-  font-size: 20px;
-  font-weight: 600;
-  color: var(--color-acento);
-}
 .flecha {
-  font-size: 22px;
+  width: 32px;
+  height: 32px;
+  display: grid;
+  grid-column: 2;
+  grid-row: 1 / 3;
+  place-items: center;
+  border: 1px solid #e8ecf2;
+  border-radius: 50%;
+  color: #52637d;
+  font-size: 16px;
   line-height: 1;
-  color: var(--color-acento);
-  transition: transform 0.18s ease;
-}
-.cta:hover .flecha {
-  transform: translateX(4px);
 }
 
-/* ---- Responsive ---- */
-@media (max-width: 1023px) {
-  .inner {
-    padding: 0 var(--e-xl);
-  }
-  .caja {
-    padding: 32px 24px 36px;
-  }
-  .grid {
-    grid-template-columns: 1fr 1fr;
-    grid-auto-rows: 140px;
-  }
-  .destacada {
-    grid-column: 1 / -1;
-    grid-row: auto;
-    min-height: 180px;
-  }
+a.tarjeta:hover .flecha {
+  transform: translate(2px, -2px);
+  border-color: #d9e2f4;
+  background: #f1f4fc;
+  color: #3158c9;
 }
 
-@media (max-width: 639px) {
-  .titulo {
-    font-size: 26px;
-  }
-  .grid {
-    grid-template-columns: 1fr;
-    grid-auto-rows: 110px;
-  }
-  .destacada {
-    min-height: 160px;
-  }
+.inactiva { background: #f9fafc; color: #586477; }
+.inactiva .flecha { visibility: hidden; }
+
+@media (max-width: 760px) {
+  .inner { width: min(100% - 32px, 600px); }
+  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tarjeta { min-height: 94px; padding: 15px; column-gap: 10px; }
+}
+
+@media (max-width: 480px) {
+  .inner { width: min(100% - 28px, 400px); }
+  .header { margin-bottom: 14px; }
+  .titulo { font-size: 21px; }
+  .accion { gap: 5px; font-size: 12px; }
+  .grid { gap: 8px; }
+  .tarjeta { min-height: 88px; padding: 13px; }
+  .nombre { font-size: 14px; }
+  .detalle { font-size: 11px; }
+  .flecha { width: 28px; height: 28px; font-size: 14px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tarjeta, .flecha, .accion span { transition: none; }
 }

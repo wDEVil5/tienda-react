@@ -13,7 +13,7 @@
   color: #fff;
   border-radius: var(--radio-caja);
   box-shadow: 0 8px 24px rgba(28, 27, 24, 0.22);
-  font-size: 13.5px;
+  font-size: var(--type-small);
 
   animation: entrar 0.25s ease;
 }
@@ -52,7 +52,7 @@
   background: transparent;
   color: var(--color-acento-claro);
   font-family: inherit;
-  font-size: 12.5px;
+  font-size: var(--type-caption);
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.02em;
@@ -93,7 +93,7 @@
   flex-shrink: 0;
   text-transform: none;
   letter-spacing: 0;
-  font-size: 13.5px;
+  font-size: var(--type-small);
 }
 
 /* Respetar a quien prefiere menos movimiento. */

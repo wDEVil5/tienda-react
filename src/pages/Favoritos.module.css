@@ -14,7 +14,7 @@
 
 .encabezado h1 {
   font-family: var(--font-display);
-  font-size: 43px;
+  font-size: var(--type-page-title);
   font-weight: 400;
   letter-spacing: -0.02em;
   line-height: 1;

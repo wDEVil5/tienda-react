@@ -39,10 +39,10 @@
   margin-top: 34px;
   color: var(--color-texto);
   font-family: var(--font-display);
-  font-size: 42px;
-  font-weight: 400;
-  letter-spacing: -.02em;
-  line-height: 1;
+  font-size: var(--type-page-title);
+  font-weight: 600;
+  letter-spacing: -.035em;
+  line-height: 1.1;
 }
 
 .descripcion {

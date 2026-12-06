@@ -44,7 +44,7 @@ function Campo({ id, etiqueta, error, ...props }) {
   );
 }
 
-function Acceso({ modo, enModal = false, alCompletar, alCambiarModo }) {
+function Acceso({ modo, enModal = false, alCompletar }) {
   const esRegistro = modo === "registro";
   const navegar = useNavigate();
   const ubicacion = useLocation();
@@ -139,12 +139,12 @@ function Acceso({ modo, enModal = false, alCompletar, alCambiarModo }) {
   const contenido = (
     <div className={styles.contenido}>
         <h1 id="titulo-acceso" className={styles.titulo}>
-          {esRegistro ? "Crea tu cuenta" : "Entra a tu cuenta"}
+          {esRegistro ? "Crea tu cuenta" : "Inicia sesión"}
         </h1>
         <p className={styles.intro}>
           {esRegistro
-            ? "Toma menos de un minuto."
-            : "Tus pedidos, direcciones y pagos en un solo lugar."}
+            ? "Guarda tus datos y consulta tus pedidos cuando quieras."
+            : "Accede para consultar tus pedidos y datos."}
         </p>
 
         <form className={styles.formulario} onSubmit={enviarFormulario} noValidate>
@@ -178,7 +178,7 @@ function Acceso({ modo, enModal = false, alCompletar, alCambiarModo }) {
           )}
           <Campo
             id="email"
-            etiqueta="Email"
+            etiqueta="Correo electrónico"
             error={errores.email}
             type="email"
             autoComplete="email"
@@ -254,12 +254,6 @@ function Acceso({ modo, enModal = false, alCompletar, alCambiarModo }) {
 
           {!esRegistro && (
             <div className={styles.opcionesSesion}>
-              <span className={styles.mantenerSesion}>
-                <span className={styles.checkSesion} aria-hidden="true">
-                  <i className="fa-solid fa-check"></i>
-                </span>
-                Mantener sesión
-              </span>
               <Link className={styles.olvide} to="/recuperar-contrasena">
                 Olvidé mi contraseña
               </Link>
@@ -271,7 +265,7 @@ function Acceso({ modo, enModal = false, alCompletar, alCambiarModo }) {
               ? "Un momento…"
               : esRegistro
                 ? "Crear cuenta"
-                : "Entrar"}
+                : "Iniciar sesión"}
           </button>
         </form>
 
@@ -284,13 +278,11 @@ function Acceso({ modo, enModal = false, alCompletar, alCambiarModo }) {
           Con Google no necesitas contraseña · usamos solo tu nombre y correo.
         </p>
 
-        {!esRegistro && (
+        {!enModal && (
           <div className={styles.alternativa}>
-            <span>¿Primera vez por aquí?</span>
-            {enModal ? (
-              <button className={styles.alternativaBoton} type="button" onClick={() => alCambiarModo?.("registro")}>
-                Crear cuenta
-              </button>
+            <span>{esRegistro ? "¿Ya tienes cuenta?" : "¿Primera vez por aquí?"}</span>
+            {esRegistro ? (
+              <Link to="/login" state={ubicacion.state}>Iniciar sesión</Link>
             ) : (
               <Link to="/registro" state={ubicacion.state}>Crear cuenta</Link>
             )}

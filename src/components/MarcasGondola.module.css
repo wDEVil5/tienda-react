@@ -45,7 +45,7 @@
 }
 
 .nota {
-  font-size: 13.5px;
+  font-size: var(--type-small);
   line-height: 1.5;
   color: var(--color-texto-suave);
   text-align: right;

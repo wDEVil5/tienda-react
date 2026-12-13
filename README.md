@@ -70,8 +70,11 @@ del ID token en el servidor). Cloudinary + Sharp para imágenes y Brandfetch par
 - Carrito persistente (`localStorage`) con deshacer y drawer accesible.
 - **Checkout** en dos pasos (retiro o despacho), cotización en vivo y pago iniciado desde el
   servidor; si falta stock, muestra qué productos y permite **ajustar las cantidades en línea**.
-- Cuentas de cliente: registro/login (correo o Google), recuperación de contraseña, **panel
+- Cuentas de cliente: registro/login (correo o Google), recuperación de contraseña por
+  enlace de un solo uso (también para el staff), **panel
   con resumen**, direcciones, favoritos, historial y detalle de pedidos.
+- **Boletín** con suscripción desde el footer y baja con un clic, y footer con efecto
+  cortina (parallax en escritorio, respeta `prefers-reduced-motion`).
 - Responsive, con foco visible y navegación por teclado.
 
 ### 🔐 Panel de administración
@@ -204,7 +207,11 @@ cd backend && npm test                      # backend
    pipeline, continuando la revisión OWASP API hecha a mano.
 2. Dominio propio para unificar front y API bajo el mismo origen (resuelve las
    cookies cross-site en Safari).
-3. App móvil con React Native / Expo (fase posterior del roadmap).
+3. Evitar el arranque en frío de la API en Render (ping periódico a `/api/health` o plan
+   de pago).
+4. Comercio: cupones de descuento, datos de factura de empresa, más medios de pago
+   (Stripe y transferencia) y carrito asociado a la cuenta.
+5. App móvil con React Native / Expo (fase posterior del roadmap).
 
 El alcance y las decisiones de producto se mantienen en un PRD (Product Requirements Document).
 

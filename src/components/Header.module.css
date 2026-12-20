@@ -76,6 +76,27 @@
   font-size: 14.5px;
   color: var(--bnv-tinta);
 }
+.buscadorLimpiar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: var(--bnv-tenue);
+  cursor: pointer;
+}
+.buscadorLimpiar:hover {
+  background: var(--bnv-neblina);
+  color: var(--bnv-tinta);
+}
+.buscadorLimpiar:focus-visible {
+  outline: 2px solid var(--bnv-tinta);
+  outline-offset: 1px;
+}
 .buscadorEnviar {
   display: inline-flex;
   align-items: center;

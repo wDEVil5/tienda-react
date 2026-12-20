@@ -504,6 +504,21 @@ function Header({
             aria-expanded={buscadorAbierto}
             aria-controls="sugerencias-busqueda"
           />
+          {busqueda && (
+            <button
+              className={styles.buscadorLimpiar}
+              type="button"
+              aria-label="Limpiar búsqueda"
+              onClick={() => {
+                onBuscar?.("");
+                buscadorRef.current?.querySelector("input")?.focus();
+              }}
+            >
+              <Svg size={15}>
+                <path d="m6 6 12 12M18 6 6 18" />
+              </Svg>
+            </button>
+          )}
           <button className={styles.buscadorEnviar} type="submit" aria-label="Buscar">
             <IconoLupa />
           </button>

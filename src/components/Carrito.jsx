@@ -207,6 +207,7 @@ function Carrito({ onCerrar, abierto, productos }) {
                 <div className={styles.filaInferior}>
                   <ControlCantidad
                     cantidad={item.cantidad}
+                    nombreProducto={item.nombre}
                     onDisminuir={() => cambiarCantidad(item.id, -1)}
                     onAumentar={() => cambiarCantidad(item.id, 1)}
                     onFijar={(n) => fijarCantidad(item.id, n)}

@@ -11,6 +11,7 @@ function ControlCantidad({
   onFijar,
   grande = false,
   puedeAumentar = true,
+  nombreProducto = "producto",
 }) {
   // Estado local del texto del input. Permite valores intermedios mientras se
   // escribe (incluido el campo vacío). La verdad final sigue viviendo en el carrito.
@@ -41,7 +42,7 @@ function ControlCantidad({
       <button
         className={styles.boton}
         onClick={onDisminuir}
-        aria-label="Disminuir cantidad"
+        aria-label={`Disminuir cantidad de ${nombreProducto}`}
       >
         −
       </button>
@@ -55,12 +56,12 @@ function ControlCantidad({
         onKeyDown={(e) => {
           if (e.key === "Enter") e.currentTarget.blur();
         }}
-        aria-label="Cantidad"
+        aria-label={`Cantidad de ${nombreProducto}`}
       />
       <button
         className={styles.boton}
         onClick={onAumentar}
-        aria-label="Aumentar cantidad"
+        aria-label={`Aumentar cantidad de ${nombreProducto}`}
         disabled={!puedeAumentar}
       >
         +

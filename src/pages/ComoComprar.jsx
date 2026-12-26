@@ -54,7 +54,7 @@ export default function ComoComprar() {
     <article className={styles.pagina}>
       <CabeceraPagina
         titulo="Cómo comprar"
-        intro="Comprar en SumarketExpress toma solo tres pasos."
+        intro="Comprar en Sumarket toma solo tres pasos."
       />
 
       <ol className={styles.pasos}>

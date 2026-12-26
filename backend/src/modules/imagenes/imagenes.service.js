@@ -6,6 +6,8 @@ const LADO_MINIMO = 800
 const ANCHO_MINIMO_LOGO = 200
 const ALTO_MINIMO_LOGO = 100
 const ANCHO_MINIMO_BANNER = 1000
+// Foto de producto recortada (hero con círculo): se muestra a ~450 px, no a todo el ancho.
+const ANCHO_MINIMO_BANNER_PRODUCTO = 500
 
 export class ErrorImagen extends Error {
   constructor(code, message) {
@@ -43,14 +45,15 @@ export function crearServicioImagenes(
       return almacenamiento.subirImagenProducto(archivo.buffer)
     },
 
-    async subirImagenBanner(archivo) {
+    async subirImagenBanner(archivo, { producto = false } = {}) {
       const metadata = await leerMetadataImagen(archivo, procesadorImagen)
-      // Los banners son anchos (hero): exigimos un ancho mínimo para que no se
-      // vean pixelados a todo el ancho de la pantalla.
-      if (metadata.width < ANCHO_MINIMO_BANNER) {
+      // Los banners de imagen completa van a todo el ancho: exigimos un mínimo para
+      // que no se vean pixelados. El estilo "producto" es una foto recortada, más chica.
+      const minimo = producto ? ANCHO_MINIMO_BANNER_PRODUCTO : ANCHO_MINIMO_BANNER
+      if (metadata.width < minimo) {
         throw new ErrorImagen(
           'BANNER_DIMENSIONS_TOO_SMALL',
-          'El banner debe medir al menos 1000 px de ancho.',
+          `El banner debe medir al menos ${minimo} px de ancho.`,
         )
       }
       return almacenamiento.subirImagenBanner(archivo.buffer)

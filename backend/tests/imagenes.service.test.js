@@ -64,3 +64,17 @@ test('subirLogoMarca admite proporciones de logo desde 200 × 100 píxeles', asy
   assert.equal(resultado.url, 'https://ejemplo.test/logo.webp')
   assert.deepEqual(archivoSubido, Buffer.from('logo'))
 })
+
+test('subirImagenBanner exige 1000 px, salvo el estilo producto que acepta desde 500 px', async () => {
+  const servicio = crearServicioImagenes({ async subirImagenBanner() { return { url: 'u', storageKey: 'k' } } })
+  const buffer = await sharp({
+    create: { width: 600, height: 600, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } },
+  }).png().toBuffer()
+
+  await assert.rejects(
+    () => servicio.subirImagenBanner({ buffer }),
+    (error) => error.code === 'BANNER_DIMENSIONS_TOO_SMALL',
+  )
+  const resultado = await servicio.subirImagenBanner({ buffer }, { producto: true })
+  assert.equal(resultado.storageKey, 'k')
+})

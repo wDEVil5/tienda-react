@@ -574,6 +574,12 @@ model Banner {
   imagenUrl  String    @map("imagen_url")
   storageKey String?   @map("storage_key") @db.VarChar(255)
   enlace     String?   @db.VarChar(500)
+  // Estilo de la diapositiva: "imagen" = imagen completa (comportamiento original);
+  // "producto" = hero editorial (texto + foto de producto sobre un círculo).
+  estilo     String    @default("imagen") @db.VarChar(20)
+  etiqueta   String?   @db.VarChar(60)
+  textoBoton String?   @map("texto_boton") @db.VarChar(40)
+  descuento  Int?
   orden      Int       @default(0)
   activo     Boolean   @default(true)
   empiezaEn  DateTime? @map("empieza_en")

@@ -14,7 +14,16 @@ export function crearRepositorioBanners(cliente = prisma) {
           ],
         },
         orderBy: [{ orden: 'asc' }, { createdAt: 'asc' }],
-        select: { id: true, titulo: true, imagenUrl: true, enlace: true },
+        select: {
+          id: true,
+          titulo: true,
+          imagenUrl: true,
+          enlace: true,
+          estilo: true,
+          etiqueta: true,
+          textoBoton: true,
+          descuento: true,
+        },
       })
     },
 

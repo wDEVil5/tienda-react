@@ -1975,7 +1975,9 @@ export function crearRouterAdmin({
     recibirImagenBanner,
     async (request, response, next) => {
       try {
-        const imagen = await servicio.subirImagenBanner(request.file)
+        const imagen = await servicio.subirImagenBanner(request.file, {
+          producto: request.query.estilo === 'producto',
+        })
         return response.status(201).json({ data: imagen })
       } catch (error) {
         if (error instanceof ErrorImagen) {

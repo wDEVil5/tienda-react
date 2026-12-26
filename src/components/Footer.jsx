@@ -1,8 +1,7 @@
-import { useState, useEffect, useRef } from "react";
+import { useState } from "react";
 import { Link } from "react-router-dom";
 import { suscribirNewsletter, ErrorNewsletterApi } from "../services/newsletterApi.js";
 import { useIdentidad } from "../context/IdentidadContext.jsx";
-import { calcularEstadoApertura } from "../services/identidadApi.js";
 import { useCuenta } from "../context/CuentaContext.jsx";
 import styles from "./Footer.module.css";
 
@@ -54,9 +53,6 @@ function Footer({ productos, onAbrirAcceso }) {
   const identidad = useIdentidad();
   const { estaAutenticado, cargandoSesion } = useCuenta();
 
-  // "Abierto/Cerrado ahora" real, calculado del horario estructurado.
-  const estadoApertura = calcularEstadoApertura(identidad.horario);
-
   // Redes DE LA TIENDA: solo las que el dueño cargó en la identidad. Los links
   // personales del desarrollador van aparte, en la atribución del copyright.
   const redesTienda = [
@@ -64,58 +60,6 @@ function Footer({ productos, onAbrirAcceso }) {
     identidad.facebook && { url: identidad.facebook, icono: "fa-facebook", nombre: "Facebook" },
     identidad.tiktok && { url: identidad.tiktok, icono: "fa-tiktok", nombre: "TikTok" },
   ].filter(Boolean);
-
-  // Efecto "cortina": el footer va fijo al fondo, detrás del contenido. Para que
-  // el contenido reserve exactamente el hueco que revela al scrollear, medimos el
-  // alto REAL del footer (responsive) y lo publicamos como --footer-h en :root; el
-  // lienzo del contenido lo consume con margin-bottom. Al desmontar (checkout y
-  // pantallas privadas no montan footer) se resetea a 0 para no dejar hueco vacío.
-  const footerRef = useRef(null);
-  useEffect(() => {
-    const el = footerRef.current;
-    if (!el) return undefined;
-    const publicar = () => {
-      document.documentElement.style.setProperty("--footer-h", `${el.offsetHeight}px`);
-    };
-    publicar();
-    const observador = new ResizeObserver(publicar);
-    observador.observe(el);
-    return () => {
-      observador.disconnect();
-      document.documentElement.style.setProperty("--footer-h", "0px");
-    };
-  }, []);
-
-  // Parallax de la cortina: el footer "sube" un poco más lento que el contenido al
-  // revelarse, dando profundidad. Publicamos --footer-rev (0 tapado → 1 revelado)
-  // según cuánto falta para el fondo; el CSS lo traduce en un translateY que va de un
-  // pequeño desfase a 0. rAF para no recalcular en cada evento; pasivo para no
-  // bloquear el scroll; se desactiva con prefers-reduced-motion.
-  useEffect(() => {
-    const el = footerRef.current;
-    if (!el) return undefined;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
-    let cuadro = 0;
-    const actualizar = () => {
-      cuadro = 0;
-      const alto = el.offsetHeight || 1;
-      const distanciaAlFondo =
-        document.documentElement.scrollHeight - window.scrollY - window.innerHeight;
-      const revelado = Math.min(Math.max(alto - distanciaAlFondo, 0), alto);
-      el.style.setProperty("--footer-rev", String(revelado / alto));
-    };
-    const alScroll = () => {
-      if (!cuadro) cuadro = window.requestAnimationFrame(actualizar);
-    };
-    actualizar();
-    window.addEventListener("scroll", alScroll, { passive: true });
-    window.addEventListener("resize", alScroll, { passive: true });
-    return () => {
-      window.removeEventListener("scroll", alScroll);
-      window.removeEventListener("resize", alScroll);
-      if (cuadro) window.cancelAnimationFrame(cuadro);
-    };
-  }, []);
 
   const [emailNL, setEmailNL] = useState("");
   const [cargandoNL, setCargandoNL] = useState(false);
@@ -143,70 +87,31 @@ function Footer({ productos, onAbrirAcceso }) {
   };
 
   return (
-    <footer id="footer" ref={footerRef} className={styles.footer}>
+    <footer id="footer" className={styles.footer}>
       <div className={styles.contenedor}>
-        <div className={styles.newsletterBanda}>
-          <div className={styles.newsletter}>
-            <div className={styles.nlTexto}>
-              <p className={styles.nlEyebrow}>Ofertas por correo</p>
-              <h2 className={styles.nlTitulo}>Recibe ofertas y novedades.</h2>
-              <p className={styles.nlSub}>Promociones de la tienda, directo a tu correo.</p>
-            </div>
-            <div className={styles.nlFormWrap}>
-              {exitoNL ? (
-                <div className={styles.nlExito}>
-                  <strong>¡Gracias por suscribirte!</strong>
-                  <p>Pronto recibirás nuestras ofertas.</p>
-                </div>
-              ) : (
-                <form className={styles.nlForm} onSubmit={onSubmitNL}>
-                  <label className={styles.nlCampo}>
-                    <span className={styles.soloLectores}>Correo electrónico</span>
-                    <input
-                      type="email"
-                      placeholder="tu@correo.cl"
-                      aria-label="Tu correo electrónico"
-                      required
-                      value={emailNL}
-                      onChange={(e) => setEmailNL(e.target.value)}
-                      disabled={cargandoNL}
-                    />
-                  </label>
-                  <button type="submit" disabled={cargandoNL}>
-                    {cargandoNL ? "Enviando…" : "Suscribirme"}
-                  </button>
-                </form>
-              )}
-              {errorNL && <p className={styles.nlError} role="alert">{errorNL}</p>}
-              {!exitoNL && <p className={styles.nlNota}>Al suscribirte aceptas la <Link to="/privacidad">política de privacidad</Link>.</p>}
-            </div>
-          </div>
-        </div>
-
-        {/* Marca y tres grupos con destinos funcionales. */}
-        <div className={`${styles.banda} ${styles.columnas}`}>
+        {/* Cuatro columnas: marca + redes, navegación, ayuda/cuenta y boletín. */}
+        <div className={styles.columnas}>
           <div className={styles.colMarca}>
             <Link to="/" className={styles.marca}>Sumarket</Link>
-            {identidad.direccion && <p className={styles.dato}>{identidad.direccion}</p>}
-            {identidad.horarioTexto && <p className={styles.dato}>{identidad.horarioTexto}</p>}
-            {identidad.telefono && <p className={styles.dato}>
-              <a className={styles.datoEnlace} href={`tel:${identidad.telefono.replace(/\s+/g, "")}`}>
-                {identidad.telefono}
-              </a>
-            </p>}
-            {identidad.email && <p className={styles.dato}>
-              <a className={styles.datoEnlace} href={`mailto:${identidad.email}`}>
-                {identidad.email}
-              </a>
-            </p>}
-            {estadoApertura && (
-              <p
-                className={`${styles.abierto} ${estadoApertura.abierta ? "" : styles.cerrado}`}
-                title={identidad.horarioTexto}
-              >
-                <span className={styles.punto} aria-hidden="true"></span>
-                {estadoApertura.abierta ? "Abierto ahora" : "Cerrado ahora"}
-              </p>
+            <p className={styles.lema}>
+              Tu despensa de todos los días, lista para retirar o recibir en casa.
+            </p>
+            {/* Redes de la tienda: solo las cargadas en la identidad. */}
+            {redesTienda.length > 0 && (
+              <div className={styles.redes}>
+                {redesTienda.map((red) => (
+                  <a
+                    key={red.icono}
+                    href={red.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    aria-label={red.nombre}
+                    title={red.nombre}
+                  >
+                    <i className={`fa-brands ${red.icono}`} aria-hidden="true"></i>
+                  </a>
+                ))}
+              </div>
             )}
           </div>
 
@@ -228,9 +133,15 @@ function Footer({ productos, onAbrirAcceso }) {
             ))}
           </AcordeonCol>
 
-          <AcordeonCol titulo="Mi cuenta">
+          <AcordeonCol titulo="Ayuda y cuenta">
+            <Link to="/como-comprar" className={styles.enlace}>Cómo comprar</Link>
+            <Link to="/faq" className={styles.enlace}>Preguntas frecuentes</Link>
+            <Link to="/nosotros" className={styles.enlace}>Sobre Sumarket</Link>
             {estaAutenticado ? (
-              <Link to="/mi-cuenta" className={styles.enlace}>Mi cuenta</Link>
+              <>
+                <Link to="/mi-cuenta" className={styles.enlace}>Mi cuenta</Link>
+                <Link to="/mi-cuenta/pedidos" className={styles.enlace}>Mis pedidos</Link>
+              </>
             ) : (
               <>
                 <button
@@ -251,54 +162,58 @@ function Footer({ productos, onAbrirAcceso }) {
                 </button>
               </>
             )}
-            {estaAutenticado && <Link to="/mi-cuenta/pedidos" className={styles.enlace}>Mis pedidos</Link>}
-            {estaAutenticado && <Link to="/mi-cuenta/datos" className={styles.enlace}>Mis datos</Link>}
           </AcordeonCol>
 
-          <AcordeonCol titulo="Información">
-            <Link to="/como-comprar" className={styles.enlace}>Cómo comprar</Link>
-            <Link to="/faq" className={styles.enlace}>Preguntas frecuentes</Link>
-            <Link to="/nosotros" className={styles.enlace}>Sobre Sumarket</Link>
-          </AcordeonCol>
-        </div>
-
-        {/* Métodos anunciados, redes configuradas y enlaces legales. */}
-        <div className={`${styles.banda} ${styles.utilidades}`}>
-          <p className={styles.pagos}>Pago seguro con <strong>Mercado Pago</strong></p>
-
-          <div className={styles.derecha}>
-            {/* Redes de la tienda: solo las cargadas en la identidad. */}
-            {redesTienda.length > 0 && (
-              <div className={styles.redes}>
-                {redesTienda.map((red) => (
-                  <a
-                    key={red.icono}
-                    href={red.url}
-                    target="_blank"
-                    rel="noreferrer"
-                    aria-label={red.nombre}
-                    title={red.nombre}
-                  >
-                    <i className={`fa-brands ${red.icono}`} aria-hidden="true"></i>
-                  </a>
-                ))}
+          <div className={styles.colNewsletter}>
+            <h2 className={styles.colTituloFijo}>Boletín</h2>
+            {exitoNL ? (
+              <div className={styles.nlExito} role="status">
+                <strong>¡Gracias por suscribirte!</strong>
+                <p>Pronto recibirás nuestras ofertas.</p>
               </div>
+            ) : (
+              <form className={styles.nlForm} onSubmit={onSubmitNL}>
+                <label className={styles.nlCampo}>
+                  <span className={styles.soloLectores}>Correo electrónico</span>
+                  <input
+                    type="email"
+                    placeholder="Tu correo"
+                    required
+                    value={emailNL}
+                    onChange={(e) => setEmailNL(e.target.value)}
+                    disabled={cargandoNL}
+                  />
+                </label>
+                <button type="submit" disabled={cargandoNL}>
+                  {cargandoNL ? "Enviando…" : "Suscribirme"}
+                </button>
+              </form>
             )}
-
+            {errorNL && <p className={styles.nlError} role="alert">{errorNL}</p>}
+            {!exitoNL && (
+              <p className={styles.nlNota}>
+                Recibe ofertas y novedades de la tienda. Al suscribirte aceptas la{" "}
+                <Link to="/privacidad">política de privacidad</Link>.
+              </p>
+            )}
           </div>
         </div>
+      </div>
 
-        {/* Banda 4: legal. */}
-        <div className={styles.legal}>
-          <p className={styles.copyright}>© {new Date().getFullYear()} {identidad.nombre || "Sumarket"}</p>
-          <nav className={styles.legalLinks} aria-label="Legal">
-            <Link to="/terminos" className={styles.enlace}>
-              Términos de servicio
-            </Link>
-            <Link to="/privacidad" className={styles.enlace}>
-              Política de privacidad
-            </Link>
-          </nav>
+      {/* Barra inferior: copyright y legal a la izquierda, medio de pago a la derecha. */}
+      <div className={styles.barra}>
+        <div className={`${styles.contenedor} ${styles.legal}`}>
+          <div className={styles.legalIzq}>
+            <p className={styles.copyright}>© {new Date().getFullYear()} {identidad.nombre || "Sumarket"}</p>
+            <nav className={styles.legalLinks} aria-label="Legal">
+              <Link to="/terminos" className={styles.enlace}>Términos de servicio</Link>
+              <Link to="/privacidad" className={styles.enlace}>Política de privacidad</Link>
+            </nav>
+          </div>
+          <p className={styles.pagos}>
+            <i className="fa-solid fa-lock" aria-hidden="true"></i>
+            Pago seguro con <strong>Mercado Pago</strong>
+          </p>
         </div>
       </div>
     </footer>

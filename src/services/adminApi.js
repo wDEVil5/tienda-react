@@ -516,10 +516,12 @@ export function eliminarBannerAdmin(id, opciones = {}) {
   });
 }
 
-export function subirImagenBannerAdmin(archivo, opciones = {}) {
+// `estilo: "producto"` baja el ancho mínimo (foto recortada, no imagen a todo el ancho).
+export function subirImagenBannerAdmin(archivo, { estilo, ...opciones } = {}) {
   const datos = new FormData();
   datos.append("imagen", archivo);
-  return solicitarAdmin("/admin/banners/imagen", {
+  const consulta = estilo === "producto" ? "?estilo=producto" : "";
+  return solicitarAdmin(`/admin/banners/imagen${consulta}`, {
     ...opciones,
     method: "POST",
     cuerpo: datos,

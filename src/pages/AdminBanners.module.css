@@ -226,6 +226,10 @@
   object-fit: cover;
   display: block;
 }
+/* Foto de producto recortada: se muestra entera, no recortada por el marco. */
+.previaProducto img {
+  object-fit: contain;
+}
 .previaVacia {
   color: var(--color-texto-tenue);
   font-size: 13px;
@@ -269,7 +273,8 @@
   color: var(--color-texto-2);
   font-size: 12.5px;
 }
-.campo input {
+.campo input,
+.campo select {
   min-height: 42px;
   padding: 0 14px;
   border: 1px solid var(--color-borde);
@@ -279,7 +284,8 @@
   font: inherit;
   font-size: 15px;
 }
-.campo input:focus-visible {
+.campo input:focus-visible,
+.campo select:focus-visible {
   outline: 2px solid var(--color-acento);
   outline-offset: 1px;
 }

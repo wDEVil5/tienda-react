@@ -53,12 +53,17 @@ function Footer({ productos, onAbrirAcceso }) {
   const identidad = useIdentidad();
   const { estaAutenticado, cargandoSesion } = useCuenta();
 
-  // Redes DE LA TIENDA: solo las que el dueño cargó en la identidad. Los links
-  // personales del desarrollador van aparte, en la atribución del copyright.
+  // Redes DE LA TIENDA. Las cinco se muestran siempre; si la identidad tiene la URL
+  // (instagram, facebook, tiktok) es un enlace real, si no, un ícono sin acción hasta
+  // que el dueño la cargue. Los links personales del desarrollador van aparte, en la
+  // atribución del copyright.
   const redesTienda = [
-    identidad.instagram && { url: identidad.instagram, icono: "fa-instagram", nombre: "Instagram" },
-    identidad.facebook && { url: identidad.facebook, icono: "fa-facebook", nombre: "Facebook" },
-    identidad.tiktok && { url: identidad.tiktok, icono: "fa-tiktok", nombre: "TikTok" },
+    { icono: "fa-facebook", nombre: "Facebook", url: identidad.facebook },
+    { icono: "fa-twitter", nombre: "Twitter", url: identidad.twitter },
+    { icono: "fa-instagram", nombre: "Instagram", url: identidad.instagram },
+    { icono: "fa-pinterest", nombre: "Pinterest", url: identidad.pinterest },
+    { icono: "fa-youtube", nombre: "YouTube", url: identidad.youtube },
+    identidad.tiktok && { icono: "fa-tiktok", nombre: "TikTok", url: identidad.tiktok },
   ].filter(Boolean);
 
   const [emailNL, setEmailNL] = useState("");
@@ -96,10 +101,9 @@ function Footer({ productos, onAbrirAcceso }) {
             <p className={styles.lema}>
               Tu despensa de todos los días, lista para retirar o recibir en casa.
             </p>
-            {/* Redes de la tienda: solo las cargadas en la identidad. */}
-            {redesTienda.length > 0 && (
-              <div className={styles.redes}>
-                {redesTienda.map((red) => (
+            <div className={styles.redes}>
+              {redesTienda.map((red) =>
+                red.url ? (
                   <a
                     key={red.icono}
                     href={red.url}
@@ -110,9 +114,13 @@ function Footer({ productos, onAbrirAcceso }) {
                   >
                     <i className={`fa-brands ${red.icono}`} aria-hidden="true"></i>
                   </a>
-                ))}
-              </div>
-            )}
+                ) : (
+                  <span key={red.icono} className={styles.redInactiva} title={`${red.nombre} (próximamente)`}>
+                    <i className={`fa-brands ${red.icono}`} aria-hidden="true"></i>
+                  </span>
+                ),
+              )}
+            </div>
           </div>
 
           <AcordeonCol titulo="Explorar">

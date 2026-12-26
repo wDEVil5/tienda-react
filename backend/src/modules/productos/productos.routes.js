@@ -107,7 +107,7 @@ productosRouter.get('/', async (request, response, next) => {
     return response.status(400).json({
       error: {
         code: 'INVALID_QUERY_PARAM',
-        message: 'orden debe ser relevancia, precio-asc, precio-desc o nombre-asc.',
+        message: 'orden debe ser relevancia, precio-asc, precio-desc, nombre-asc o recientes.',
       },
     })
   }

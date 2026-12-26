@@ -262,6 +262,8 @@ function crearOrdenPersistido(orden) {
     'precio-asc': { precio: 'asc' },
     'precio-desc': { precio: 'desc' },
     'nombre-asc': { nombre: 'asc' },
+    // Lo último que se agregó al catálogo primero (sección "Recién agregados").
+    recientes: { createdAt: 'desc' },
     // Mientras no exista un orden editorial persistido, la fecha de alta
     // conserva una relevancia estable para el catálogo.
     relevancia: { createdAt: 'asc' },

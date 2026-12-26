@@ -34,6 +34,7 @@
   /* ---- Tipografía ---- */
   --font-display: var(--font-ui); /* titulares: sans neutra, propia de e-commerce */
   --font-ui:      "Instrument Sans", system-ui, sans-serif;
+  --font-nav:     "Inter", system-ui, sans-serif; /* fila de navegacion del header, como el ejemplo */
   --font-mono:    "IBM Plex Mono", ui-monospace, monospace;  /* eyebrows, SKU, IDs */
 
   /* Escala tipográfica compartida por las páginas de la tienda. */

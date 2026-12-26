@@ -480,13 +480,13 @@
   align-items: center;
   gap: 12px;
   height: 46px;
-  width: 172px;
-  padding: 0 22px;
+  /* El ancho lo da el contenido (icono + texto) con margen parejo, como el ejemplo. */
+  padding: 0 20px;
   border: 1px solid #dfe2e7;
   border-radius: 8px;
   background-color: #fff;
   color: var(--bnv-tinta);
-  font-family: inherit;
+  font-family: var(--font-nav);
   font-size: 14px;
   font-weight: 500;
   cursor: pointer;
@@ -733,8 +733,10 @@
   display: inline-flex;
   align-items: center;
   height: 36px;
+  font-family: var(--font-nav);
   font-size: 14px;
-  color: var(--bnv-texto-2);
+  font-weight: 500;
+  color: #5f6573;
   text-decoration: none;
   white-space: nowrap;
 }

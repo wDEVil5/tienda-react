@@ -293,6 +293,14 @@
     width: 40px;
     height: 40px;
   }
+
+  /* Tarjetas de dos columnas: una línea cortaba el nombre en "Queso…". Dos líneas, con
+     la altura reservada para que el precio y el botón sigan alineados entre tarjetas. */
+  .nombre {
+    -webkit-line-clamp: 2;
+    min-height: calc(2 * 1.35em);
+    font-size: 14px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

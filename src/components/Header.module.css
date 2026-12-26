@@ -900,7 +900,12 @@
   flex-direction: column;
 }
 .menuLink {
-  padding: 12px 0;
+  /* Misma altura para <button> (categorías) y <a> (navegación), y 48 px de toque. */
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0;
+  line-height: 1.2;
   background: none;
   border: none;
   border-bottom: 1px solid var(--bnv-borde);
@@ -969,12 +974,19 @@
 }
 
 @media (max-width: 767px) {
+  /* Dos filas: logo y botones arriba, buscador a todo el ancho abajo (en una sola
+     fila el campo quedaba tan angosto que solo se leía "Busc"). */
   .barra {
+    flex-wrap: wrap;
     padding: 12px 16px;
     gap: 12px;
   }
+  .logo {
+    margin-right: auto;
+  }
   .buscador {
-    flex: 1;
+    order: 3;
+    flex: 1 0 100%;
   }
   .logo {
     font-size: 24px;

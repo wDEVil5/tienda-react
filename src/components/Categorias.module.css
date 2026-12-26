@@ -159,6 +159,21 @@
   line-height: 1.3;
 }
 
+/* ---------- Parallax al pasar el mouse ----------
+   --px/--py (-1 a 1) los escribe Categorias.jsx según la posición del cursor. La foto
+   se mueve en sentido contrario al cursor y con zoom (para no mostrar bordes). El texto
+   de la franja inferior NO se mueve. */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .imagen {
+    transition: transform 0.35s ease-out;
+    will-change: transform;
+  }
+
+  .tarjeta:hover .imagen {
+    transform: translate(calc(var(--px, 0) * -14px), calc(var(--py, 0) * -14px)) scale(1.1);
+  }
+}
+
 .inactiva .pie {
   background: rgba(30, 30, 32, 0.55);
 }

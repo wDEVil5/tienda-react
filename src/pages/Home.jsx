@@ -49,7 +49,6 @@ function Home({ productos, categorias, masVendidos, recientes }) {
         accion={<Link to="/catalogo">Ver todo →</Link>}
       />
       <Categorias productos={productos} categorias={categorias} />
-      <RecienAgregados productos={recientes} />
       <CarruselProductos
         titulo="Ofertas de la semana"
         productos={filaOfertas}
@@ -63,6 +62,7 @@ function Home({ productos, categorias, masVendidos, recientes }) {
           accion={<Link to={`/categoria/${fila.slug}`}>Ver todo →</Link>}
         />
       ))}
+      <RecienAgregados productos={recientes} />
     </>
   );
 }

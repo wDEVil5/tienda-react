@@ -230,7 +230,8 @@
   color: #fff;
 }
 
-/* Carrito y "+" comparten la misma celda; al pasar sobre la tarjeta se intercambian. */
+/* Carrito y "+" comparten la misma celda; se intercambian solo al pasar el mouse
+   sobre el botón (o al enfocarlo con el teclado), no sobre toda la tarjeta. */
 .iconoCarrito,
 .iconoMas {
   grid-area: 1 / 1;
@@ -242,13 +243,13 @@
   transform: scale(0.5) rotate(-90deg);
 }
 
-.tarjeta:hover .iconoCarrito,
+.carrito:hover .iconoCarrito,
 .carrito:focus-visible .iconoCarrito {
   opacity: 0;
   transform: scale(0.5);
 }
 
-.tarjeta:hover .iconoMas,
+.carrito:hover .iconoMas,
 .carrito:focus-visible .iconoMas {
   opacity: 1;
   transform: none;

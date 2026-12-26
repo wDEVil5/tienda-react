@@ -82,7 +82,10 @@ function iconoCategoria(nombre) {
 // Enlaces del segundo piso (además del desplegable de Categorías).
 const NAV = [
   { etiqueta: "Inicio", hash: "/" },
+  { etiqueta: "Catálogo", hash: "/catalogo" },
   { etiqueta: "Ofertas", hash: "/ofertas" },
+  { etiqueta: "Cómo comprar", hash: "/como-comprar" },
+  { etiqueta: "Nosotros", hash: "/nosotros" },
 ];
 
 // Dos umbrales evitan que el alto variable del header haga oscilar el estado
@@ -773,7 +776,7 @@ function Header({
           </div>
 
           <nav className={styles.navLinks} aria-label="Navegación principal">
-            {NAV.filter((item) => item.etiqueta !== "Ofertas").map((item) => (
+            {NAV.map((item) => (
               <Link
                 key={item.etiqueta}
                 to={item.hash}

@@ -1,120 +1,107 @@
-/* Mismo chrome que las páginas de contenido (tarjeta centrada, breadcrumb). */
 .pagina {
-  width: min(100%, 760px);
-  margin: clamp(22px, 5vw, 64px) auto;
-  padding: clamp(28px, 5vw, 64px);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-tarjeta);
-  background: var(--color-superficie);
-  box-shadow: 0 16px 42px rgba(28, 27, 24, 0.05);
-}
-
-.miga {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px;
-  margin-bottom: clamp(28px, 5vw, 48px);
-  color: var(--color-texto-tenue);
-  font-size: 13px;
-}
-.miga a,
-.volver {
-  color: var(--color-acento);
-  text-decoration: none;
-}
-.miga a:hover,
-.volver:hover {
-  text-decoration: underline;
-}
-
-.cabecera {
-  max-width: 600px;
-  padding-bottom: clamp(24px, 4vw, 36px);
-  border-bottom: 1px solid var(--color-borde-2);
-}
-.eyebrow {
-  margin-bottom: 10px;
-  color: var(--color-acento);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 500;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-.cabecera h1 {
-  font-family: var(--font-display);
-  font-size: clamp(30px, 4vw, 40px);
-  font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 1;
-}
-.intro {
-  margin-top: 14px;
-  color: var(--color-texto-suave);
-  font-size: 15px;
-  line-height: 1.5;
+  display: block;
 }
 
 .pasos {
   list-style: none;
-  margin: clamp(28px, 4vw, 40px) 0 0;
+  /* Margen extra arriba: los iconos sobresalen por el borde superior de las tarjetas. */
+  margin: clamp(104px, 8vw, 140px) 0 0;
   padding: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 72px 24px;
 }
 .paso {
-  display: flex;
-  align-items: flex-start;
-  gap: 16px;
-  padding: 18px 20px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-tarjeta);
-  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  /* Arriba deja sitio a la mitad del icono que queda dentro de la tarjeta. */
+  padding: 72px clamp(24px, 2.4vw, 36px) clamp(24px, 2.4vw, 36px);
+  border: 1px solid #e6e8ec;
+  border-radius: 20px;
+  background: #fff;
 }
-.paso:hover {
-  border-color: var(--color-acento);
-  box-shadow: 0 8px 20px rgba(21, 32, 26, 0.06);
-}
-.numero {
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: 13px;
-  font-weight: 600;
-  line-height: 1.6;
-  color: var(--color-acento);
+.icono {
+  /* Mitad dentro, mitad fuera del borde superior, pegado a la izquierda. */
+  position: absolute;
+  top: 0;
+  left: clamp(24px, 2.4vw, 36px);
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
+  background: #f1f2f4;
+  color: #3158c9;
+  /* Anillo blanco: recorta el borde de la tarjeta alrededor del icono. */
+  box-shadow: 0 0 0 8px #fff;
 }
 .pasoTitulo {
-  margin: 0 0 4px;
-  font-size: 16px;
+  margin: 0 0 10px;
+  color: #172942;
+  font-family: var(--font-nav);
+  font-size: 20px;
   font-weight: 600;
-  color: var(--color-texto);
+  line-height: 1.25;
 }
 .pasoTexto {
   margin: 0;
-  font-size: var(--type-small);
-  line-height: 1.55;
-  color: var(--color-texto-suave);
+  color: #586575;
+  font-family: var(--font-nav);
+  font-size: 15px;
+  line-height: 1.6;
 }
 
-.pie {
-  margin-top: clamp(30px, 5vw, 48px);
-  padding-top: 20px;
-  border-top: 1px solid var(--color-borde-2);
-  font-size: 14px;
+.cierre {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 24px;
+  padding: clamp(28px, 3.4vw, 48px);
+  border-radius: 24px;
+  background: #172942;
+  color: #fff;
 }
-.volver {
-  font-weight: 600;
+.cierre h2 {
+  margin: 0 0 6px;
+  font-family: var(--font-nav);
+  font-size: clamp(22px, 2vw, 30px);
+  font-weight: 700;
+}
+.cierre p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.75);
+  font-family: var(--font-nav);
+  font-size: 15px;
+}
+.cierreBoton {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  min-height: 53px;
+  padding: 0 28px;
+  border-radius: 8px;
+  background: #fff;
+  color: #172942;
+  font-family: var(--font-nav);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+}
+.cierreBoton:hover {
+  background: #f1f2f4;
+}
+.cierreBoton:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
 }
 
-@media (max-width: 600px) {
-  .pagina {
-    margin: 0 -16px;
-    width: calc(100% + 32px);
-    border-right: 0;
-    border-left: 0;
-    border-radius: 0;
-    box-shadow: none;
+@media (max-width: 900px) {
+  .pasos {
+    grid-template-columns: 1fr;
+  }
+  .cierre {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

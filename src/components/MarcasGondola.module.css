@@ -10,11 +10,11 @@
 }
 
 /* Dos vueltas idénticas: al mover la mitad del track la copia ocupa exactamente
-   el lugar de la original. 120 s por vuelta ≈ 20 px/s con 12 marcas. */
+   el lugar de la original. 90 s por vuelta ≈ 20 px/s con 12 marcas. */
 .track {
   display: flex;
   width: max-content;
-  animation: desplazar 120s linear infinite;
+  animation: desplazar 90s linear infinite;
 }
 
 @keyframes desplazar {
@@ -31,23 +31,23 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 200px;
-  height: 80px;
+  width: 150px;
+  height: 60px;
 }
 
 .logo {
   display: block;
-  max-width: 140px;
-  max-height: 52px;
+  max-width: 100px;
+  max-height: 36px;
   object-fit: contain;
 }
 
 /* Fallback para una marca sin logo o si el CDN no responde: wordmark simple. */
 .nombreFallback {
-  max-width: 154px;
+  max-width: 110px;
   color: var(--color-texto-suave);
   font-family: var(--font-ui);
-  font-size: 17px;
+  font-size: 14px;
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
@@ -61,13 +61,18 @@
 
 @media (max-width: 767px) {
   .tile {
-    width: 150px;
-    height: 64px;
+    width: 120px;
+    height: 52px;
   }
 
   .logo {
-    max-width: 110px;
-    max-height: 42px;
+    max-width: 84px;
+    max-height: 30px;
+  }
+
+  .nombreFallback {
+    max-width: 90px;
+    font-size: 12.5px;
   }
 }
 

@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import CabeceraPagina from "../components/CabeceraPagina.jsx";
 import Markdown from "../components/Markdown.jsx";
 import { ErrorPaginasApi, obtenerPaginaPublica } from "../services/paginasApi.js";
 import styles from "./PaginaContenido.module.css";
@@ -54,7 +55,6 @@ export default function PaginaContenido({ slug }) {
         <span className={styles.iconoEstado} aria-hidden="true">
           <i className={`fa-solid ${noEncontrada ? "fa-file-circle-xmark" : "fa-circle-exclamation"}`} />
         </span>
-        <p className={styles.eyebrow}>Información de la tienda</p>
         <h1>{noEncontrada ? "Esta página no está disponible" : "No pudimos cargar la página"}</h1>
         <p>{estado.error.message}</p>
         <div className={styles.accionesEstado}>
@@ -70,16 +70,8 @@ export default function PaginaContenido({ slug }) {
   }
 
   return (
-    <article className={styles.pagina}>
-      <nav className={styles.miga} aria-label="Ruta de navegación">
-        <Link to="/">Tienda</Link>
-        <span aria-hidden="true">/</span>
-        <span>{estado.pagina.titulo}</span>
-      </nav>
-      <header className={styles.cabecera}>
-        <p className={styles.eyebrow}>SumarketExpress</p>
-        <h1>{estado.pagina.titulo}</h1>
-      </header>
+    <article>
+      <CabeceraPagina titulo={estado.pagina.titulo} />
       <div className={styles.prosa}>
         <Markdown>{estado.pagina.cuerpo}</Markdown>
       </div>

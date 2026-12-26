@@ -5,9 +5,51 @@ import { obtenerBanners } from "../services/bannersApi.js";
 
 const AVANCE_MS = 6000;
 
+// Enlace del CTA según destino: ruta interna → Link (SPA), URL externa → <a>.
+function Cta({ enlace, className, children }) {
+  if (/^https?:\/\//i.test(enlace)) {
+    return <a className={className} href={enlace} target="_blank" rel="noreferrer">{children}</a>;
+  }
+  return <Link className={className} to={enlace}>{children}</Link>;
+}
+
+// Estilo "producto" (hero editorial): texto a la izquierda y, a la derecha, la foto
+// recortada del producto sobre un círculo con la burbuja de descuento. El título es
+// texto real (no va dentro de la imagen). Sin enlace, no hay botón.
+function DiapositivaProducto({ banner }) {
+  return (
+    <div className={`${styles.slide} ${styles.slideProducto}`}>
+      <div className={styles.circulo} aria-hidden="true" />
+      <div className={styles.texto}>
+        {banner.etiqueta && <p className={styles.etiqueta}>{banner.etiqueta}</p>}
+        <h2 className={styles.tituloHero}>{banner.titulo}</h2>
+        {banner.enlace && (
+          <Cta enlace={banner.enlace} className={styles.boton}>
+            {banner.textoBoton || "Ver más"}
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+              <path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+            </svg>
+          </Cta>
+        )}
+      </div>
+      <div className={styles.escena}>
+        <img className={styles.producto} src={banner.imagenUrl} alt="" draggable={false} />
+        {banner.descuento && (
+          <div className={styles.burbuja}>
+            <strong>{banner.descuento}%</strong>
+            <span>Descuento</span>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
+
 // Envuelve la imagen según el enlace del banner: ruta interna → Link (SPA), URL
 // externa → <a> en pestaña nueva, sin enlace → contenedor plano no clicable.
 function Diapositiva({ banner }) {
+  if (banner.estilo === "producto") return <DiapositivaProducto banner={banner} />;
+
   const imagen = (
     <img className={styles.imagen} src={banner.imagenUrl} alt={banner.titulo} draggable={false} />
   );
@@ -87,8 +129,8 @@ function BannerCarrusel({ fallback = null }) {
               onClick={() => irA(indice - 1)}
               aria-label="Banner anterior"
             >
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M20 12H4M10 6l-6 6 6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
             <button
@@ -97,8 +139,8 @@ function BannerCarrusel({ fallback = null }) {
               onClick={() => irA(indice + 1)}
               aria-label="Banner siguiente"
             >
-              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
-                <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
+              <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                <path d="M4 12h16M14 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </button>
           </>

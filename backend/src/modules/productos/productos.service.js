@@ -9,6 +9,7 @@ export const ORDENES_PERMITIDOS = new Set([
   'precio-asc',
   'precio-desc',
   'nombre-asc',
+  'recientes',
 ])
 
 function normalizarAtributos(atributos) {

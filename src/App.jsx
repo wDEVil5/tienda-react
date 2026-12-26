@@ -41,7 +41,7 @@ import Header from "./components/Header.jsx";
 import { useAccesoModal } from "./context/AccesoModalContext.jsx";
 import Footer from "./components/Footer.jsx";
 import RutaProtegida from "./components/RutaProtegida.jsx";
-import { obtenerCatalogo, obtenerCategorias, obtenerMasVendidos } from "./services/productosApi.js";
+import { obtenerCatalogo, obtenerCategorias, obtenerMasVendidos, obtenerRecientes } from "./services/productosApi.js";
 
 // Si la carga tarda más de esto, mostramos un aviso extra: casi siempre es la
 // primera visita con la API "en frío" (plan gratuito que se activa al entrar).
@@ -55,8 +55,8 @@ function App() {
   const [productos, setProductos] = useState([]); // base para Home (carruseles) y fichas
   const [categoriasDisponibles, setCategoriasDisponibles] = useState([]);
   const [fuenteCatalogo, setFuenteCatalogo] = useState(null);
-  const [ofertasDestacadas, setOfertasDestacadas] = useState(null);
   const [masVendidos, setMasVendidos] = useState(null);
+  const [recientes, setRecientes] = useState(null);
   const [cargando, setCargando] = useState(true); // ¿esta cargando?
   const [cargaLenta, setCargaLenta] = useState(false); // aviso si la 1ª carga tarda
   const [error, setError] = useState(null); // null = sin error, string = mensaje a mostrar
@@ -123,20 +123,6 @@ function App() {
     };
   }, [esAdmin, reintento]);
 
-  // Ofertas destacadas del Home (solo con API propia). Independiente de la base.
-  useEffect(() => {
-    if (esAdmin || fuenteCatalogo !== "api") return undefined;
-    let vigente = true;
-    obtenerCatalogo({ soloOfertas: true, limit: 3 }).then((resultado) => {
-      if (vigente && resultado.fuente === "api") {
-        setOfertasDestacadas({ productos: resultado.productos, meta: resultado.meta });
-      }
-    });
-    return () => {
-      vigente = false;
-    };
-  }, [esAdmin, fuenteCatalogo]);
-
   // "Lo más vendido" del Home: ranking real de ventas (solo con API propia). Si
   // aún no hay ventas o la fuente cae a Fake Store, queda null y la fila se oculta.
   useEffect(() => {
@@ -144,6 +130,9 @@ function App() {
     let vigente = true;
     obtenerMasVendidos({ limit: 12 }).then((productos) => {
       if (vigente && productos?.length) setMasVendidos(productos);
+    });
+    obtenerRecientes({ limit: 12 }).then((productos) => {
+      if (vigente && productos?.length) setRecientes(productos);
     });
     return () => {
       vigente = false;
@@ -158,19 +147,10 @@ function App() {
 
     const id = ubicacion.hash.slice(1);
     const cuadro = requestAnimationFrame(() => {
-      if (id === "footer") {
-        // El footer usa position: fixed en escritorio y se revela como cortina;
-        // scrollIntoView sobre ese elemento fijo no desplaza el documento.
-        window.scrollTo({
-          top: Math.max(0, document.documentElement.scrollHeight - window.innerHeight),
-          behavior: "smooth",
-        });
-      } else {
-        document.getElementById(id)?.scrollIntoView({
-          behavior: "smooth",
-          block: "start",
-        });
-      }
+      document.getElementById(id)?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
       navegar(`${ubicacion.pathname}${ubicacion.search}`, { replace: true });
     });
 
@@ -184,11 +164,6 @@ function App() {
     setReintento((n) => n + 1);
   };
 
-  // Las destacadas solo valen con API propia. Derivarlas aquí (en vez de
-  // resetear el estado dentro del effect) evita un setState síncrono en el
-  // effect y descarta datos obsoletos si la fuente vuelve al fallback.
-  const ofertasDestacadasVigentes =
-    fuenteCatalogo === "api" ? ofertasDestacadas : null;
   const esCheckout = ubicacion.pathname.startsWith("/checkout");
   const esEstadoPago = ubicacion.pathname.startsWith("/pago/");
   const esAcceso = ["/login", "/registro", "/recuperar-contrasena", "/recuperar"].includes(ubicacion.pathname);
@@ -275,9 +250,6 @@ function App() {
         />
       )}
 
-      {/* Lienzo de la "cortina": capa full-width y OPACA (z-index 10) que tapa el
-          footer fijo mientras se scrollea. El <main> centrado va dentro sin cambios;
-          el header (sticky, z-index 100) queda por encima de esta capa. */}
       <div className={styles.lienzo}>
       {/* Contenido centrado: el Header y el Footer viven FUERA de este
           envoltorio para poder ir de borde a borde . */}
@@ -291,8 +263,8 @@ function App() {
               <Home
                 productos={productos}
                 categorias={categoriasDisponibles}
-                ofertasDestacadas={ofertasDestacadasVigentes}
                 masVendidos={fuenteCatalogo === "api" ? masVendidos : null}
+                recientes={fuenteCatalogo === "api" ? recientes : null}
               />
             }
           />

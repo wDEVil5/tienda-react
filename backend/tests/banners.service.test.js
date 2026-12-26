@@ -86,3 +86,19 @@ test('validarBannerNuevo normaliza fecha y enlace vacíos a null y exige imagen 
   const mal = validarBannerNuevo({ titulo: 'Promo', imagenUrl: 'no-es-url' })
   assert.equal(mal.success, false)
 })
+
+test('validarBannerNuevo acepta el estilo "producto" y normaliza los campos del hero', () => {
+  const base = { titulo: 'Quesos', imagenUrl: 'https://cdn/x.png' }
+
+  const ok = validarBannerNuevo({
+    ...base, estilo: 'producto', etiqueta: ' Lo mejor ', textoBoton: '', descuento: '54',
+  })
+  assert.equal(ok.success, true)
+  assert.equal(ok.data.etiqueta, 'Lo mejor')
+  assert.equal(ok.data.textoBoton, null)
+  assert.equal(ok.data.descuento, 54)
+
+  assert.equal(validarBannerNuevo({ ...base, estilo: 'otro' }).success, false)
+  assert.equal(validarBannerNuevo({ ...base, descuento: 150 }).success, false)
+  assert.equal(validarBannerNuevo({ ...base, descuento: '' }).data.descuento, null)
+})

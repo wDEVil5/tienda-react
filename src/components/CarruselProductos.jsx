@@ -9,7 +9,7 @@ import styles from "./CarruselProductos.module.css";
 // `encajado` lo adapta a un contenedor angosto (p. ej. una columna de la ficha):
 // quita el ancho máximo, el centrado y el padding lateral de página, para que las
 // tarjetas queden a ras del contenido que lo rodea.
-function CarruselProductos({ titulo, eyebrow, productos, accion, encajado = false }) {
+function CarruselProductos({ titulo, productos, accion, encajado = false }) {
   const pistaRef = useRef(null);
   const [alInicio, setAlInicio] = useState(true);
   const [alFinal, setAlFinal] = useState(false);
@@ -47,10 +47,7 @@ function CarruselProductos({ titulo, eyebrow, productos, accion, encajado = fals
     <section className={`${styles.seccion} ${encajado ? styles.encajado : ""}`}>
       <div className={styles.inner}>
         <header className={styles.header}>
-          <div>
-            {eyebrow && <p className={styles.eyebrow}>{eyebrow}</p>}
-            <h2 className={styles.titulo}>{titulo}</h2>
-          </div>
+          <h2 className={styles.titulo}>{titulo}</h2>
           {accion && <div className={styles.accion}>{accion}</div>}
         </header>
       </div>

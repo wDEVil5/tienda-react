@@ -1,0 +1,306 @@
+.seccion {
+  padding: var(--e-2xl) 0;
+}
+
+.inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 0 var(--e-2xl);
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--e-lg);
+  margin-bottom: 28px;
+}
+
+.titulo {
+  color: #172942;
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
+}
+
+.flechas {
+  display: flex;
+  gap: 12px;
+}
+
+.flecha {
+  display: grid;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f0f2f3;
+  color: #172942;
+  cursor: pointer;
+}
+
+/* Al pasar el mouse la flecha se llena de color (como en la referencia). */
+.flecha:hover:not(:disabled) {
+  background: #3158c9;
+  color: #fff;
+}
+
+.flecha:disabled {
+  color: #a3abb8;
+  cursor: default;
+}
+
+/* ---------- Pista: 4 tarjetas por pantalla ---------- */
+
+.pista {
+  display: flex;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.pista::-webkit-scrollbar {
+  display: none;
+}
+
+.slot {
+  flex: 0 0 calc((100% - 3 * 24px) / 4);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* ---------- Tarjeta ---------- */
+
+.tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.imagenWrap {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 6px;
+  background: #eef1f5;
+}
+
+.imagenEnlace {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.insignia {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 5px 11px;
+  border-radius: 4px;
+  background: var(--color-verde);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.insigniaOferta {
+  background: var(--color-naranja);
+}
+
+.corazon {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: grid;
+  width: 41px;
+  height: 41px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: #f6f8f8;
+  color: #172942;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+/* Con mouse, el corazón aparece al pasar sobre la tarjeta (o al enfocarlo); si el
+   producto ya es favorito se queda visible. En pantallas táctiles siempre se ve. */
+@media (hover: hover) {
+  .corazon:not([aria-pressed="true"]) {
+    opacity: 0;
+    transition: opacity 0.15s ease;
+  }
+  .tarjeta:hover .corazon,
+  .corazon:focus-visible {
+    opacity: 1;
+  }
+}
+
+.corazon[aria-pressed="true"] {
+  color: var(--color-oferta);
+}
+
+.pie {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.datos {
+  min-width: 0;
+}
+
+.nombre {
+  display: -webkit-box;
+  overflow: hidden;
+  margin-bottom: 6px;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.35;
+  /* Una sola línea (con "…"): precio y botón quedan a la misma altura en todas las
+     tarjetas; el nombre completo está en el atributo title del enlace. */
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 1;
+}
+
+.nombre a {
+  color: #172942;
+  text-decoration: none;
+}
+
+/* Al pasar sobre la tarjeta, el nombre y el botón de carrito toman el color de acento. */
+.tarjeta:hover .nombre a {
+  color: #3158c9;
+}
+
+.precios {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  margin: 0;
+}
+
+.precio {
+  color: #172942;
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.precioAntes {
+  color: #8a93a3;
+  font-size: 14px;
+  text-decoration: line-through;
+}
+
+.carrito {
+  display: grid;
+  flex: 0 0 auto;
+  position: relative;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 0;
+  border-radius: 8px;
+  background: #f0f2f3;
+  color: #172942;
+  cursor: pointer;
+}
+
+.tarjeta:hover .carrito,
+.carrito:focus-visible {
+  background: #3158c9;
+  color: #fff;
+}
+
+/* Carrito y "+" comparten la misma celda; al pasar sobre la tarjeta se intercambian. */
+.iconoCarrito,
+.iconoMas {
+  grid-area: 1 / 1;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.iconoMas {
+  opacity: 0;
+  transform: scale(0.5) rotate(-90deg);
+}
+
+.tarjeta:hover .iconoCarrito,
+.carrito:focus-visible .iconoCarrito {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.tarjeta:hover .iconoMas,
+.carrito:focus-visible .iconoMas {
+  opacity: 1;
+  transform: none;
+}
+
+.flecha:focus-visible,
+.corazon:focus-visible,
+.carrito:focus-visible,
+.nombre a:focus-visible,
+.imagenEnlace:focus-visible {
+  outline: 2px solid #3158c9;
+  outline-offset: 2px;
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1023px) {
+  .inner {
+    padding-inline: var(--e-xl);
+  }
+
+  .slot {
+    flex-basis: calc((100% - 2 * 20px) / 3);
+  }
+
+  .pista {
+    gap: 20px;
+  }
+}
+
+@media (max-width: 767px) {
+  .slot {
+    flex-basis: calc((100% - 16px) / 2);
+  }
+
+  .pista {
+    gap: 16px;
+  }
+
+  .flecha {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pista {
+    scroll-behavior: auto;
+  }
+
+  .iconoCarrito,
+  .iconoMas {
+    transition: none;
+  }
+}

@@ -1,10 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import styles from "./Header.module.css";
 import { useCarritoContext } from "../context/CarritoContext.jsx";
 import { useCuenta } from "../context/CuentaContext.jsx";
 import { useCarga } from "../context/CargaContext.jsx";
+import { useAccesoModal } from "../context/AccesoModalContext.jsx";
 import { obtenerCatalogo } from "../services/productosApi.js";
 import { fetchSilencioso } from "../lib/sondaDeRed.js";
 import { useIrAProducto } from "../hooks/useIrAProducto.js";
@@ -29,20 +30,9 @@ function Svg({ children, size = 18 }) {
     </svg>
   );
 }
-const IconoChevron = () => (
-  <Svg size={13}>
-    <path d="m6 9 6 6 6-6" />
-  </Svg>
-);
 const IconoChevronDer = () => (
   <Svg size={14}>
     <path d="m9 6 6 6-6 6" />
-  </Svg>
-);
-const IconoUsuario = () => (
-  <Svg size={16}>
-    <circle cx="12" cy="8" r="3.4" />
-    <path d="M5.5 20a6.5 6.5 0 0 1 13 0" />
   </Svg>
 );
 const IconoLupa = () => (
@@ -56,14 +46,6 @@ const IconoCarrito = () => (
     <circle cx="9" cy="20" r="1.4" />
     <circle cx="18" cy="20" r="1.4" />
     <path d="M2.5 3h2l2.2 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 7H6" />
-  </Svg>
-);
-const IconoGrilla = () => (
-  <Svg size={16}>
-    <rect x="3.5" y="3.5" width="7" height="7" rx="1.5" />
-    <rect x="13.5" y="3.5" width="7" height="7" rx="1.5" />
-    <rect x="3.5" y="13.5" width="7" height="7" rx="1.5" />
-    <rect x="13.5" y="13.5" width="7" height="7" rx="1.5" />
   </Svg>
 );
 
@@ -99,10 +81,8 @@ function iconoCategoria(nombre) {
 
 // Enlaces del segundo piso (además del desplegable de Categorías).
 const NAV = [
+  { etiqueta: "Inicio", hash: "/" },
   { etiqueta: "Ofertas", hash: "/ofertas" },
-  // El pie contiene la dirección y los datos reales de la tienda; a diferencia
-  // del carrusel de marcas, siempre está disponible aunque la API no responda.
-  { etiqueta: "Nuestra tienda", hash: "/#footer" },
 ];
 
 // Dos umbrales evitan que el alto variable del header haga oscilar el estado
@@ -154,6 +134,8 @@ function Header({
   const { activa: cargaActiva } = useCarga();
   const { irAProducto: irAProductoConCarga } = useIrAProducto();
   const navegar = useNavigate();
+  const ubicacion = useLocation();
+  const { abrirAcceso } = useAccesoModal();
   const [menuAbierto, setMenuAbierto] = useState(false);
   const [cuentaAbierta, setCuentaAbierta] = useState(false);
   const [categoriasAbierto, setCategoriasAbierto] = useState(false);
@@ -463,6 +445,12 @@ function Header({
     cerrarMenu();
   };
 
+  // Enlace de la página actual (ruta + #ancla), para resaltarlo en la barra.
+  const esActivo = (destino) => {
+    const [ruta, ancla = ""] = destino.split("#");
+    return ubicacion.pathname === ruta && ubicacion.hash === (ancla ? `#${ancla}` : "");
+  };
+
   // Categoría activa y sus subcategorías (vienen en el objeto de categoría desde
   // GET /api/categorias). El panel derecho las agrupa como Jumbo.
   const categoriaActivaObj = categorias.find((c) => c.nombre === categoriaActiva) ?? null;
@@ -485,6 +473,7 @@ function Header({
       )}
 
       {/* ---- Piso 1: identidad, buscador y acciones ---- */}
+      <div className={styles.piso1}>
       <div className={styles.barra}>
         <Link to="/" className={styles.logo}>
           Sumarket
@@ -628,6 +617,33 @@ function Header({
         </form>
 
         <div className={styles.acciones}>
+          <button className={styles.carrito} type="button" onClick={onAbrirCarrito}>
+            <IconoCarrito />
+            <span className={styles.carritoTexto}>Carrito</span>
+            <span className={styles.carritoContador} aria-label={`${totalItems} productos en el carrito`}>
+              {totalItems}
+            </span>
+          </button>
+
+          {/* Invitado: modal de acceso sobre la misma página (no la pantalla /mi-cuenta
+              de "necesitas iniciar sesión"); al entrar, lo llevamos a sus favoritos. */}
+          <button
+            className={styles.favoritos}
+            type="button"
+            aria-label="Mis favoritos"
+            onClick={() =>
+              estaAutenticado
+                ? navegar("/mi-cuenta/favoritos")
+                : abrirAcceso({
+                    mensaje: "Inicia sesión para ver y guardar tus productos favoritos.",
+                    onExito: () => navegar("/mi-cuenta/favoritos"),
+                  })
+            }
+          >
+            <Svg size={22}>
+              <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" />
+            </Svg>
+          </button>
           <div className={styles.cuentaMenu} ref={cuentaRef}>
             <button
               ref={botonCuentaRef}
@@ -641,19 +657,13 @@ function Header({
                 setCuentaAbierta((abierta) => !abierta);
               }}
             >
-              <IconoUsuario />
+              <Svg size={22}>
+                <circle cx="12" cy="8" r="3.6" />
+                <path d="M5 20.5a7 7 0 0 1 14 0" />
+              </Svg>
               <span className={styles.cuentaEtiqueta}>{etiquetaCuenta}</span>
-              <IconoChevron />
             </button>
           </div>
-
-          <button className={styles.carrito} type="button" onClick={onAbrirCarrito}>
-            <IconoCarrito />
-            <span className={styles.carritoTexto}>Carrito</span>
-            <span className={styles.carritoContador} aria-label={`${totalItems} productos en el carrito`}>
-              {totalItems}
-            </span>
-          </button>
 
           {/* Hamburguesa: solo móvil (CSS). */}
           <button
@@ -669,6 +679,7 @@ function Header({
             </Svg>
           </button>
         </div>
+      </div>
       </div>
 
       {/* ---- Piso 2: navegación (se colapsa al bajar) ---- */}
@@ -686,9 +697,10 @@ function Header({
               aria-expanded={categoriasAbierto}
               onClick={() => (categoriasAbierto ? cerrarCategorias() : abrirCategorias())}
             >
-              <IconoGrilla />
+              <Svg size={18}>
+                <path d="M4 7h16M4 12h16M4 17h16" />
+              </Svg>
               <span>Categorías</span>
-              <IconoChevron />
             </button>
             {categoriasAbierto && categorias.length > 0 && (
               <div className={styles.megaPanel} role="menu">
@@ -765,7 +777,8 @@ function Header({
               <Link
                 key={item.etiqueta}
                 to={item.hash}
-                className={styles.navLink}
+                className={`${styles.navLink} ${esActivo(item.hash) ? styles.navLinkActivo : ""}`}
+                aria-current={esActivo(item.hash) ? "page" : undefined}
                 onClick={() => alNavegar(item)}
               >
                 {item.etiqueta}

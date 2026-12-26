@@ -44,6 +44,10 @@ function EditorBanner({ banner, onGuardado, onEliminado }) {
   const [imagenUrl, setImagenUrl] = useState(banner?.imagenUrl ?? "");
   const [storageKey, setStorageKey] = useState(banner?.storageKey ?? null);
   const [enlace, setEnlace] = useState(banner?.enlace ?? "");
+  const [estilo, setEstilo] = useState(banner?.estilo ?? "imagen");
+  const [etiqueta, setEtiqueta] = useState(banner?.etiqueta ?? "");
+  const [textoBoton, setTextoBoton] = useState(banner?.textoBoton ?? "");
+  const [descuento, setDescuento] = useState(banner?.descuento == null ? "" : String(banner.descuento));
   const [orden, setOrden] = useState(String(banner?.orden ?? 0));
   const [activo, setActivo] = useState(banner?.activo ?? true);
   const [empiezaEn, setEmpiezaEn] = useState(aValorLocal(banner?.empiezaEn));
@@ -54,6 +58,8 @@ function EditorBanner({ banner, onGuardado, onEliminado }) {
   const [eliminando, setEliminando] = useState(false);
   const [mensaje, setMensaje] = useState(null);
 
+  const esProducto = estilo === "producto";
+
   async function elegirImagen(evento) {
     const archivo = evento.target.files?.[0];
     evento.target.value = ""; // permite re-seleccionar el mismo archivo
@@ -62,7 +68,7 @@ function EditorBanner({ banner, onGuardado, onEliminado }) {
     setSubiendo(true);
     setMensaje(null);
     try {
-      const imagen = await subirImagenBannerAdmin(archivo);
+      const imagen = await subirImagenBannerAdmin(archivo, { estilo });
       setImagenUrl(imagen.url);
       setStorageKey(imagen.storageKey);
     } catch (error) {
@@ -92,6 +98,11 @@ function EditorBanner({ banner, onGuardado, onEliminado }) {
       imagenUrl,
       storageKey,
       enlace,
+      estilo,
+      // Los campos del hero solo aplican al estilo "producto"; en "imagen" se vacían.
+      etiqueta: esProducto ? etiqueta : "",
+      textoBoton: esProducto ? textoBoton : "",
+      descuento: esProducto ? descuento : "",
       orden: Number(orden) || 0,
       activo,
       empiezaEn,
@@ -137,7 +148,7 @@ function EditorBanner({ banner, onGuardado, onEliminado }) {
   return (
     <form className={styles.editor} onSubmit={guardar}>
       <div className={styles.imagenBloque}>
-        <div className={styles.previaImagen}>
+        <div className={`${styles.previaImagen} ${esProducto ? styles.previaProducto : ""}`}>
           {imagenUrl ? (
             <img src={imagenUrl} alt="Vista previa del banner" />
           ) : (
@@ -148,13 +159,44 @@ function EditorBanner({ banner, onGuardado, onEliminado }) {
           <input type="file" accept="image/*" onChange={elegirImagen} disabled={subiendo} />
           <span>{subiendo ? "Subiendo…" : imagenUrl ? "Cambiar imagen" : "Subir imagen"}</span>
         </label>
-        <p className={styles.ayuda}>Horizontal, mínimo 1000px de ancho. JPG/PNG hasta 5 MB.</p>
+        <p className={styles.ayuda}>
+          {esProducto
+            ? "Foto del producto con fondo transparente (PNG), mínimo 500px de ancho. Hasta 5 MB."
+            : "Horizontal, mínimo 1000px de ancho. JPG/PNG hasta 5 MB."}
+        </p>
       </div>
+
+      <label className={styles.campo}>
+        <span>Estilo</span>
+        <select value={estilo} onChange={(e) => setEstilo(e.target.value)}>
+          <option value="imagen">Imagen completa (el texto va dentro de la imagen)</option>
+          <option value="producto">Producto con texto (hero editorial)</option>
+        </select>
+      </label>
 
       <label className={styles.campo}>
         <span>Título</span>
         <input value={titulo} onChange={(e) => setTitulo(e.target.value)} maxLength={160} placeholder="Ej. Ofertas de la semana" />
       </label>
+
+      {esProducto && (
+        <>
+          <label className={styles.campo}>
+            <span>Etiqueta (opcional)</span>
+            <input value={etiqueta} onChange={(e) => setEtiqueta(e.target.value)} maxLength={60} placeholder="Ej. Lo mejor para tu mesa" />
+          </label>
+          <div className={styles.fila2}>
+            <label className={styles.campo}>
+              <span>Texto del botón</span>
+              <input value={textoBoton} onChange={(e) => setTextoBoton(e.target.value)} maxLength={40} placeholder="Comprar ahora" />
+            </label>
+            <label className={styles.campo}>
+              <span>Descuento % (opcional)</span>
+              <input type="number" min={1} max={99} value={descuento} onChange={(e) => setDescuento(e.target.value)} placeholder="Ej. 30" />
+            </label>
+          </div>
+        </>
+      )}
 
       <label className={styles.campo}>
         <span>Enlace (opcional)</span>

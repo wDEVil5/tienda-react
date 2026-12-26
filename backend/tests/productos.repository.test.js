@@ -283,3 +283,23 @@ test('los filtros por atributos exigen cada combinación atributo y opción', as
     { atributos: { some: { atributo: { slug: 'formato' }, opcion: { slug: 'molido' } } } },
   ])
 })
+
+test('el orden "recientes" lista primero lo último agregado', async () => {
+  let consulta
+  const cliente = {
+    producto: {
+      async findMany(argumentos) { consulta = argumentos; return [] },
+      async count() { return 0 },
+    },
+  }
+
+  const repositorio = crearRepositorioProductos(cliente)
+  await repositorio.listarPublicados({
+    ahora: new Date('2026-08-01T12:00:00.000Z'),
+    page: 1,
+    limit: 12,
+    orden: 'recientes',
+  })
+
+  assert.deepEqual(consulta.orderBy, [{ createdAt: 'desc' }, { id: 'asc' }])
+})

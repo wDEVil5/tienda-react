@@ -17,6 +17,30 @@ const enlaceOpcional = z.preprocess(
   z.string().max(500).nullable(),
 )
 
+// Texto opcional corto (etiqueta, texto del botón): "" → null.
+const textoOpcional = (max) =>
+  z.preprocess(
+    (valor) => {
+      if (valor == null) return null
+      const texto = String(valor).trim()
+      return texto === '' ? null : texto
+    },
+    z.string().max(max).nullable(),
+  )
+
+// Descuento opcional para la burbuja del hero: el editor manda "" al vaciarlo.
+const descuentoOpcional = z.preprocess(
+  (valor) => (valor === '' || valor == null ? null : Number(valor)),
+  z.number().int().min(1).max(99).nullable(),
+)
+
+const camposHero = {
+  estilo: z.enum(['imagen', 'producto']).optional(),
+  etiqueta: textoOpcional(60).optional(),
+  textoBoton: textoOpcional(40).optional(),
+  descuento: descuentoOpcional.optional(),
+}
+
 // Crear: la imagen (imagenUrl + storageKey) ya se subió aparte y llega en el body.
 export const esquemaBannerNuevo = z
   .object({
@@ -24,6 +48,7 @@ export const esquemaBannerNuevo = z
     imagenUrl: z.string().url().max(600),
     storageKey: z.string().max(255).nullable().optional(),
     enlace: enlaceOpcional.optional(),
+    ...camposHero,
     orden: z.number().int().min(0).max(9999).optional(),
     activo: z.boolean().optional(),
     empiezaEn: fechaOpcional.optional(),
@@ -38,6 +63,7 @@ export const esquemaBannerCambios = z
     imagenUrl: z.string().url().max(600).optional(),
     storageKey: z.string().max(255).nullable().optional(),
     enlace: enlaceOpcional.optional(),
+    ...camposHero,
     orden: z.number().int().min(0).max(9999).optional(),
     activo: z.boolean().optional(),
     empiezaEn: fechaOpcional.optional(),

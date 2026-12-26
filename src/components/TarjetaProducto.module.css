@@ -51,7 +51,7 @@
   position: absolute;
   top: var(--e-sm);
   left: var(--e-sm);
-  background-color: var(--color-oferta);
+  background-color: var(--color-naranja);
   color: #fff;
   font-size: 12px;
   font-weight: 700;
@@ -220,7 +220,7 @@
   align-items: center;
   justify-content: center;
   padding: 0 16px;
-  background-color: var(--color-acento);
+  background-color: var(--color-verde);
   color: #fff;
   border: none;
   border-radius: var(--radio-caja);
@@ -232,7 +232,7 @@
 }
 
 .boton:hover {
-  background-color: #205638;
+  background-color: var(--color-verde-hover);
 }
 
 .boton:active {

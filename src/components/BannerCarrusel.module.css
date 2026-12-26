@@ -255,14 +255,18 @@
     left: auto;
     top: auto;
     transform: none;
+    /* order:-1 altera el orden de pintado: sin z-index el círculo quedaba encima. */
+    z-index: 1;
     order: -1;
     width: min(70%, 260px);
     height: auto;
     aspect-ratio: 1;
   }
+  /* Centrado detrás de la foto (en escritorio va en 67.6 % de la composición). */
   .circulo {
-    top: 28px;
-    width: min(70%, 260px);
+    left: 50%;
+    top: 12px;
+    width: min(80%, 300px);
     height: auto;
   }
   .texto {

@@ -437,6 +437,8 @@
 @media (max-width: 900px) {
   .cuerpo {
     flex-direction: column;
+    /* Estirar: con flex-start la columna tomaba el ancho de las píldoras en fila. */
+    align-items: stretch;
   }
   .botonFiltros {
     display: inline-flex;

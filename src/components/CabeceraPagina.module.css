@@ -77,6 +77,13 @@
   line-height: 1.55;
 }
 
+/* Igual que el hero: en pantallas angostas ocupa todo el ancho. */
+@media (max-width: 860px) {
+  .banda {
+    --ancho-banda: 100vw;
+  }
+}
+
 @media (max-width: 760px) {
   .banda {
     border-radius: 0 0 32px 32px;

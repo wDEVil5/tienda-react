@@ -14,7 +14,9 @@ function Toast({
   const visible =
     Boolean(aviso) &&
     !(soloAccion && !aviso.accion) &&
-    !(ocultarSiAccion && aviso.accion);
+    // Con el drawer abierto el global se calla (el carrito ya muestra el cambio y el
+    // aviso tapaba "Ir a pagar" en el celular). Solo pasan las advertencias.
+    !(ocultarSiAccion && (aviso.accion || aviso.tipo !== "advertencia"));
 
   // App y Carrito montan su propia ubicación del toast. Estas banderas hacen
   // que un mismo aviso se muestre una sola vez: las eliminaciones van al drawer.

@@ -668,7 +668,9 @@
   }
 
   .contenido {
-    grid-template-columns: 1fr;
+    /* minmax(0, …): con 1fr la columna no baja del ancho de la fila "Compartir producto"
+       (no se parte) y el panel de compra se salía del margen derecho. */
+    grid-template-columns: minmax(0, 1fr);
     /* Apilado: primero galería, luego el panel de compra, y al final el
        detalle (descripción + reseñas). */
     grid-template-areas:
@@ -714,6 +716,20 @@
   .boton {
     width: 100%;
     padding: 0 var(--e-md);
+  }
+
+  /* Las dos acciones (listas / compartir) no se parten: más compactas para que quepan
+     en 358 px sin rozar el borde. */
+  .accionesSecundarias {
+    gap: 8px;
+  }
+  .accionSecundaria {
+    gap: 6px;
+    font-size: 13px;
+  }
+  .accionIcono {
+    width: 30px;
+    height: 30px;
   }
 
   .infoBox {

@@ -2,38 +2,16 @@ import { Link } from "react-router-dom";
 import styles from "./TarjetaProducto.module.css";
 import ImagenProducto from "./ImagenProducto.jsx";
 import { useCarritoContext } from "../context/CarritoContext.jsx";
-import { useCuenta } from "../context/CuentaContext.jsx";
-import { useFavoritos } from "../context/FavoritosContext.jsx";
-import { useAccesoModal } from "../context/AccesoModalContext.jsx";
+import { useCorazonFavorito } from "../hooks/useCorazonFavorito.js";
 import { useIrAProducto } from "../hooks/useIrAProducto.js";
 
 function TarjetaProducto({ producto }) {
     const { agregarAlCarrito } = useCarritoContext();
-    const { estaAutenticado } = useCuenta();
-    const { esFavorito, alternarFavorito } = useFavoritos();
-    const { abrirAcceso } = useAccesoModal();
     const { alClicProducto } = useIrAProducto();
     const slugProducto = producto.slug ?? producto.id;
-    const favorito = esFavorito(producto.id);
+    const { favorito, alternarCorazon } = useCorazonFavorito(producto);
     const enOferta = producto.precioAnterior !== null;
 
-    // Un invitado no tiene lista de deseos: abrimos el modal de acceso en la misma
-    // página y, al iniciar sesión, retomamos el favorito. Con sesión, el toggle es
-    // optimista; si la API falla, el contexto revierte solo.
-    const alternarCorazon = async () => {
-        if (!estaAutenticado) {
-            abrirAcceso({
-                mensaje: "Inicia sesión para guardar productos en tus favoritos.",
-                onExito: () => alternarFavorito(producto.id).catch(() => {}),
-            });
-            return;
-        }
-        try {
-            await alternarFavorito(producto.id);
-        } catch {
-            // El corazón ya volvió a su estado previo; no molestamos con un error.
-        }
-    };
     // % de descuento derivado del precio anterior (se muestra en el badge).
     const descuento = enOferta
         ? Math.round((1 - producto.precio / producto.precioAnterior) * 100)

@@ -312,6 +312,26 @@ export async function obtenerMasVendidos({
   }
 }
 
+// "Recién agregados" del Home: lo último que entró al catálogo (solo API propia).
+export async function obtenerRecientes({
+  limit = 12,
+  fetchImpl = fetch,
+  apiUrl = import.meta.env.VITE_API_URL,
+} = {}) {
+  if (!apiUrl) return null;
+
+  try {
+    const respuesta = await fetchImpl(
+      `${apiUrl.replace(/\/$/, "")}/productos?orden=recientes&limit=${limit}`,
+    );
+    if (!respuesta.ok) return null;
+    const cuerpo = await respuesta.json();
+    return Array.isArray(cuerpo.data) ? cuerpo.data.map(normalizarProductoApi) : null;
+  } catch {
+    return null;
+  }
+}
+
 export async function obtenerCategorias({
   fetchImpl = fetch,
   apiUrl = import.meta.env.VITE_API_URL,

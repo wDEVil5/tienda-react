@@ -1,8 +1,17 @@
-/* Banda de portada CONTENIDA: queda al ancho del contenido (.contenido, 1200px),
-   igual que las filas de productos de abajo. Nada de full-bleed. */
+/* Hero de portada. Va PEGADO bajo el header y más ancho que la columna de contenido
+   (91 % de la pantalla), con esquinas redondeadas solo abajo. La barra de beneficios
+   se monta sobre su borde inferior (--solape-beneficios). */
 .carrusel {
+  --hero-fondo: #f1f2f4;
+  --hero-circulo: #e3e4e6;
+  --hero-tinta: #172942;
+  /* Ancho del marco y de la columna de contenido (1320px - 2×16px de margen). */
+  --ancho-hero: min(91vw, 1800px);
+  --ancho-contenido: min(1288px, calc(100vw - 32px));
   position: relative;
-  padding-bottom: 4px;
+  width: var(--ancho-hero);
+  /* Sale de la columna centrada y sube sobre su margen superior hasta el header. */
+  margin: calc(-1 * var(--e-lg)) 0 0 calc(50% - var(--ancho-hero) / 2);
 }
 
 .marco {
@@ -11,8 +20,8 @@
 
 .viewport {
   overflow: hidden;
-  border-radius: 20px;
-  background: var(--bnv-neblina, #eef2ee);
+  border-radius: 0 0 56px 56px;
+  background: var(--hero-fondo);
 }
 
 .pista {
@@ -20,8 +29,7 @@
   transition: transform 0.5s ease;
 }
 
-/* Al estar contenida, el aspect-ratio no se dispara: define la altura del banner
-   (un poco más alto que antes). object-fit: cover recorta la imagen. */
+/* Banner de imagen completa (estilo clásico): la altura la fija la imagen. */
 .slide {
   flex: 0 0 100%;
   display: block;
@@ -36,72 +44,225 @@
   user-select: none;
 }
 
-/* Flechas circulares superpuestas sobre los bordes de la banda. */
+/* ── Estilo "producto" (hero editorial) ───────────────────────────────────────
+   Las medidas del círculo y de la foto son porcentajes del marco, tomadas de la
+   referencia: así la composición escala con el ancho de la pantalla. */
+.slideProducto {
+  position: relative;
+  aspect-ratio: auto;
+  min-height: clamp(520px, 38vw, 700px);
+  display: flex;
+  align-items: center;
+  /* El texto arranca donde arranca la columna de contenido (alineado con el header). */
+  padding: 40px 0 0 max(24px, calc((var(--ancho-hero) - var(--ancho-contenido)) / 2));
+}
+.texto {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: start;
+  gap: 14px;
+  min-width: 0;
+  max-width: 52%;
+}
+.etiqueta {
+  margin: 0;
+  color: var(--hero-tinta);
+  font-size: 13px;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.tituloHero {
+  margin: 0;
+  max-width: 14ch;
+  color: var(--hero-tinta);
+  font-family: var(--font-ui);
+  font-size: clamp(36px, 3.7vw, 70px);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  overflow-wrap: anywhere;
+}
+.boton {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 51px;
+  padding: 0 30px;
+  border-radius: 6px;
+  background: #3158c9;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: none;
+}
+.boton:focus-visible {
+  outline: 2px solid #3158c9;
+  outline-offset: 3px;
+}
+
+/* Círculo grande: sube por encima del borde y el marco lo corta arriba. */
+.circulo {
+  position: absolute;
+  left: 67.6%;
+  top: -23%;
+  width: 43%;
+  aspect-ratio: 1;
+  transform: translateX(-50%);
+  border-radius: 50%;
+  background: var(--hero-circulo);
+}
+/* Caja de la foto, centrada sobre el círculo. */
+.escena {
+  position: absolute;
+  left: 67.6%;
+  top: 9%;
+  width: 40%;
+  height: 77%;
+  transform: translateX(-50%);
+}
+.producto {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+/* Burbuja blanca con el % en rojo, sobre la esquina superior derecha del producto. */
+.burbuja {
+  position: absolute;
+  top: 1%;
+  right: 4%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  width: clamp(92px, 7.3vw, 137px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--hero-tinta);
+  line-height: 1.2;
+  text-align: center;
+}
+.burbuja strong {
+  color: #e0604f;
+  font-size: clamp(25px, 2.3vw, 43px);
+  font-weight: 600;
+}
+.burbuja span {
+  font-size: clamp(13px, 1vw, 18px);
+}
+
+/* Flechas circulares blancas, dentro del marco. */
 .flecha {
   position: absolute;
   top: 50%;
   transform: translateY(-50%);
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
-  border: 1px solid var(--color-borde, #e0e0d8);
+  width: 50px;
+  height: 50px;
+  border: none;
   border-radius: 50%;
-  background: rgba(255, 255, 255, 0.92);
-  color: var(--bnv-verde, #1f4f3a);
-  cursor: pointer;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-  transition: background 0.15s ease, transform 0.15s ease;
-}
-.flecha:hover {
   background: #fff;
+  color: #3158c9;
+  cursor: pointer;
+  transition: transform 0.15s ease;
 }
 .flecha:active {
   transform: translateY(-50%) scale(0.94);
 }
 .flechaIzq {
-  left: -18px;
+  left: 5%;
 }
 .flechaDer {
-  right: -18px;
+  right: 5%;
 }
 
-/* Puntos: el activo se alarga en verde de marca (como Jumbo). */
+/* Puntos: círculos pequeños, el activo en tinta oscura. */
 .puntos {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--solape-beneficios) + 30px);
+  transform: translateX(-50%);
   display: flex;
   justify-content: center;
-  gap: 8px;
-  padding: 14px 0 2px;
+  gap: 12px;
 }
 .punto {
-  width: 22px;
-  height: 6px;
+  width: 12px;
+  height: 12px;
+  padding: 0;
   border: none;
-  border-radius: 3px;
-  background: var(--color-borde-3, #d7d7cf);
+  border-radius: 50%;
+  background: #c9ccd1;
   cursor: pointer;
-  transition: background 0.15s ease, width 0.2s ease;
 }
 .punto:hover {
-  background: var(--color-texto-tenue, #b3b3ab);
+  background: #aeb2b9;
 }
-.puntoActivo {
-  width: 30px;
-  background: var(--bnv-verde, #1f4f3a);
+.puntoActivo,
+.puntoActivo:hover {
+  background: var(--hero-tinta);
 }
 
-@media (max-width: 640px) {
+/* Tablet/móvil: sin composición absoluta; foto arriba, texto abajo, centrado. */
+@media (max-width: 860px) {
+  .carrusel {
+    --ancho-hero: 100vw;
+  }
   .viewport {
-    border-radius: 14px;
+    border-radius: 0 0 32px 32px;
   }
   .slide {
     aspect-ratio: 3 / 2;
   }
   .flecha {
-    width: 36px;
-    height: 36px;
+    width: 38px;
+    height: 38px;
   }
-  /* En móvil el gutter es angosto: flechas por dentro para no cortarse. */
-  .flechaIzq { left: 8px; }
-  .flechaDer { right: 8px; }
+  .flechaIzq { left: 12px; }
+  .flechaDer { right: 12px; }
+
+  .slideProducto {
+    aspect-ratio: auto;
+    min-height: 0;
+    flex-direction: column;
+    justify-content: flex-start;
+    gap: 22px;
+    padding: 28px 20px calc(var(--solape-beneficios) + 56px);
+    text-align: center;
+  }
+  .escena {
+    position: relative;
+    left: auto;
+    top: auto;
+    transform: none;
+    order: -1;
+    width: min(70%, 260px);
+    height: auto;
+    aspect-ratio: 1;
+  }
+  .circulo {
+    top: 28px;
+    width: min(70%, 260px);
+    height: auto;
+  }
+  .texto {
+    justify-items: center;
+    max-width: none;
+  }
+  .tituloHero {
+    max-width: none;
+  }
+  .burbuja {
+    width: 72px;
+  }
+  .burbuja strong {
+    font-size: 19px;
+  }
+  .burbuja span {
+    font-size: 10px;
+  }
 }

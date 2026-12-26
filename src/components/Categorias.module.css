@@ -1,141 +1,219 @@
+/* Banda a todo el ancho de la ventana para que las tarjetas vecinas asomen
+   atenuadas en ambos bordes. --margen es el borde izquierdo del contenido de la
+   página (igual que Recién agregados y los carruseles): el título y la primera
+   tarjeta se alinean con él. */
 .seccion {
-  padding: clamp(34px, 5vw, 64px) 0;
-  background: #f5f7fb;
+  --margen: calc(max(0px, (100vw - 1320px) / 2) + 16px + var(--e-2xl));
+  --hueco: 24px;
+  position: relative;
+  left: 50%;
+  width: 100vw;
+  margin-left: -50vw;
+  padding: var(--e-2xl) 0;
+  overflow: hidden;
 }
 
 .inner {
-  width: min(100% - 48px, 1320px);
-  margin-inline: auto;
+  padding-inline: var(--margen);
 }
 
 .header {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  margin-bottom: 18px;
+  gap: var(--e-lg);
+  margin-bottom: 28px;
 }
 
 .titulo {
-  color: #202735;
-  font-family: var(--font-ui);
-  font-size: clamp(22px, 2vw, 27px);
+  color: #172942;
+  font-size: clamp(26px, 2.4vw, 34px);
   font-weight: 600;
-  letter-spacing: -.035em;
-  line-height: 1.2;
+  letter-spacing: -0.02em;
+  line-height: 1.15;
 }
 
-.accion {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  color: #3158c9;
-  font-size: 14px;
-  font-weight: 600;
-  text-decoration: none;
-  white-space: nowrap;
-}
-
-.accion span,
-.flecha { transition: transform 180ms ease, background-color 180ms ease, color 180ms ease; }
-.accion:hover span { transform: translate(2px, -2px); }
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr));
+.flechas {
+  display: flex;
   gap: 12px;
 }
 
-.tarjeta {
-  min-height: 106px;
+.flecha {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 34px;
-  grid-template-rows: auto auto;
-  align-content: center;
-  align-items: center;
-  column-gap: 16px;
-  padding: 18px 20px;
-  border: 1px solid #e1e6ee;
-  border-radius: 12px;
-  background: #fff;
-  color: #202735;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f2f4;
+  color: #172942;
+  cursor: pointer;
+}
+
+/* Al pasar el mouse la flecha se llena de color (como en la referencia). */
+.flecha:hover:not(:disabled) {
+  background: #3158c9;
+  color: #fff;
+}
+
+.flecha:disabled {
+  color: #a3abb8;
+  cursor: default;
+}
+
+/* ---------- Pista ---------- */
+
+.marco {
+  position: relative;
+}
+
+.pista {
+  display: flex;
+  gap: var(--hueco);
+  margin: 0;
+  padding: 0 var(--margen);
+  list-style: none;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: var(--margen);
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+}
+
+.pista::-webkit-scrollbar {
+  display: none;
+}
+
+/* Tres tarjetas caben exactamente en el ancho útil (entre márgenes). */
+.slot {
+  flex: 0 0 calc((100vw - 2 * var(--margen) - 2 * var(--hueco)) / 3);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+/* Velo blanco sobre las tarjetas vecinas que asoman fuera del contenido. */
+.velo {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  z-index: 2;
+  width: var(--margen);
+  background: rgba(255, 255, 255, 0.72);
+  pointer-events: none;
+}
+
+.veloIzq {
+  left: 0;
+}
+
+.veloDer {
+  right: 0;
+}
+
+/* ---------- Tarjeta ---------- */
+
+.tarjeta {
+  position: relative;
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  border-radius: 14px;
+  background: #eef1f5;
+  color: #fff;
   text-decoration: none;
-  transition: border-color 160ms ease, background-color 160ms ease, box-shadow 160ms ease;
 }
 
-a.tarjeta:hover {
-  border-color: #c8d3e8;
-  background: #fcfdff;
-  box-shadow: 0 5px 16px rgba(27, 42, 69, .06);
+/* La foto llena TODA la tarjeta; la banda oscura se superpone sobre su parte baja. */
+.foto {
+  position: absolute;
+  inset: 0;
 }
 
-.tarjeta:focus-visible,
-.accion:focus-visible {
+.imagen {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Banda oscura inferior con nombre y cantidad. */
+.pie {
+  position: absolute;
+  inset: auto 0 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 16px 26px;
+  background: rgba(30, 30, 32, 0.84);
+}
+
+.nombre {
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.detalle {
+  color: rgba(255, 255, 255, 0.8);
+  font-size: 14.5px;
+  line-height: 1.3;
+}
+
+.inactiva .pie {
+  background: rgba(30, 30, 32, 0.55);
+}
+
+.flecha:focus-visible,
+.tarjeta:focus-visible {
   outline: 2px solid #3158c9;
   outline-offset: 3px;
 }
 
-.nombre {
-  min-width: 0;
-  grid-column: 1;
-  grid-row: 1;
-  font-size: 16px;
-  font-weight: 600;
-  letter-spacing: -.015em;
-  line-height: 1.3;
+/* ---------- Responsive ---------- */
+
+@media (max-width: 1023px) {
+  .seccion {
+    --margen: calc(max(0px, (100vw - 1320px) / 2) + 16px + var(--e-xl));
+    --hueco: 20px;
+  }
+
+  /* Dos tarjetas por pantalla. */
+  .slot {
+    flex-basis: calc((100vw - 2 * var(--margen) - var(--hueco)) / 2);
+  }
 }
 
-.detalle {
-  grid-column: 1;
-  grid-row: 2;
-  margin-top: 4px;
-  color: #768194;
-  font-size: 12px;
-  line-height: 1.3;
-}
+@media (max-width: 767px) {
+  .seccion {
+    --hueco: 14px;
+  }
 
-.flecha {
-  width: 32px;
-  height: 32px;
-  display: grid;
-  grid-column: 2;
-  grid-row: 1 / 3;
-  place-items: center;
-  border: 1px solid #e8ecf2;
-  border-radius: 50%;
-  color: #52637d;
-  font-size: 16px;
-  line-height: 1;
-}
+  /* Una tarjeta y un asomo de la siguiente. */
+  .slot {
+    flex-basis: calc(100vw - 2 * var(--margen) - 28px);
+  }
 
-a.tarjeta:hover .flecha {
-  transform: translate(2px, -2px);
-  border-color: #d9e2f4;
-  background: #f1f4fc;
-  color: #3158c9;
-}
+  .flecha {
+    width: 40px;
+    height: 40px;
+  }
 
-.inactiva { background: #f9fafc; color: #586477; }
-.inactiva .flecha { visibility: hidden; }
+  .pie {
+    padding: 16px 20px;
+  }
 
-@media (max-width: 760px) {
-  .inner { width: min(100% - 32px, 600px); }
-  .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .tarjeta { min-height: 94px; padding: 15px; column-gap: 10px; }
-}
+  .nombre {
+    font-size: 19px;
+  }
 
-@media (max-width: 480px) {
-  .inner { width: min(100% - 28px, 400px); }
-  .header { margin-bottom: 14px; }
-  .titulo { font-size: 21px; }
-  .accion { gap: 5px; font-size: 12px; }
-  .grid { gap: 8px; }
-  .tarjeta { min-height: 88px; padding: 13px; }
-  .nombre { font-size: 14px; }
-  .detalle { font-size: 11px; }
-  .flecha { width: 28px; height: 28px; font-size: 14px; }
+  /* En móvil el control es el deslizamiento: sin velos. */
+  .velo {
+    display: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .tarjeta, .flecha, .accion span { transition: none; }
+  .pista {
+    scroll-behavior: auto;
+  }
 }

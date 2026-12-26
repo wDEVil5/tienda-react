@@ -16,15 +16,6 @@
   margin-bottom: var(--e-xl);
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-texto-tenue);
-  margin-bottom: var(--e-sm);
-}
-
 .titulo {
   font-family: var(--font-display);
   font-size: clamp(24px, 2vw, 30px);

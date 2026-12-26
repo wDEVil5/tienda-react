@@ -1,0 +1,94 @@
+/* Tarjeta blanca flotante que monta sobre el borde inferior del banner/hero.
+   position + z-index la ponen por encima del hero (que es el hermano anterior). */
+.barra {
+  position: relative;
+  z-index: 2;
+  width: min(100%, 920px);
+  margin: calc(-1 * var(--solape-beneficios)) auto var(--e-2xl);
+  padding: 30px 40px;
+  border-radius: 14px;
+  background: var(--color-superficie);
+  box-shadow: 0 22px 48px -18px rgba(23, 41, 66, 0.22), 0 2px 8px rgba(23, 41, 66, 0.05);
+}
+
+/* Cuatro beneficios repartidos con el mismo espacio entre ellos. */
+.lista {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: inherit;
+  text-decoration: none;
+  border-radius: var(--radio-caja);
+}
+
+.icono {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  color: #172942;
+}
+
+.texto {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+}
+
+.titulo {
+  color: #172942;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+}
+
+.detalle {
+  color: #8a93a3;
+  font-size: 13px;
+  line-height: 1.35;
+  white-space: nowrap;
+}
+
+.item:focus-visible {
+  outline: 2px solid #3158c9;
+  outline-offset: 4px;
+}
+
+@media (max-width: 1023px) {
+  .barra {
+    padding: 22px 28px;
+  }
+
+  .lista {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 24px;
+  }
+
+  .titulo,
+  .detalle {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 560px) {
+  .barra {
+    padding: 20px;
+  }
+
+  .lista {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+}

@@ -1,129 +1,28 @@
-/* Banda full-bleed con un carrusel contenido: el fondo llega a los bordes,
-   pero el contenido conserva la misma alineación del catálogo. */
+/* Fila única de logos de marcas, sin títulos ni cajas, justo bajo la tarjeta de
+   beneficios. Se desplaza muy lento y en bucle; los bordes se desvanecen. */
 .marcas {
-  position: relative;
-  left: 50%;
-  right: 50%;
-  width: 100vw;
-  margin-left: -50vw;
-  margin-right: -50vw;
-  padding: var(--e-2xl) 0;
-  background-color: var(--color-fondo);
-  overflow: hidden; /* refuerza que nada se salga del ancho del viewport */
-}
-
-/* Encabezado alineado con el resto de la página. */
-.inner {
   max-width: 1320px;
   margin: 0 auto;
-  padding: 0 var(--e-2xl);
-}
-
-.header {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: var(--e-lg);
-  margin-bottom: var(--e-xl);
-}
-
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--color-texto-tenue);
-  margin-bottom: var(--e-sm);
-}
-
-.titulo {
-  font-family: var(--font-display);
-  font-size: clamp(27px, 2.5vw, 32px);
-  line-height: 1.1;
-  font-weight: 400;
-  color: var(--color-texto);
-}
-
-.nota {
-  font-size: var(--type-small);
-  line-height: 1.5;
-  color: var(--color-texto-suave);
-  text-align: right;
-  white-space: nowrap;
-}
-
-/* ---- Pistas (marquee) ----
-   Dos filas de seis espacios visibles en escritorio. El recorte leve permite
-   notar el movimiento sin alejar los logos del ritmo de la grilla. */
-.pistas {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  max-width: 1320px;
-  margin: 0 auto;
-  padding: 0 var(--e-2xl);
-  -webkit-mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 96px,
-    #000 calc(100% - 96px),
-    transparent 100%
-  );
-  mask-image: linear-gradient(
-    90deg,
-    transparent 0,
-    #000 96px,
-    #000 calc(100% - 96px),
-    transparent 100%
-  );
-}
-
-.fila {
+  padding: var(--e-xl) var(--e-2xl);
   overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 72px, #000 calc(100% - 72px), transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 72px, #000 calc(100% - 72px), transparent 100%);
 }
 
-/* El segundo set empieza después de la primera fila y su gap. Al mover la
-   mitad del track más medio gap, la copia ocupa exactamente el lugar original. */
+/* Dos vueltas idénticas: al mover la mitad del track la copia ocupa exactamente
+   el lugar de la original. 120 s por vuelta ≈ 20 px/s con 12 marcas. */
 .track {
   display: flex;
-  gap: 12px;
   width: max-content;
+  animation: desplazar 120s linear infinite;
 }
 
-.filaIzq .track {
-  animation: desplazarIzq 34s linear infinite;
-}
-
-.filaDer .track {
-  animation: desplazarDer 40s linear infinite;
-}
-
-@keyframes desplazarIzq {
+@keyframes desplazar {
   from {
     transform: translateX(0);
   }
   to {
-    transform: translateX(calc(-50% - 6px));
-  }
-}
-
-/* La fila de la derecha arranca ya desplazada y vuelve a 0: se mueve hacia la
-   derecha. Mismo recorrido, sentido inverso. */
-@keyframes desplazarDer {
-  from {
-    transform: translateX(calc(-50% - 6px));
-  }
-  to {
-    transform: translateX(0);
-  }
-}
-
-/* Respeta a quien pide menos movimiento (RNF de accesibilidad): sin animación,
-   se ven los tiles quietos. */
-@media (prefers-reduced-motion: reduce) {
-  .filaIzq .track,
-  .filaDer .track {
-    animation: none;
+    transform: translateX(-50%);
   }
 }
 
@@ -132,47 +31,49 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  width: 184px;
-  height: 92px;
-  background-color: transparent;
-  border: 1px solid transparent;
-  border-radius: var(--radio-caja);
-  font-family: var(--font-mono);
-  font-size: 12px;
-  color: var(--color-texto-tenue);
+  width: 200px;
+  height: 80px;
 }
 
 .logo {
   display: block;
-  max-width: 154px;
-  max-height: 60px;
+  max-width: 140px;
+  max-height: 52px;
   object-fit: contain;
 }
 
-/* Fallback accesible para una marca aún sin dominio o si el CDN no responde.
-   Es un wordmark simple: nunca volvemos a las cajas con "[ logo 01 ]". */
+/* Fallback para una marca sin logo o si el CDN no responde: wordmark simple. */
 .nombreFallback {
   max-width: 154px;
   color: var(--color-texto-suave);
   font-family: var(--font-ui);
-  font-size: 15px;
+  font-size: 17px;
   font-weight: 600;
   line-height: 1.15;
   text-align: center;
 }
 
 @media (max-width: 1023px) {
-  .inner,
-  .pistas {
-    padding-right: var(--e-xl);
-    padding-left: var(--e-xl);
+  .marcas {
+    padding-inline: var(--e-xl);
   }
 }
 
-/* En la composición móvil, esta banda no aparece: después del catálogo viene
-   directamente el footer. */
 @media (max-width: 767px) {
-  .marcas {
-    display: none;
+  .tile {
+    width: 150px;
+    height: 64px;
+  }
+
+  .logo {
+    max-width: 110px;
+    max-height: 42px;
+  }
+}
+
+/* Respeta a quien pide menos movimiento: la fila queda quieta. */
+@media (prefers-reduced-motion: reduce) {
+  .track {
+    animation: none;
   }
 }

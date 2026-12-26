@@ -12,7 +12,7 @@
   --color-borde:        #e3e0d7;
   --color-borde-2:      #eeebe3;  /* hairlines internos */
   --color-borde-3:      #ddd9cf;  /* bordes sobre fondo crudo */
-  --color-fondo:        #f5f7fb;  /* fondo de página frío, alineado al azul de marca */
+  --color-fondo:        #f5f7fb;  /* fondo frío de paneles y controles (admin, cuenta) */
   --color-superficie:   #ffffff;  /* tarjetas, campos */
   --color-crudo:        #f2efe9;  /* bandas y chips */
   --color-acento:       #2f6b4a;  /* verde mercado: CTA primario, badge del carrito */
@@ -20,6 +20,10 @@
   --color-acento-bg:    #e6efe8;  /* fondo de estado positivo */
   --color-oferta:       #a8452c;  /* terracota: descuentos */
   --color-oferta-bg:    #f8ece7;
+  /* Colores de las tarjetas de producto (insignias y botones), tomados de la referencia. */
+  --color-verde:        #4daa62;  /* insignia "Nuevo" y botón "Agregar" */
+  --color-verde-hover:  #3e8a50;  /* verde al pasar el mouse sobre el botón */
+  --color-naranja:      #e6874e;  /* insignia de descuento */
   --color-aviso:        #8a6a1f;  /* ámbar: pendiente, últimas unidades */
   --color-aviso-bg:     #f6efdd;
   --color-info:         #3a5a78;  /* enviada */
@@ -86,6 +90,10 @@
   --bnv-sans:  var(--font-ui);
   --bnv-mono:  var(--font-mono);
 
+  /* Cuánto monta la tarjeta de beneficios sobre el banner/hero. La usan
+     BarraBeneficios (margen negativo) y BannerCarrusel (sube los puntos). */
+  --solape-beneficios: 48px;
+
   --bnv-radio-card: 16px;
   --bnv-sombra: 0 8px 24px rgba(21, 32, 26, 0.08);
 
@@ -104,7 +112,7 @@
 }
 
 body {
-  background-color: var(--color-fondo);
+  background-color: var(--color-superficie); /* la tienda pública va sobre blanco */
   color: var(--color-texto);
   font-family: var(--font-ui);
   line-height: 1.6;

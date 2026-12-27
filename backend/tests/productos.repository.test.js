@@ -93,15 +93,25 @@ test('el repositorio consulta solo productos publicados y adapta sus imágenes',
       { marca: { slug: { in: ['cafe-instantaneo'] } } },
     ],
     categoria: { slug: 'despensa' },
-    promociones: {
-      some: {
-        promocion: {
-          activa: true,
-          empiezaEn: { lte: new Date('2026-08-01T12:00:00.000Z') },
-          terminaEn: { gt: new Date('2026-08-01T12:00:00.000Z') },
-        },
+    // Oferta = promoción vigente o precio anterior cargado.
+    AND: [
+      {
+        OR: [
+          {
+            promociones: {
+              some: {
+                promocion: {
+                  activa: true,
+                  empiezaEn: { lte: new Date('2026-08-01T12:00:00.000Z') },
+                  terminaEn: { gt: new Date('2026-08-01T12:00:00.000Z') },
+                },
+              },
+            },
+          },
+          { precioAnterior: { not: null } },
+        ],
       },
-    },
+    ],
     precio: { gte: 500, lte: 2000 },
   })
   assert.deepEqual(consulta.orderBy, [{ precio: 'desc' }, { id: 'asc' }])

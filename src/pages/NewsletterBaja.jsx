@@ -1,5 +1,6 @@
 import { useEffect, useState, useRef } from "react";
 import { useSearchParams, Link } from "react-router-dom";
+import CabeceraPagina from "../components/CabeceraPagina.jsx";
 import { bajaNewsletter, ErrorNewsletterApi } from "../services/newsletterApi.js";
 import styles from "./NewsletterBaja.module.css";
 
@@ -35,37 +36,27 @@ function NewsletterBaja() {
       });
   }, [token]);
 
-  return (
-    <main className={styles.contenedor}>
-      <div className={styles.tarjeta}>
-        {cargando ? (
-          <div className={styles.estadoCargando}>
-            <div className={styles.spinner} aria-hidden="true" />
-            <p>Procesando tu solicitud...</p>
-          </div>
-        ) : exito ? (
-          <div className={styles.estadoExito}>
-            <i className={`fa-solid fa-circle-check ${styles.iconoExito}`} aria-hidden="true"></i>
-            <h1>Te has dado de baja</h1>
-            <p>
-              Ya no recibirás nuestros correos de ofertas semanales. Puedes volver a suscribirte cuando quieras desde el pie de página de la tienda.
-            </p>
-            <Link to="/" className={styles.botonVolver}>
-              Volver a la tienda
-            </Link>
-          </div>
-        ) : (
-          <div className={styles.estadoError}>
-            <i className={`fa-solid fa-triangle-exclamation ${styles.iconoError}`} aria-hidden="true"></i>
-            <h1>No pudimos procesarlo</h1>
-            <p>{error}</p>
-            <Link to="/" className={styles.botonVolverSecundario}>
-              Volver a la tienda
-            </Link>
-          </div>
-        )}
-      </div>
-    </main>
+  if (cargando) {
+    return (
+      <section className={styles.cargando} aria-live="polite">
+        <span className={styles.spinner} aria-hidden="true" />
+        <p>Procesando tu solicitud...</p>
+      </section>
+    );
+  }
+
+  return exito ? (
+    <CabeceraPagina
+      titulo="Te has dado de baja"
+      intro="Ya no recibirás nuestros correos de ofertas semanales. Puedes volver a suscribirte cuando quieras desde el pie de página de la tienda."
+      icono="checkCirculo"
+    >
+      <Link to="/">Volver a la tienda</Link>
+    </CabeceraPagina>
+  ) : (
+    <CabeceraPagina titulo="No pudimos procesarlo" intro={error} icono="alerta">
+      <Link to="/">Volver a la tienda</Link>
+    </CabeceraPagina>
   );
 }
 

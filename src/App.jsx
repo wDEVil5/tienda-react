@@ -26,6 +26,7 @@ import AdminResenas from "./pages/AdminResenas.jsx";
 import { Login, Registro } from "./pages/Acceso.jsx";
 import { RecuperarContrasena, RestablecerContrasena } from "./pages/RecuperarCuenta.jsx";
 import NewsletterBaja from "./pages/NewsletterBaja.jsx";
+import NoEncontrada from "./pages/NoEncontrada.jsx";
 import PaginaContenido from "./pages/PaginaContenido.jsx";
 import ComoComprar from "./pages/ComoComprar.jsx";
 import MiCuenta from "./pages/MiCuenta.jsx";
@@ -351,6 +352,7 @@ function App() {
               </RutaProtegida>
             }
           />
+          <Route path="*" element={<NoEncontrada />} />
         </Routes>
       </main>
       </div>

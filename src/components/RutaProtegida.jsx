@@ -1,6 +1,7 @@
 import { Link, useLocation } from "react-router-dom";
 import { useCuenta } from "../context/CuentaContext.jsx";
 import styles from "./RutaProtegida.module.css";
+import Icono from "./Icono.jsx";
 
 // Protege la cuenta sin redirigir de inmediato: explica el acceso requerido y
 // conserva la ubicación completa para volver tras entrar o crear una cuenta.
@@ -16,7 +17,7 @@ function RutaProtegida({ children }) {
     return (
       <section className={styles.pantalla} aria-labelledby="titulo-ruta-protegida">
         <div className={styles.icono} aria-hidden="true">
-          <i className="fa-solid fa-lock" />
+          <Icono nombre="candado" />
         </div>
         <h1 id="titulo-ruta-protegida">Necesitas iniciar sesión</h1>
         <p className={styles.descripcion}>

@@ -1,10 +1,68 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import CuentaShell from "../components/CuentaShell.jsx";
-import TarjetaProducto from "../components/TarjetaProducto.jsx";
+import ImagenProducto from "../components/ImagenProducto.jsx";
+import { useCarritoContext } from "../context/CarritoContext.jsx";
 import { useFavoritos } from "../context/FavoritosContext.jsx";
+import { useCorazonFavorito } from "../hooks/useCorazonFavorito.js";
+import { useIrAProducto } from "../hooks/useIrAProducto.js";
 import { obtenerFavoritos } from "../services/favoritosApi.js";
 import styles from "./Favoritos.module.css";
+import Icono from "../components/Icono.jsx";
+
+// Formato compacto (fila) en vez de la tarjeta del catálogo: en la cuenta importa
+// reconocer el producto, ver su precio y agregarlo o quitarlo, no explorar.
+function FilaFavorito({ producto }) {
+  const { agregarAlCarrito } = useCarritoContext();
+  const { alClicProducto } = useIrAProducto();
+  const { alternarCorazon } = useCorazonFavorito(producto);
+  const slug = producto.slug ?? producto.id;
+  const enOferta = producto.precioAnterior !== null;
+  const descuento = enOferta ? Math.round((1 - producto.precio / producto.precioAnterior) * 100) : 0;
+  const alAbrir = (evento) => alClicProducto(evento, slug);
+
+  return (
+    <li className={styles.fila}>
+      <Link to={`/producto/${slug}`} onClick={alAbrir} className={styles.miniatura} tabIndex={-1} aria-hidden="true">
+        <ImagenProducto className={styles.imagen} src={producto.imagen} alt="" />
+      </Link>
+      <div className={styles.datos}>
+        {producto.marca?.nombre && <p className={styles.marca}>{producto.marca.nombre}</p>}
+        <h3 className={styles.nombre}>
+          <Link to={`/producto/${slug}`} onClick={alAbrir}>{producto.nombre}</Link>
+        </h3>
+        <p className={styles.precios}>
+          <span className={styles.precio}>{"$\u202F"}{producto.precio.toLocaleString("es-CL")}</span>
+          {enOferta && (
+            <>
+              <span className={styles.precioAntes}>{"$\u202F"}{producto.precioAnterior.toLocaleString("es-CL")}</span>
+              <span className={styles.descuento}>−{descuento}%</span>
+            </>
+          )}
+        </p>
+      </div>
+      <div className={styles.acciones}>
+        <button
+          type="button"
+          className={styles.agregar}
+          onClick={() => agregarAlCarrito(producto)}
+          aria-label={`Agregar ${producto.nombre} al carrito`}
+        >
+          Agregar
+        </button>
+        <button
+          type="button"
+          className={styles.quitar}
+          onClick={alternarCorazon}
+          aria-label={`Quitar ${producto.nombre} de favoritos`}
+          title="Quitar de favoritos"
+        >
+          <Icono nombre="corazon" relleno />
+        </button>
+      </div>
+    </li>
+  );
+}
 
 // Lista de deseos del cliente. Carga las tarjetas completas desde la API y las
 // filtra por el set del contexto: quitar un favorito con el corazón hace
@@ -56,18 +114,18 @@ function Favoritos() {
         ) : visibles.length === 0 ? (
           <div className={styles.vacio}>
             <span className={styles.iconoVacio} aria-hidden="true">
-              <i className="fa-regular fa-heart" />
+              <Icono nombre="corazon" />
             </span>
             <h2>Aún no tienes favoritos</h2>
             <p>Toca el corazón en cualquier producto para guardarlo aquí y encontrarlo rápido.</p>
             <Link to="/#catalogo" className={styles.enlaceCatalogo}>Explorar el catálogo</Link>
           </div>
         ) : (
-          <div className={styles.grid}>
+          <ul className={styles.lista}>
             {visibles.map((producto) => (
-              <TarjetaProducto key={producto.id} producto={producto} />
+              <FilaFavorito key={producto.id} producto={producto} />
             ))}
-          </div>
+          </ul>
         )}
       </div>
     </CuentaShell>

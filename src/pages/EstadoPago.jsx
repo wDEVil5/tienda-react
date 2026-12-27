@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router-dom";
+import CabeceraCheckout from "../components/CabeceraCheckout.jsx";
 import { useCuenta } from "../context/CuentaContext.jsx";
-import { obtenerCheckoutPendiente } from "../services/checkoutPendiente.js";
+import { limpiarCheckoutPendiente, obtenerCheckoutPendiente } from "../services/checkoutPendiente.js";
 import { obtenerEstadoPago, reconciliarPago } from "../services/pagosApi.js";
 import styles from "./EstadoPago.module.css";
+import Icono from "../components/Icono.jsx";
 
 const clp = (monto) => `$\u202F${Number(monto ?? 0).toLocaleString("es-CL")}`;
 const INTERVALO_CONSULTA_MS = 2000;
@@ -101,20 +103,18 @@ function EstadoPago() {
 
   return (
     <EstadoBase>
-      <span className={`${styles.iconoEstado} ${styles.iconoError}`} aria-hidden="true"><i className="fa-solid fa-exclamation" /></span>
+      <span className={`${styles.iconoEstado} ${styles.iconoError}`} aria-hidden="true"><Icono nombre="alertaCirculo" /></span>
       <h1>No pudimos comprobar el pago</h1>
       <p>{estado.tipo === "ausente" ? "No encontramos un pago pendiente en este navegador." : estado.error}</p>
-      <Link to="/checkout" className={styles.botonPrimario}>Volver al checkout</Link>
+      <div className={styles.acciones}><Link to="/checkout" className={styles.botonPrimario}>Volver al checkout</Link></div>
     </EstadoBase>
   );
 }
 
-function EstadoBase({ children }) {
+function EstadoBase({ paso = 2, completo = false, children }) {
   return (
     <section className={styles.pantalla}>
-      <Link to="/" className={styles.logo} aria-label="Volver a la tienda">
-        <span aria-hidden="true">←</span> Volver a la tienda
-      </Link>
+      <CabeceraCheckout paso={paso} completo={completo} />
       <div className={styles.contenido}>{children}</div>
     </section>
   );
@@ -123,7 +123,7 @@ function EstadoBase({ children }) {
 function PagoProcesando() {
   return (
     <EstadoBase>
-      <span className={`${styles.iconoEstado} ${styles.iconoPendiente}`} aria-hidden="true">−</span>
+      <span className={`${styles.iconoEstado} ${styles.iconoPendiente}`} aria-hidden="true"><Icono nombre="reloj" /></span>
       <h1>Procesando tu pago</h1>
       <p>Esperamos la confirmación de la pasarela. Esta pantalla se actualizará cuando Mercado Pago confirme el resultado.</p>
       <span className={styles.progreso} aria-label="Esperando confirmación" />
@@ -133,13 +133,35 @@ function PagoProcesando() {
 
 function PagoAprobado({ pago, estaAutenticado }) {
   const { pedido } = pago;
+  // Pago confirmado: el checkout guardado ya no sirve (evita reabrirlo con "atrás").
+  useEffect(() => {
+    limpiarCheckoutPendiente();
+  }, []);
+
+  // El cobro entró pero el pedido ya había expirado (se canceló antes de confirmarse):
+  // no se puede prometer despacho. El servidor deja el aviso en su log para reembolsar.
+  if (pedido.estado === "CANCELADO") {
+    return (
+      <EstadoBase>
+        <span className={`${styles.iconoEstado} ${styles.iconoPendiente}`} aria-hidden="true"><Icono nombre="alerta" /></span>
+        <h1>Recibimos tu pago, pero hay que revisarlo</h1>
+        <p>
+          Tu pedido <strong>#SE-{pedido.numero}</strong> expiró antes de confirmarse. Escríbenos
+          con ese número y lo resolvemos o te devolvemos el dinero.
+        </p>
+        <div className={styles.acciones}>
+          <Link to="/" className={styles.botonSecundario}>Volver a la tienda</Link>
+        </div>
+      </EstadoBase>
+    );
+  }
   const entrega = pedido.modalidad === "DESPACHO"
     ? `Despacho a ${pedido.dirComuna ?? "tu dirección"}`
     : "Retiro en tienda";
 
   return (
-    <EstadoBase>
-      <span className={`${styles.iconoEstado} ${styles.iconoExito}`} aria-hidden="true"><i className="fa-solid fa-check" /></span>
+    <EstadoBase paso={3} completo>
+      <span className={`${styles.iconoEstado} ${styles.iconoExito}`} aria-hidden="true"><Icono nombre="check" /></span>
       <h1>¡Gracias por tu compra!</h1>
       <p>Te enviamos el detalle de la compra a <strong>{pedido.contactoEmail}</strong>.</p>
       <dl className={styles.resumenPedido}>
@@ -150,7 +172,7 @@ function PagoAprobado({ pago, estaAutenticado }) {
         <div className={styles.total}><dt>Total</dt><dd>{clp(pedido.total)}</dd></div>
       </dl>
       <div className={styles.acciones}>
-        {estaAutenticado && <Link to={`/mi-cuenta/pedidos/${pedido.id}`} className={styles.botonOscuro}>Seguir el pedido</Link>}
+        {estaAutenticado && <Link to={`/mi-cuenta/pedidos/${pedido.id}`} className={styles.botonPrimario}>Seguir el pedido</Link>}
         <Link to="/" className={styles.botonSecundario}>Seguir comprando</Link>
       </div>
     </EstadoBase>
@@ -162,11 +184,11 @@ function PagoRechazado({ pago, estaAutenticado }) {
 
   return (
     <EstadoBase>
-      <span className={`${styles.iconoEstado} ${styles.iconoError}`} aria-hidden="true"><i className="fa-solid fa-exclamation" /></span>
+      <span className={`${styles.iconoEstado} ${styles.iconoError}`} aria-hidden="true"><Icono nombre="alertaCirculo" /></span>
       <h1>El pago fue rechazado</h1>
       <p>La pasarela no confirmó el cobro. Tu pedido sigue pendiente y podrás intentar pagarlo nuevamente.</p>
       <div className={styles.acciones}>
-        <button type="button" className={styles.botonOscuro} onClick={() => navegar("/checkout/pago", { replace: true })}>Probar nuevamente</button>
+        <button type="button" className={styles.botonPrimario} onClick={() => navegar("/checkout/pago", { replace: true })}>Probar nuevamente</button>
         {estaAutenticado && <Link to={`/mi-cuenta/pedidos/${pago.pedido.id}`} className={styles.botonSecundario}>Ver el pedido</Link>}
       </div>
     </EstadoBase>
@@ -179,7 +201,7 @@ function PagoDemorado({ pago, estaAutenticado, onSeguirEsperando }) {
 
   return (
     <EstadoBase>
-      <span className={`${styles.iconoEstado} ${styles.iconoPendiente}`} aria-hidden="true">−</span>
+      <span className={`${styles.iconoEstado} ${styles.iconoPendiente}`} aria-hidden="true"><Icono nombre="reloj" /></span>
       <h1>Aún no confirmamos tu pago</h1>
       <p>
         Está tardando más de lo habitual. Si ya pagaste, espera unos segundos y vuelve a
@@ -187,7 +209,7 @@ function PagoDemorado({ pago, estaAutenticado, onSeguirEsperando }) {
         reintentarlo cuando quieras.
       </p>
       <div className={styles.acciones}>
-        <button type="button" className={styles.botonOscuro} onClick={onSeguirEsperando}>Comprobar de nuevo</button>
+        <button type="button" className={styles.botonPrimario} onClick={onSeguirEsperando}>Comprobar de nuevo</button>
         <button type="button" className={styles.botonSecundario} onClick={() => navegar("/checkout/pago", { replace: true })}>Reintentar el pago</button>
         {estaAutenticado && pedidoId && <Link to={`/mi-cuenta/pedidos/${pedidoId}`} className={styles.botonSecundario}>Ver mi pedido</Link>}
       </div>

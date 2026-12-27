@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import styles from "./Checkout.module.css";
 import ImagenProducto from "../components/ImagenProducto.jsx";
 import BarraEnvioGratis from "../components/BarraEnvioGratis.jsx";
+import CabeceraCheckout from "../components/CabeceraCheckout.jsx";
 import { useCarritoContext } from "../context/CarritoContext.jsx";
 import { useReglas } from "../context/ReglasContext.jsx";
 import { useCuenta } from "../context/CuentaContext.jsx";
@@ -12,6 +13,7 @@ import {
 } from "../services/pedidosApi.js";
 import { listarDireccionesCuenta } from "../services/cuentaApi.js";
 import { guardarCheckoutPendiente } from "../services/checkoutPendiente.js";
+import Icono from "../components/Icono.jsx";
 
 // Espacio fino inseparable: separa el símbolo de la cifra sin permitir que se
 // partan en dos líneas dentro de los resúmenes angostos.
@@ -279,12 +281,13 @@ function Checkout() {
   if (carrito.length === 0) {
     return (
       <section className={styles.checkout}>
-        <CabeceraCheckout pasoActual={1} />
-        <h1 className={styles.titulo}>Finalizar compra</h1>
-        <p className={styles.vacio}>Tu carrito está vacío.</p>
-        <Link to="/#catalogo" className={styles.volver}>
-          Ir al catálogo
-        </Link>
+        <CabeceraCheckout paso={1} />
+        <div className={styles.vacio}>
+          <span className={styles.iconoVacio} aria-hidden="true"><Icono nombre="carrito" /></span>
+          <h1>Tu carrito está vacío</h1>
+          <p>Agrega productos para continuar con tu compra.</p>
+          <Link to="/#catalogo">Ir al catálogo</Link>
+        </div>
       </section>
     );
   }
@@ -292,7 +295,7 @@ function Checkout() {
   // --- Formulario + resumen ---
   return (
     <section className={styles.checkout}>
-      <CabeceraCheckout pasoActual={1} />
+      <CabeceraCheckout paso={1} />
 
       {!conApi && (
         <p className={styles.aviso}>
@@ -379,8 +382,8 @@ function Checkout() {
                   onChange={() => setModalidad("DESPACHO")}
                 />
                 <span className={styles.opcionTexto}>
-                  <span className={styles.opcionNombre}>Despacho a domicilio · 24–48 h</span>
-                  <span className={styles.opcionDetalle}>El plazo se confirma según tu comuna</span>
+                  <span className={styles.opcionNombre}>Despacho a domicilio</span>
+                  <span className={styles.opcionDetalle}>24–48 h, según tu comuna</span>
                 </span>
                 <strong className={styles.opcionValor}>
                   {cotizando ? "…" : envioTexto}
@@ -399,8 +402,8 @@ function Checkout() {
                   onChange={() => setModalidad("RETIRO")}
                 />
                 <span className={styles.opcionTexto}>
-                  <span className={styles.opcionNombre}>Retiro en tienda · listo en ~2 h</span>
-                  <span className={styles.opcionDetalle}>Av. Matta 980, Santiago</span>
+                  <span className={styles.opcionNombre}>Retiro en tienda</span>
+                  <span className={styles.opcionDetalle}>Listo en ~2 h · Av. Matta 980, Santiago</span>
                 </span>
                 <strong className={styles.opcionValor}>Gratis</strong>
               </label>
@@ -505,39 +508,28 @@ function Checkout() {
             Tu pedido ({carrito.reduce((total, item) => total + item.cantidad, 0)})
           </h2>
 
-          <div className={styles.itemsViewport}>
-            <ul className={styles.items}>
-              {carrito.map((item) => (
-                <li key={item.id} className={styles.itemFila}>
+          <ul className={styles.items}>
+            {carrito.map((item) => (
+              <li key={item.id} className={styles.itemFila}>
+                <span className={styles.itemMedia}>
                   <ImagenProducto
                     className={styles.itemImagen}
                     src={item.imagen}
                     alt={item.nombre}
                   />
-                  <div className={styles.itemInfo}>
-                    <div className={styles.itemEncabezado}>
-                      <span className={styles.itemNombre} title={item.nombre}>
-                        {item.nombre}
-                      </span>
-                      <span className={styles.itemCantidad}>× {item.cantidad}</span>
-                    </div>
-                    <span className={styles.itemPrecio}>
-                      {clp(item.precio * item.cantidad)}
-                    </span>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Presentación del futuro cupón. No es un control interactivo hasta
-              que el backend defina validación, vigencia y efecto en totales. */}
-          <div
-            className={styles.cupon}
-            aria-label="Cupones de descuento"
-          >
-            <span>Los cupones estarán disponibles próximamente</span>
-          </div>
+                  <span className={styles.itemCantidad} aria-label={`Cantidad: ${item.cantidad}`}>
+                    {item.cantidad}
+                  </span>
+                </span>
+                <span className={styles.itemNombre} title={item.nombre}>
+                  {item.nombre}
+                </span>
+                <span className={styles.itemPrecio}>
+                  {clp(item.precio * item.cantidad)}
+                </span>
+              </li>
+            ))}
+          </ul>
 
           {/* Incentivo de envío: solo en despacho (el retiro es gratis siempre).
               Usa el subtotal a precio normal, igual que la regla del servidor. */}
@@ -602,41 +594,12 @@ function Checkout() {
           </button>
 
           <p className={styles.notaServidor}>
-            Continuarás a Mercado Pago para completar el pago de forma segura.
+            <Icono nombre="candado" />
+            Pagas de forma segura con Mercado Pago
           </p>
         </aside>
       </div>
     </section>
-  );
-}
-
-function CabeceraCheckout({ pasoActual }) {
-  const pasos = ["Envío", "Pago", "Listo"];
-
-  return (
-    <header className={styles.cabecera}>
-      <Link to="/" className={styles.logo} aria-label="Volver a la tienda">
-        <span aria-hidden="true">←</span> Volver a la tienda
-      </Link>
-      <ol className={styles.progreso} aria-label={`Paso ${pasoActual} de 3`}>
-        {pasos.map((nombre, indice) => {
-          const numero = indice + 1;
-          const completado = numero < pasoActual;
-          const activo = numero === pasoActual;
-          return (
-            <li
-              key={nombre}
-              className={`${styles.pasoProgreso} ${
-                activo ? styles.pasoActivo : completado ? styles.pasoCompletado : ""
-              }`}
-            >
-              <span className={styles.pasoNumero}>{completado ? "✓" : numero}</span>
-              <span>{nombre}</span>
-            </li>
-          );
-        })}
-      </ol>
-    </header>
   );
 }
 

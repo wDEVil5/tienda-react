@@ -1,4 +1,5 @@
 import styles from "./BarraEnvioGratis.module.css";
+import Icono from "./Icono.jsx";
 
 const clp = (n) => `$${(n ?? 0).toLocaleString("es-CL")}`;
 
@@ -18,7 +19,7 @@ function BarraEnvioGratis({ subtotal, umbral, variante = "banda", className = ""
       <span className={styles.texto}>
         {logrado ? (
           <>
-            <i className="fa-solid fa-truck-fast" aria-hidden="true" /> ¡Tienes{" "}
+            <Icono nombre="camion" /> ¡Tienes{" "}
             <strong>envío gratis</strong>!
           </>
         ) : (

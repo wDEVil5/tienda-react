@@ -1,5 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
+import CabeceraCheckout from "../components/CabeceraCheckout.jsx";
 import ImagenProducto from "../components/ImagenProducto.jsx";
 import { useCarritoContext } from "../context/CarritoContext.jsx";
 import { crearPedido, cotizarPedido } from "../services/pedidosApi.js";
@@ -7,41 +8,13 @@ import { iniciarPago } from "../services/pagosApi.js";
 import {
   actualizarCheckoutPendiente,
   guardarCheckoutPendiente,
+  limpiarCheckoutPendiente,
   obtenerCheckoutPendiente,
 } from "../services/checkoutPendiente.js";
 import styles from "./Checkout.module.css";
+import Icono from "../components/Icono.jsx";
 
 const clp = (monto) => `$\u202F${Number(monto ?? 0).toLocaleString("es-CL")}`;
-
-function CabeceraCheckoutPago() {
-  const pasos = ["Envío", "Pago", "Listo"];
-
-  return (
-    <header className={styles.cabecera}>
-      <Link to="/" className={styles.logo} aria-label="Volver a la tienda">
-        <span aria-hidden="true">←</span> Volver a la tienda
-      </Link>
-      <ol className={styles.progreso} aria-label="Paso 2 de 3">
-        {pasos.map((nombre, indice) => {
-          const numero = indice + 1;
-          const completado = numero < 2;
-          const activo = numero === 2;
-          return (
-            <li
-              key={nombre}
-              className={`${styles.pasoProgreso} ${
-                activo ? styles.pasoActivo : completado ? styles.pasoCompletado : ""
-              }`}
-            >
-              <span className={styles.pasoNumero}>{completado ? "✓" : numero}</span>
-              <span>{nombre}</span>
-            </li>
-          );
-        })}
-      </ol>
-    </header>
-  );
-}
 
 function CheckoutPago() {
   const navegar = useNavigate();
@@ -50,6 +23,9 @@ function CheckoutPago() {
   const [aceptaTerminos, setAceptaTerminos] = useState(false);
   const [procesandoPago, setProcesandoPago] = useState(false);
   const [errorPago, setErrorPago] = useState("");
+  // El pedido guardado ya no se puede pagar (expiró o ya estaba pagado): el único
+  // camino es empezar de nuevo, no reintentar con el mismo pedido.
+  const [pedidoCerrado, setPedidoCerrado] = useState(false);
   // Productos que quedaron sin stock suficiente al intentar crear el pedido, con
   // cuánto hay disponible. Mientras haya faltantes, el pago se bloquea hasta ajustar.
   const [faltantes, setFaltantes] = useState(null);
@@ -58,9 +34,9 @@ function CheckoutPago() {
   if (!checkout) {
     return (
       <section className={styles.checkout}>
-        <CabeceraCheckoutPago />
+        <CabeceraCheckout paso={2} />
         <div className={styles.estadoPagoAusente}>
-          <span aria-hidden="true"><i className="fa-solid fa-receipt" /></span>
+          <span className={styles.iconoVacio} aria-hidden="true"><Icono nombre="recibo" /></span>
           <h1>No encontramos este checkout</h1>
           <p>Vuelve al carrito para confirmar tu pedido y continuar al pago.</p>
           <button type="button" onClick={() => navegar("/checkout", { replace: true })}>
@@ -163,6 +139,9 @@ function CheckoutPago() {
       if (errorSolicitud?.code === "INSUFFICIENT_STOCK" && Array.isArray(errorSolicitud.details)) {
         setFaltantes(errorSolicitud.details);
         setErrorPago("");
+      } else if (errorSolicitud?.code === "ORDER_NOT_PAYABLE" || errorSolicitud?.code === "ORDER_NOT_FOUND") {
+        setPedidoCerrado(true);
+        setErrorPago(mensajeErrorPago(errorSolicitud));
       } else {
         setErrorPago(mensajeErrorPago(errorSolicitud));
       }
@@ -172,76 +151,69 @@ function CheckoutPago() {
 
   return (
     <section className={styles.checkout}>
-      <CabeceraCheckoutPago />
+      <CabeceraCheckout paso={2} />
       <div className={styles.layout}>
         <section className={`${styles.tarjeta} ${styles.panelPago}`} aria-labelledby="titulo-pago">
-          <div className={styles.entregaPago}>
-            <div>
-              <span>Entrega</span>
-              <p>{modalidad === "DESPACHO" ? `Despacho · ${direccion}` : direccion}</p>
-            </div>
-            <button type="button" onClick={cambiarEntrega} disabled={Boolean(pedidoCreado)}>Cambiar</button>
-          </div>
+          <h1 id="titulo-pago" className={styles.tarjetaTitulo}>Revisa y paga</h1>
 
-          <div className={styles.separadorPago} />
+          <ul className={styles.revision}>
+            <li className={styles.filaRevision}>
+              <span className={styles.iconoRevision} aria-hidden="true"><Icono nombre="usuario" /></span>
+              <div className={styles.textoRevision}>
+                <span className={styles.etiquetaRevision}>Contacto</span>
+                <span className={styles.valorRevision}>{contacto.nombre}</span>
+                <span className={styles.detalleRevision}>{contacto.email} · {contacto.telefono}</span>
+              </div>
+              <button type="button" className={styles.cambiar} onClick={cambiarEntrega} disabled={Boolean(pedidoCreado)}>Cambiar</button>
+            </li>
+            <li className={styles.filaRevision}>
+              <span className={styles.iconoRevision} aria-hidden="true">
+                <Icono nombre={modalidad === "DESPACHO" ? "camion" : "tienda"} />
+              </span>
+              <div className={styles.textoRevision}>
+                <span className={styles.etiquetaRevision}>{modalidad === "DESPACHO" ? "Despacho a domicilio" : "Retiro en tienda"}</span>
+                <span className={styles.valorRevision}>{direccion}</span>
+              </div>
+              <button type="button" className={styles.cambiar} onClick={cambiarEntrega} disabled={Boolean(pedidoCreado)}>Cambiar</button>
+            </li>
+            <li className={styles.filaRevision}>
+              <span className={styles.iconoRevision} aria-hidden="true"><Icono nombre="billetera" /></span>
+              <div className={styles.textoRevision}>
+                <span className={styles.etiquetaRevision}>Pago</span>
+                <span className={styles.valorRevision}>Mercado Pago</span>
+                <span className={styles.detalleRevision}>Tarjeta de débito, crédito o saldo en Mercado Pago</span>
+              </div>
+            </li>
+          </ul>
 
-          <h1 id="titulo-pago" className={styles.tarjetaTitulo}>Cómo quieres pagar</h1>
-          <div className={styles.metodosPago} aria-label="Métodos de pago">
-            <article className={`${styles.metodoPago} ${styles.metodoPagoActivo}`}>
-              <span className={styles.iconoMetodo} aria-hidden="true"><i className="fa-solid fa-wallet" /></span>
-              <strong>Mercado Pago</strong>
-              <p>Tarjeta de débito, crédito o saldo disponible en Mercado Pago.</p>
-            </article>
-            <p className={styles.masMetodos}>Más medios de pago se incorporarán próximamente.</p>
-          </div>
-
-          <section className={styles.cuotasPago} aria-labelledby="titulo-cuotas">
-            <h2 id="titulo-cuotas">Cuotas</h2>
-            <div className={styles.opcionesCuotas} aria-label="Cuotas informativas">
-              <span className={styles.cuotaActiva}><strong>1 cuota</strong>{clp(cotizacion.total)}</span>
-              <span><strong>3 cuotas</strong>{clp(Math.round(cotizacion.total / 3))}</span>
-              <span><strong>6 cuotas</strong>{clp(Math.round(cotizacion.total / 6))}</span>
-            </div>
-            <p>Las cuotas y su interés los define la pasarela, no la tienda.</p>
-          </section>
-
-          <div className={styles.lineaPago} />
-          <div className={styles.boletaPago}>
-            <span>Necesito boleta a nombre de empresa</span>
-            <span className={styles.interruptorInactivo} aria-label="Boleta empresa no disponible todavía"><i /></span>
-          </div>
           <label className={styles.terminosPago}>
             <input type="checkbox" checked={aceptaTerminos} onChange={(evento) => setAceptaTerminos(evento.target.checked)} />
             <span>Acepto los términos de compra y la política de devoluciones (10 días).</span>
           </label>
           <p className={styles.avisoPasarela}>
-            Al pagar te llevamos a la pasarela. No guardamos ningún dato de tu tarjeta en la tienda.
+            <Icono nombre="candado" />
+            <span>Al pagar te llevamos a Mercado Pago. No guardamos ningún dato de tu tarjeta en la tienda.</span>
           </p>
         </section>
 
-        <aside className={`${styles.resumen} ${styles.resumenPago}`}>
+        <aside className={styles.resumen}>
           <h2 className={styles.resumenTitulo}>Tu pedido ({cotizacion.items.reduce((total, item) => total + item.cantidad, 0)})</h2>
           <ul className={styles.itemsPago}>
             {cotizacion.items.map((item) => {
               const visual = itemsVisuales.find((actual) => actual.nombre === item.nombre);
               return (
                 <li key={`${item.sku}-${item.nombre}`} className={styles.itemFila}>
-                  <ImagenProducto className={styles.itemImagen} src={visual?.imagen} alt={item.nombre} />
-                  <div className={styles.itemInfo}>
-                    <div className={styles.itemEncabezado}>
-                      <span className={styles.itemNombre} title={item.nombre}>{item.nombre}</span>
-                      <span className={styles.itemCantidad}>× {item.cantidad}</span>
-                    </div>
-                    <span className={styles.itemPrecio}>{clp(item.subtotal)}</span>
-                  </div>
+                  <span className={styles.itemMedia}>
+                    <ImagenProducto className={styles.itemImagen} src={visual?.imagen} alt={item.nombre} />
+                    <span className={styles.itemCantidad} aria-label={`Cantidad: ${item.cantidad}`}>{item.cantidad}</span>
+                  </span>
+                  <span className={styles.itemNombre} title={item.nombre}>{item.nombre}</span>
+                  <span className={styles.itemPrecio}>{clp(item.subtotal)}</span>
                 </li>
               );
             })}
           </ul>
 
-          <div className={styles.cupon} aria-label="Cupones de descuento">
-            <span>Los cupones estarán disponibles próximamente</span>
-          </div>
           <div className={styles.montos}>
             <div className={styles.filaMonto}><span>Subtotal</span><span>{clp(cotizacion.subtotal)}</span></div>
             {cotizacion.descuento > 0 && <div className={styles.filaMonto}><span>Descuento</span><span className={styles.descuento}>−{clp(cotizacion.descuento)}</span></div>}
@@ -249,11 +221,23 @@ function CheckoutPago() {
           </div>
           <div className={styles.totalFila}><span>Total</span><span className={styles.totalMonto}>{clp(cotizacion.total)}</span></div>
           {errorPago && <p className={styles.errorPago} role="alert">{errorPago}</p>}
+          {pedidoCerrado && (
+            <button
+              type="button"
+              className={styles.ajustar}
+              onClick={() => {
+                limpiarCheckoutPendiente();
+                navegar("/", { replace: true });
+              }}
+            >
+              Empezar de nuevo
+            </button>
+          )}
 
           {faltantes && (
             <div className={styles.faltantes} role="alert">
               <p className={styles.faltantesTitulo}>
-                <i className="fa-solid fa-triangle-exclamation" aria-hidden="true" />{" "}
+                <Icono nombre="alerta" />{" "}
                 {faltantes.length === 1
                   ? "Un producto ya no tiene el stock que pediste:"
                   : "Algunos productos ya no tienen el stock que pediste:"}
@@ -281,7 +265,10 @@ function CheckoutPago() {
           <button type="button" className={styles.confirmar} onClick={manejarPago} disabled={!aceptaTerminos || procesandoPago || Boolean(faltantes)}>
             {procesandoPago ? "Abriendo Mercado Pago…" : `Pagar ${clp(cotizacion.total)}`}
           </button>
-          <p className={styles.notaServidor}>Montos calculados en el servidor. Mercado Pago confirmará el pago mediante webhook.</p>
+          <p className={styles.notaServidor}>
+            <Icono nombre="candado" />
+            Pagas de forma segura con Mercado Pago
+          </p>
         </aside>
       </div>
     </section>
@@ -292,10 +279,12 @@ function mensajeErrorPago(error) {
   switch (error?.code) {
     case "INSUFFICIENT_STOCK":
       return "Uno o más productos ya no tienen stock suficiente. Vuelve al carrito para ajustarlo.";
+    case "ORDER_NOT_FOUND":
+      return "No encontramos este pedido. Empieza de nuevo desde la tienda.";
     case "PRODUCT_UNAVAILABLE":
       return "Un producto dejó de estar disponible. Vuelve al carrito para revisarlo.";
     case "ORDER_NOT_PAYABLE":
-      return "Este pedido ya no está disponible para pago. Revisa tus pedidos o crea uno nuevo.";
+      return "Este pedido ya no está disponible para pago: pudo expirar o ya estar pagado. Revisa Mis pedidos antes de empezar de nuevo.";
     default:
       return error?.message ?? "No pudimos iniciar el pago. Inténtalo nuevamente.";
   }

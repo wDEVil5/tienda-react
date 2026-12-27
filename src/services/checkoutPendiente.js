@@ -32,3 +32,10 @@ export function actualizarCheckoutPendiente(cambios) {
   guardarCheckoutPendiente(siguiente);
   return siguiente;
 }
+
+// Se llama cuando el pago quedó resuelto (aprobado) o el pedido guardado ya no sirve:
+// sin esto, volver atrás reabría un checkout viejo ligado a un pedido ya cerrado.
+export function limpiarCheckoutPendiente() {
+  if (typeof window === "undefined") return;
+  window.sessionStorage.removeItem(CLAVE_CHECKOUT_PENDIENTE);
+}

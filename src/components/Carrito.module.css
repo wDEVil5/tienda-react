@@ -1,68 +1,75 @@
+/* Carrito lateral: minimalista. Fondo blanco, sin bordes salvo la línea del
+   pie, miniaturas grises y un solo botón primario. */
 .carrito {
   position: fixed;
   top: 0;
   right: 0;
   bottom: 0;
-  width: 400px;
-  max-width: 90vw;
-  background-color: #fff;
-  border-left: 1px solid #e2e7ee;
   z-index: 1000;
-  box-shadow: -18px 0 48px rgba(20, 31, 48, 0.16);
-
-  /* columna flex de altura completa */
   display: flex;
+  width: 420px;
+  max-width: 100vw;
   flex-direction: column;
-
-  transform: translateX(100%); /* cerrado: fuera de pantalla (derecha) */
+  background: #fff;
+  box-shadow: -18px 0 48px rgba(23, 41, 66, .14);
+  font-family: var(--font-nav);
+  transform: translateX(100%);
   transition: transform 280ms cubic-bezier(.22, .8, .24, 1);
   will-change: transform;
 }
 
-.abierto {
-  transform: translateX(0); /* abierto: en su posición */
-}
+.abierto { transform: translateX(0); }
 
-/* Zona 1: cabecera fija arriba */
+/* ---------- Cabecera ---------- */
 .cabecera {
   display: flex;
+  flex-shrink: 0;
   align-items: center;
   justify-content: space-between;
-  min-height: 76px;
-  padding: 16px 24px;
-  border-bottom: 1px solid #edf0f4;
-  background: #fff;
-  flex-shrink: 0;
+  padding: 22px 24px 8px;
 }
 
 .titulo {
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 600;
-  letter-spacing: -.025em;
-  color: #202735;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  color: #172942;
+  font-family: var(--font-nav);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+
+.cuenta {
+  min-width: 24px;
+  height: 24px;
+  display: inline-grid;
+  place-items: center;
+  padding: 0 8px;
+  border-radius: 999px;
+  background: #f1f2f4;
+  color: #586575;
+  font-size: 12.5px;
+  font-weight: 700;
+  letter-spacing: 0;
 }
 
 .cerrar {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  display: grid;
   width: 38px;
   height: 38px;
-  background-color: #f6f7f9;
-  border: 1px solid #e7ebf0;
-  border-radius: 10px;
-  color: #354052;
-  font-size: 15px;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: #f1f2f4;
+  color: #172942;
+  font-size: 18px;
   cursor: pointer;
-  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+  transition: background-color .16s ease, color .16s ease;
 }
 
-.cerrar:hover {
-  border-color: #d7e0f5;
-  background-color: #eef2fc;
-  color: #3158c9;
-}
+.cerrar:hover { background: #e3e4e6; }
 
 .cerrar:focus-visible,
 .eliminar:focus-visible,
@@ -73,38 +80,37 @@
   outline-offset: 3px;
 }
 
-/* Zona 2: lista scrolleable */
+/* ---------- Lista ---------- */
 .lista {
-  flex: 1;
-  overflow-y: auto;
-  padding: 4px 24px 0;
   display: flex;
+  flex: 1;
   flex-direction: column;
+  padding: 8px 24px 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .item {
-  position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 14px;
-  padding: 17px 0;
-  border-bottom: 1px solid #edf0f4;
+  gap: 16px;
+  padding: 18px 0;
 }
+
+.item + .item { border-top: 1px solid #f0f1f3; }
 
 .imagenWrap {
-  flex: 0 0 72px;
-  width: 72px;
-  height: 72px;
   display: flex;
+  width: 80px;
+  height: 80px;
+  flex: 0 0 80px;
   align-items: center;
   justify-content: center;
-  padding: 7px;
-  background-color: #f6f7f9;
-  border: 1px solid #eef0f3;
-  border-radius: 11px;
+  padding: 8px;
+  border-radius: 16px;
+  background: #f1f2f4;
 }
 
-/* El item enlaza a su producto: el ancla llena el cuadro de la imagen. */
 .imagenWrap a {
   display: flex;
   width: 100%;
@@ -117,485 +123,325 @@
 .imagen {
   width: 100%;
   height: 100%;
+  border-radius: 8px;
   object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
 .info {
   display: flex;
-  flex: 1;
   min-width: 0;
+  flex: 1;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
 }
 
 .filaSuperior {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
-  gap: var(--e-sm);
+  gap: 8px;
 }
 
 .itemNombre {
   display: -webkit-box;
+  overflow: hidden;
+  color: #172942;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+  text-decoration: none;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
-  font-size: var(--type-small);
-  font-weight: 550;
-  line-height: 1.35;
-  color: var(--color-texto);
-  text-decoration: none;
-  overflow: hidden;
 }
 
-.itemNombre:hover {
-  color: var(--color-acento);
-}
+.itemNombre:hover { color: #3158c9; }
 
 .precioUnitario {
   display: inline-flex;
   align-items: baseline;
   gap: 6px;
-  font-size: 12px;
-  color: var(--color-texto-tenue);
+  color: #8490a0;
+  font-size: 12.5px;
 }
 
-.precioAntes {
-  color: var(--color-texto-tenue);
-  text-decoration: line-through;
-}
+.precioAntes { text-decoration: line-through; }
 
 .eliminar {
+  display: grid;
+  width: 28px;
+  height: 28px;
   flex-shrink: 0;
-  width: 26px;
-  height: 26px;
-  background: none;
-  border: none;
-  color: var(--color-texto-tenue);
-  font-size: 14px;
+  place-items: center;
+  margin: -4px -6px 0 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  color: #9aa3b0;
+  font-size: 16px;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: background-color .16s ease, color .16s ease;
 }
 
-.eliminar:hover {
-  color: #b43b3b;
-  background: #fff1f1;
-}
+.eliminar:hover { background: #fdecec; color: #b43b3b; }
 
 .filaInferior {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: var(--e-sm);
-  margin-top: 3px;
+  gap: 8px;
+  margin-top: 8px;
 }
 
 .subtotal {
   flex-shrink: 0;
-  font-family: var(--font-precio);
+  color: #172942;
   font-size: 15px;
-  font-weight: var(--peso-precio);
-  letter-spacing: var(--tracking-precio);
-  font-variant-numeric: var(--numeros-precio);
-  color: var(--color-texto);
+  font-weight: 700;
+  letter-spacing: -.01em;
+  font-variant-numeric: tabular-nums;
 }
 
-/* Estado vacío: una tarjeta clara dentro de la zona desplazable del drawer. */
+/* Estado vacío: panel gris con el círculo decorativo del hero y atajos por categoría. */
 .vacio {
   width: 100%;
-  min-height: 268px;
   box-sizing: border-box;
   margin-top: var(--e-lg);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  text-align: center;
-  padding: var(--e-xl) var(--e-lg);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-tarjeta);
-  background-color: #fff;
+  font-family: var(--font-nav);
+}
+
+.vacioPanel {
+  position: relative;
+  overflow: hidden;
+  padding: 28px 24px 26px;
+  border-radius: 24px;
+  background: #f1f2f4;
+}
+
+.vacioPanel::before {
+  content: "";
+  position: absolute;
+  top: -70px;
+  right: -70px;
+  width: 210px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #e3e4e6;
 }
 
 .vacioIcono {
+  position: relative;
   display: grid;
-  width: 48px;
-  height: 48px;
+  width: 64px;
+  height: 64px;
   place-items: center;
   border-radius: 50%;
-  background-color: var(--color-crudo);
-  color: var(--color-texto-suave);
-  font-size: 19px;
-  margin-bottom: 8px;
+  background: #fff;
+  color: #3158c9;
+  font-size: 24px;
 }
 
 .vacioTexto {
-  font-family: var(--font-display);
+  position: relative;
+  margin: 22px 0 0;
+  color: #172942;
   font-size: 24px;
-  line-height: 1.1;
-  color: var(--color-texto);
+  font-weight: 700;
+  line-height: 1.15;
 }
 
 .vacioSub {
-  max-width: 270px;
-  font-size: 13px;
+  position: relative;
+  max-width: 300px;
+  margin: 10px 0 0;
+  color: #586575;
+  font-size: 14px;
   line-height: 1.55;
-  color: var(--color-texto-suave);
 }
 
 .vacioAcciones {
+  position: relative;
   display: flex;
-  gap: var(--e-sm);
-  margin-top: var(--e-md);
+  gap: 10px;
+  margin-top: 22px;
 }
 
 .vacioBotonPrimario,
 .vacioBotonSecundario {
-  height: 46px;
+  height: 48px;
   display: inline-flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
-  padding: 0 var(--e-lg);
-  border-radius: var(--radio-control);
+  min-width: 0;
+  padding: 0 var(--e-sm);
+  border-radius: 8px;
   font-family: inherit;
   font-size: 14px;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition: opacity 0.2s ease;
 }
 
 .vacioBotonPrimario {
-  border: 1px solid var(--color-texto);
-  background-color: var(--color-texto);
+  border: 1px solid #3158c9;
+  background-color: #3158c9;
   color: #fff;
 }
 
 .vacioBotonSecundario {
-  border: 1px solid var(--color-borde-3);
-  background-color: #fff;
-  color: var(--color-texto);
+  border: 1px solid #172942;
+  background-color: transparent;
+  color: #172942;
 }
 
-.vacioBotonPrimario:hover {
-  background-color: #30302c;
-}
-
+.vacioBotonPrimario:hover,
 .vacioBotonSecundario:hover {
-  border-color: var(--color-texto-suave);
-  background-color: var(--color-crudo);
+  opacity: 0.88;
 }
 
-/* Zona 3: total fijo abajo */
+.vacioEtiqueta {
+  margin: 26px 0 12px;
+  color: #172942;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.vacioChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.vacioChips a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid #e6e8ec;
+  border-radius: 999px;
+  color: #172942;
+  font-size: 14px;
+  text-decoration: none;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+
+.vacioChips a:hover {
+  border-color: #3158c9;
+  color: #3158c9;
+}
+
+/* ---------- Pie ---------- */
 .pie {
-  padding: 18px 24px 20px;
-  border-top: 1px solid #e7ebf1;
   flex-shrink: 0;
-  background-color: #fff;
-  box-shadow: 0 -10px 24px -22px rgba(20, 31, 48, .2);
+  padding: 20px 24px 24px;
+  border-top: 1px solid #e6e8ec;
+  background: #fff;
 }
 
-/* Desglose de precios sobre el total. */
 .resumen {
   display: flex;
   flex-direction: column;
-  gap: var(--e-xs);
-  margin-bottom: var(--e-md);
-  padding-bottom: var(--e-md);
-  border-bottom: 1px solid var(--color-borde-2);
+  gap: 8px;
+  margin-bottom: 14px;
 }
 
 .filaResumen {
   display: flex;
   justify-content: space-between;
-  font-size: 13px;
-  color: var(--color-texto-suave);
+  color: #586575;
+  font-size: 13.5px;
 }
 
-.descuento {
-  color: var(--color-oferta); /* terracota: ahorro para el cliente */
-  font-weight: 500;
-}
-
-.envioGratis {
-  color: #3158c9;
-  font-weight: 500;
-}
+.descuento { color: #b0432b; font-weight: 500; }
+.envioGratis { color: #3158c9; font-weight: 600; }
 
 .total {
   display: flex;
-  justify-content: space-between;
   align-items: baseline;
-  margin-bottom: var(--e-md);
+  justify-content: space-between;
+  margin-bottom: 18px;
 }
 
-.total > span:first-child {
-  font-size: 14px;
-  color: var(--color-texto);
-}
+.total > span:first-child { color: #172942; font-size: 15px; font-weight: 600; }
 
 .totalMonto {
-  font-family: var(--font-precio);
-  font-size: var(--tam-precio-drawer-total);
-  font-weight: var(--peso-precio);
-  letter-spacing: var(--tracking-precio);
-  font-variant-numeric: var(--numeros-precio);
-  color: var(--color-texto);
+  color: #172942;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
 }
 
-/* CTA principal verde a todo el ancho. */
 .pagar {
+  display: flex;
   width: 100%;
-  height: 50px;
-  border: none;
-  border-radius: 10px;
-  background-color: #1d2b40;
+  height: 54px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 0;
+  border-radius: 12px;
+  background: #3158c9;
   color: #fff;
-  font-family: inherit;
-  font-size: 14.5px;
-  font-weight: 500;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color .16s ease;
 }
 
-.pagar:hover {
-  background-color: #2b4263;
-}
+.pagar svg { font-size: 17px; transition: transform .16s ease; }
+.pagar:hover { background: #284aae; }
+.pagar:hover svg { transform: translateX(3px); }
 
-/* Fila secundaria: "Seguir comprando" (izq) y "Vaciar carrito" (der). */
 .accionesSec {
   display: flex;
   justify-content: space-between;
-  gap: var(--e-md);
-  margin-top: var(--e-md);
+  gap: 12px;
+  margin-top: 14px;
 }
 
 .seguir,
 .vaciar {
+  padding: 4px 0;
+  border: 0;
   background: none;
-  border: none;
-  padding: 0;
-  font-family: inherit;
+  font: inherit;
   font-size: 13px;
   cursor: pointer;
-  transition: color 0.2s ease;
+  transition: color .16s ease;
 }
 
-.seguir {
-  color: var(--color-texto-suave);
-}
+.seguir { color: #172942; font-weight: 600; }
+.seguir:hover { color: #3158c9; }
+.vaciar { color: #8490a0; }
+.vaciar:hover { color: #b43b3b; }
 
-.seguir:hover {
-  color: #202735;
-}
-
-.vaciar {
-  color: var(--color-texto-tenue);
-}
-
-.vaciar:hover {
-  color: #b43b3b;
-}
-
-/* Escritorio: drawer más amplio y filas de producto con mejor jerarquía. */
-@media (min-width: 768px) {
-  .carrito {
-    width: 420px;
-  }
-
-  .cabecera,
-  .pie {
-    padding: 18px 24px;
-  }
-
-  .lista {
-    padding: 4px 24px 0;
-  }
-
-  .item {
-    gap: 14px;
-    padding: 17px 0;
-  }
-
-  .imagenWrap {
-    flex-basis: 76px;
-    width: 76px;
-    height: 76px;
-  }
-
-  .itemNombre {
-    font-size: 14px;
-  }
-
-  .resumen {
-    margin-bottom: var(--e-lg);
-    padding-bottom: var(--e-lg);
-  }
-
-  .pagar {
-    height: 52px;
-  }
-}
-
-/* Tablet: sigue siendo un panel lateral, con una huella más contenida que en
-   escritorio grande para preservar contexto de la página de fondo. */
+/* ---------- Responsive ---------- */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .carrito {
-    width: 390px;
-  }
-
-  .cabecera,
-  .pie {
-    padding: var(--e-lg);
-  }
-
-  .lista {
-    padding: 0 var(--e-lg);
-  }
-
-  .item {
-    gap: var(--e-md);
-    padding: var(--e-lg) 0;
-  }
-
-  .imagenWrap {
-    flex-basis: 64px;
-    width: 64px;
-    height: 64px;
-  }
-
-  /* El drawer sigue siendo lateral en tablet: el estado vacío aprovecha su
-     ancho contenido sin adoptar la escala amplia de escritorio. */
-  .vacio {
-    min-height: 280px;
-    padding: var(--e-xl) var(--e-lg);
-  }
-
-  .vacioSub {
-    max-width: 265px;
-  }
+  .carrito { width: 390px; }
 }
 
-/* En pantallas ≤480px el carrito ocupa toda la pantalla. */
 @media (max-width: 480px) {
-  .carrito {
-    width: 100%;
-    max-width: 100%;
-  }
-
-  .cabecera {
-    padding: var(--e-md);
-  }
-
-  /* Deja sitio a la barra de gestos del celular (iPhone) bajo el botón de pago. */
-  .pie {
-    padding: var(--e-md) var(--e-md) calc(var(--e-md) + env(safe-area-inset-bottom));
-  }
-
-  .titulo {
-    font-size: 20px;
-  }
-
-  /* Botones táctiles de 44 px (mínimo cómodo para el dedo). */
-  .cerrar {
-    width: 44px;
-    height: 44px;
-  }
-
-  /* Zona de toque de 40 px sin agrandar el icono ni mover el nombre del producto. */
-  .eliminar {
-    width: 40px;
-    height: 40px;
-    margin: -8px -10px 0 0;
-    font-size: 16px;
-  }
-
+  .carrito { width: 100%; }
+  .cabecera { padding: 16px 16px 4px; }
+  .lista { padding: 4px 16px 0; }
+  .imagenWrap { width: 68px; height: 68px; flex-basis: 68px; padding: 6px; }
+  .pie { padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .cerrar { width: 44px; height: 44px; }
+  .eliminar { width: 40px; height: 40px; margin: -10px -10px 0 0; }
   .seguir,
-  .vaciar {
-    min-height: 44px;
-    padding: 0 4px;
-    font-size: 14px;
-  }
-
-  .accionesSec {
-    margin-top: 0;
-  }
-
-  /* El scroll de la lista no arrastra la página de atrás. */
-  .lista {
-    padding: 4px 16px 0;
-    overscroll-behavior: contain;
-  }
-
-  .item {
-    gap: var(--e-md);
-    padding: var(--e-md) 0;
-  }
-
-  .imagenWrap {
-    flex-basis: 62px;
-    width: 62px;
-    height: 62px;
-    padding: var(--e-xs);
-  }
-
-  .itemNombre {
-    font-size: 14px;
-  }
-
-  .resumen {
-    margin-bottom: var(--e-sm);
-    padding-bottom: var(--e-sm);
-  }
-
-  .filaResumen {
-    font-size: var(--type-caption);
-  }
-
-  .total {
-    margin-bottom: var(--e-sm);
-  }
-
-  .pagar {
-    height: 52px;
-    font-size: 15px;
-  }
-
-  /* El estado vacío mantiene sus dos destinos visibles sin que la acción
-     secundaria caiga a otra fila en móviles habituales. */
-  .vacio {
-    min-height: 264px;
-    padding: var(--e-xl) var(--e-md);
-  }
-
-  .vacioTexto {
-    font-size: 23px;
-  }
-
-  .vacioSub {
-    max-width: 250px;
-  }
-
-  .vacioAcciones {
-    width: 100%;
-  }
-
-  .vacioBotonPrimario,
-  .vacioBotonSecundario {
-    flex: 1;
-    min-width: 0;
-    padding: 0 var(--e-sm);
-    white-space: nowrap;
-  }
+  .vaciar { min-height: 44px; padding: 0 4px; font-size: 14px; }
+  .accionesSec { margin-top: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .carrito,
-  .cerrar,
-  .eliminar,
-  .pagar,
-  .seguir,
-  .vaciar {
-    transition: none;
-  }
+  .carrito { transition: none; }
+  .pagar svg { transition: none; }
+  .pagar:hover svg { transform: none; }
 }

@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(26, 31, 28, 0.42);
+  background: rgba(23, 41, 66, 0.4);
   /* Prefijo -webkit- primero y estándar al final: el minificador de rolldown-vite
      descarta la estándar si va antes de la prefijada (dejaría a Firefox sin blur). */
   -webkit-backdrop-filter: blur(6px);
@@ -15,25 +15,25 @@
 
 .dialogo {
   width: min(100%, 420px);
-  padding: 26px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-tarjeta);
-  background: var(--color-fondo);
-  box-shadow: 0 26px 70px rgba(18, 23, 20, 0.24);
+  padding: 28px;
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: 0 24px 60px rgba(23, 41, 66, 0.22);
+  font-family: var(--font-nav);
   animation: subir 0.22s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .titulo {
   margin: 0 0 8px;
-  font-family: var(--font-display);
-  font-size: 22px;
-  font-weight: 400;
-  color: var(--color-texto);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #172942;
 }
 
 .mensaje {
   margin: 0 0 22px;
-  color: var(--color-texto-2);
+  color: #586575;
   font-size: 14px;
   line-height: 1.5;
 }
@@ -48,7 +48,7 @@
 .confirmar {
   min-height: 42px;
   padding: 0 18px;
-  border-radius: var(--radio-control);
+  border-radius: 12px;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
@@ -56,28 +56,33 @@
   transition: background-color 0.18s ease, filter 0.18s ease;
 }
 .cancelar {
-  border: 1px solid var(--color-borde);
+  border: 1px solid #dcdfe5;
   background: #fff;
-  color: var(--color-texto);
+  color: #172942;
 }
 .cancelar:hover {
-  background: var(--color-crudo);
+  border-color: #172942;
 }
 .confirmar {
-  border: 1px solid var(--color-acento);
-  background: var(--color-acento);
+  border: 1px solid #3158c9;
+  background: #3158c9;
   color: #fff;
 }
 .confirmar:hover {
-  filter: brightness(0.95);
+  border-color: #284aae;
+  background: #284aae;
 }
 .confirmar.peligro {
-  border-color: #c0362c;
-  background: #c0362c;
+  border-color: #d64545;
+  background: #d64545;
+}
+.confirmar.peligro:hover {
+  border-color: #b93636;
+  background: #b93636;
 }
 .cancelar:focus-visible,
 .confirmar:focus-visible {
-  outline: 2px solid var(--color-acento);
+  outline: 2px solid #3158c9;
   outline-offset: 2px;
 }
 

@@ -1,0 +1,92 @@
+.cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 72px;
+  border-bottom: 1px solid #e6e8ec;
+}
+
+.volver {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #586575;
+  font-family: var(--font-nav);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: color .16s ease;
+}
+
+.volver svg { font-size: 16px; }
+.volver:hover { color: #3158c9; }
+
+.pasos {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.paso {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #8490a0;
+  font-family: var(--font-nav);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+/* Hairline entre pasos. */
+.paso + .paso::before {
+  width: 24px;
+  height: 1px;
+  margin-right: 2px;
+  background: #dfe3e9;
+  content: "";
+}
+
+.punto {
+  display: inline-grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #f1f2f4;
+  color: #8490a0;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.punto svg { font-size: 12px; stroke-width: 2.6; }
+
+.activo { color: #172942; font-weight: 600; }
+.activo .punto { background: #172942; color: #fff; }
+
+.hecho { color: #3158c9; }
+.hecho .punto { background: #3158c9; color: #fff; }
+
+@media (max-width: 767px) {
+  .cabecera { min-height: 56px; }
+  .volver span { display: none; }
+  .volver {
+    width: 34px;
+    height: 34px;
+    justify-content: center;
+    border-radius: 50%;
+    background: #f1f2f4;
+    color: #172942;
+  }
+  .paso { gap: 6px; font-size: 12px; }
+  .paso + .paso::before { width: 12px; }
+  /* En angosto solo el paso activo muestra su nombre. */
+  .paso:not(.activo) .nombre { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .volver { transition: none; }
+}

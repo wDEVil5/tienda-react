@@ -9,6 +9,7 @@ import {
   obtenerResenas,
 } from "../services/resenasApi.js";
 import styles from "./ResenasProducto.module.css";
+import Icono from "./Icono.jsx";
 
 const ORDENES = [
   { valor: "reciente", etiqueta: "Más reciente" },
@@ -294,7 +295,7 @@ function ResenasProducto({ productoId }) {
               </div>
               <p className={styles.resenaFecha}>{formatearFecha(resena.createdAt)}</p>
               <p className={styles.resenaAutor}>
-                {resena.autor} <span className={styles.verificada}><i className="fa-solid fa-circle-check" aria-hidden="true" /> Compra verificada</span>
+                {resena.autor} <span className={styles.verificada}><Icono nombre="checkCirculo" /> Compra verificada</span>
               </p>
               {resena.cuerpo && <p className={styles.resenaCuerpo}>{resena.cuerpo}</p>}
             </li>
@@ -305,7 +306,7 @@ function ResenasProducto({ productoId }) {
       {totalPages > 1 && (
         <nav className={styles.paginacion} aria-label="Páginas de reseñas">
           <button type="button" onClick={() => setPage((p) => Math.max(1, p - 1))} disabled={page <= 1} aria-label="Anterior">
-            <i className="fa-solid fa-chevron-left" aria-hidden="true" />
+            <Icono nombre="chevronIzq" />
           </button>
           {Array.from({ length: totalPages }, (_, indice) => indice + 1).map((numero) => (
             <button
@@ -319,7 +320,7 @@ function ResenasProducto({ productoId }) {
             </button>
           ))}
           <button type="button" onClick={() => setPage((p) => Math.min(totalPages, p + 1))} disabled={page >= totalPages} aria-label="Siguiente">
-            <i className="fa-solid fa-chevron-right" aria-hidden="true" />
+            <Icono nombre="chevronDer" />
           </button>
         </nav>
       )}

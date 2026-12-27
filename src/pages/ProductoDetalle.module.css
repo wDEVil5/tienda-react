@@ -1,7 +1,9 @@
+/* Ficha de producto: minimalista y con aire. Tokens de la tienda (azul #3158c9,
+   tinta #172942, bandas grises #f6f7f9, bordes #e6e8ec). */
 .detalle {
   display: flex;
   flex-direction: column;
-  gap: var(--e-lg);
+  gap: 28px;
   margin-bottom: var(--e-2xl);
   animation: entradaDetalle 0.2s ease-out both;
 }
@@ -19,6 +21,12 @@
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .detalle {
+    animation: none;
+  }
+}
+
 /* ---- Barra superior: miga + volver ---- */
 .topBar {
   display: flex;
@@ -26,735 +34,476 @@
   justify-content: space-between;
   gap: var(--e-md);
   flex-wrap: wrap;
+  padding-top: 8px;
 }
 
 .miga {
   display: flex;
   align-items: center;
-  gap: var(--e-sm);
-  font-size: 13px;
-  color: var(--color-texto-tenue);
+  gap: 8px;
   min-width: 0;
+  color: #8490a0;
+  font-size: 13px;
 }
-
 .miga a {
-  color: var(--color-texto-suave);
+  color: #586575;
   text-decoration: none;
 }
-
 .miga a:hover {
-  color: var(--color-texto);
+  color: #172942;
 }
-
 .migaCat {
   text-transform: capitalize;
 }
-
 /* El nombre actual puede ser largo: lo truncamos para no romper la fila. */
 .migaActual {
-  color: var(--color-texto);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
   max-width: 40ch;
-}
-
-.volver {
-  color: var(--color-texto-suave);
-  text-decoration: none;
-  font-size: var(--type-small);
+  overflow: hidden;
+  color: #172942;
+  text-overflow: ellipsis;
   white-space: nowrap;
 }
-
+.volver {
+  color: #586575;
+  font-size: 13px;
+  text-decoration: none;
+  white-space: nowrap;
+}
 .volver:hover {
-  color: var(--color-acento);
+  color: #3158c9;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .detalle {
-    animation: none;
-  }
-}
-
-/* ---- Cuerpo: 2 columnas ---- */
+/* ---- Cuerpo: galería + panel de compra, y debajo el detalle ---- */
 .contenido {
   display: grid;
-  /* Galería y panel de compra arriba; la zona de detalle (descripción + ficha +
-     reseñas) ocupa la columna izquierda debajo, con el panel a la derecha. */
-  grid-template-columns: minmax(0, 1fr) minmax(300px, 360px);
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 380px);
   grid-template-areas:
     "galeria compra"
     "detalle compra";
-  gap: var(--e-2xl);
+  gap: 64px 72px;
   align-items: start;
 }
-
 .galeria {
   grid-area: galeria;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
 }
-
 .info {
   grid-area: compra;
 }
-
-/* Zona inferior-izquierda: descripción, ficha técnica y reseñas apiladas. */
 .zonaDetalle {
   grid-area: detalle;
   display: flex;
   flex-direction: column;
-  gap: var(--e-2xl);
+  gap: 64px;
   min-width: 0;
 }
 
-.galeria {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-md);
-  min-width: 0;
-}
-
+/* ---- Galería ---- */
 .imagenWrap {
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   /* Alto fijo (no aspect-ratio): mantiene la fila estable con object-fit. */
-  height: 440px;
-  padding: var(--e-2xl);
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-tarjeta);
+  height: 560px;
+  padding: 56px;
+  border-radius: 24px;
+  background-color: #f6f7f9;
 }
-
 .imagen {
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
 }
-
 .badge {
   position: absolute;
-  top: var(--e-md);
-  left: var(--e-md);
-  background-color: var(--color-oferta);
-  color: #fff;
-  font-family: var(--font-mono);
-  font-size: 12px;
-  font-weight: 500;
-  padding: 4px 9px;
-  border-radius: var(--radio-badge);
+  top: 20px;
+  left: 20px;
+  padding: 5px 11px;
+  border-radius: 10px;
+  background-color: #fff;
+  color: #d64545;
+  font-size: 13px;
+  font-weight: 700;
 }
-
+/* Columna flotante a la izquierda, encima de la imagen grande. */
 .miniaturas {
+  position: absolute;
+  top: 50%;
+  left: 20px;
+  z-index: 1;
   display: flex;
-  gap: var(--e-sm);
+  flex-direction: column;
+  gap: 10px;
+  transform: translateY(-50%);
 }
-
+/* Deja libre el costado para que las miniaturas no tapen el producto. */
+.conMiniaturas .imagenWrap {
+  padding-left: 112px;
+}
 .miniatura {
   display: flex;
   flex: 0 0 auto;
   align-items: center;
   justify-content: center;
-  width: 68px;
-  height: 68px;
+  width: 64px;
+  height: 64px;
+  padding: 5px;
   overflow: hidden;
-  background-color: var(--color-superficie);
-  border: 1px solid var(--color-borde-2);
-  border-radius: var(--radio-campo);
-  padding: 0;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background-color: #fff;
+  box-shadow: 0 2px 8px rgba(23, 41, 66, 0.08);
   cursor: pointer;
+  transition: border-color 0.15s ease;
 }
-
-.miniaturaActiva {
-  border-color: rgba(47, 107, 74, 0.65);
-  box-shadow: 0 0 0 1px rgba(47, 107, 74, 0.16);
+.miniatura:hover {
+  border-color: #d5d9e0;
 }
-
+.miniaturaActiva,
+.miniaturaActiva:hover {
+  border-color: #172942;
+}
 .miniaturaImagen {
   width: 100%;
   height: 100%;
   object-fit: contain;
 }
 
+/* ---- Panel de compra ---- */
 .info {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 14px;
   width: 100%;
-  /* Panel de compra fijo al hacer scroll. El `top` deja aire suficiente para que
-     el header (sticky) no tape el título al quedar pegado. El navegador desactiva
-     el sticky solo si el panel no cabe; en una columna corta funciona bien. */
+  /* Fijo al hacer scroll; el top deja aire bajo el header sticky. */
   position: sticky;
   top: 84px;
   align-self: start;
+  padding-top: 8px;
 }
 
-.eyebrow {
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-texto-tenue);
-}
-
-/* Pill "Oferta" amarilla en la parte superior del panel. */
 .ofertaTag {
-  padding: 6px 16px;
-  border-radius: var(--radio-pill, 999px);
-  background: var(--color-aviso-bg, #f6ecd2);
-  color: var(--color-texto);
-  font-size: 14px;
-  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #fdf6e8;
+  color: #8a5a0b;
+  font-size: 12.5px;
+  font-weight: 600;
 }
 
-/* Marca como enlace verde. */
 .marcaLink {
-  color: var(--color-acento);
-  font-size: 15px;
-  font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
-.marcaLink:hover {
-  color: #205638;
-}
-
-.codigo {
-  color: var(--color-texto-suave);
-  font-size: 14px;
-}
-
-/* Fila de calificación: estrellas + nota + enlace a comentarios. */
-.notaFila {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-}
-.nota {
-  color: var(--color-texto);
-  font-size: 15px;
-  font-weight: 600;
-}
-.comentariosLink {
-  color: var(--color-acento);
+  color: #3158c9;
   font-size: 14px;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 2px;
+  text-decoration: none;
 }
-.comentariosLink:hover {
-  color: #205638;
-}
-
-/* Pill de promoción (ej. "Lleva 2 por $3.090"). */
-.promoPill {
-  align-self: flex-start;
-  padding: 8px 16px;
-  border-radius: var(--radio-pill, 999px);
-  background: var(--color-aviso-bg, #f6ecd2);
-  color: var(--color-texto);
-  font-size: 15px;
-  font-weight: 700;
+a.marcaLink:hover {
+  color: #284aae;
   text-decoration: underline;
-  text-underline-offset: 2px;
 }
 
 .nombre {
-  font-family: var(--font-display);
-  font-size: clamp(24px, 2.2vw, 28px);
-  font-weight: 400;
-  line-height: 1.15;
-  color: var(--color-texto);
+  color: #172942;
+  font-size: clamp(28px, 2.6vw, 36px);
+  font-weight: 700;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+}
+
+.codigo {
+  color: #8490a0;
+  font-size: 13px;
+}
+
+/* Calificación: estrellas + nota + enlace a comentarios. */
+.notaFila {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nota {
+  color: #172942;
+  font-size: 14px;
+  font-weight: 600;
+}
+.comentariosLink {
+  color: #586575;
+  font-size: 14px;
+  text-decoration: none;
+}
+.comentariosLink:hover {
+  color: #3158c9;
+  text-decoration: underline;
 }
 
 .precios {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: var(--e-sm) var(--e-md);
+  gap: 8px 14px;
+  margin-top: 10px;
 }
-
 .precio {
-  font-family: var(--font-precio);
-  font-size: var(--tam-precio-detalle);
+  color: #172942;
+  font-size: 40px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.03em;
   line-height: 1;
-  /* Referencia marketplace: una sans clara, menos editorial y menos pesada. */
-  font-weight: var(--peso-precio);
-  letter-spacing: var(--tracking-precio);
-  font-variant-numeric: var(--numeros-precio);
-  color: var(--color-texto);
 }
-
 .precioAntes {
+  color: #8490a0;
   font-size: 16px;
-  color: var(--color-texto-tenue);
   text-decoration: line-through;
 }
-
 .ahorro {
-  font-size: var(--type-caption);
-  font-weight: 500;
-  color: var(--color-oferta);
+  padding: 3px 9px;
+  border-radius: 8px;
+  background: #fdecec;
+  color: #d64545;
+  font-size: 12.5px;
+  font-weight: 600;
 }
-
-/* Precio por unidad como pill gris (estilo marketplace). */
 .precioPorUnidad {
-  align-self: flex-start;
-  padding: 5px 12px;
-  border-radius: var(--radio-pill, 999px);
-  background: var(--color-crudo, #f2efe9);
+  margin-top: -6px;
+  color: #8490a0;
   font-size: 13px;
-  color: var(--color-texto-suave);
 }
 
 .stock {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
-  font-size: var(--type-small);
-  color: var(--color-texto-suave);
+  gap: 8px;
+  margin-top: 4px;
+  color: #586575;
+  font-size: 14px;
 }
-
 .punto {
   width: 8px;
   height: 8px;
-  border-radius: var(--radio-pill);
-  background-color: var(--color-acento);
+  border-radius: 50%;
+  background-color: #2f9e6e;
 }
-
 .stockAgotado {
-  color: var(--color-oferta);
+  color: #d64545;
 }
-
 .stockAgotado .punto {
-  background-color: var(--color-oferta);
-}
-
-/* Fila de compra: selector de cantidad + botón agregar. */
-.compra {
-  display: flex;
-  align-items: center;
-  gap: var(--e-md);
-  flex-wrap: wrap;
+  background-color: #d64545;
 }
 
 .boton {
   width: 100%;
-  height: 52px;
-  margin-top: 4px;
+  height: 54px;
+  margin-top: 10px;
   padding: 0 var(--e-2xl);
-  border: none;
-  border-radius: var(--radio-caja, 10px);
-  background-color: var(--color-acento);
+  border: 0;
+  border-radius: 14px;
+  background-color: #3158c9;
   color: #fff;
   font-family: inherit;
   font-size: 16px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.18s ease;
 }
-
-.boton:hover {
-  background-color: #285d40;
+.boton:hover:not(:disabled) {
+  background-color: #284aae;
 }
-
+.boton:focus-visible {
+  outline: 3px solid rgba(49, 88, 201, 0.28);
+  outline-offset: 2px;
+}
 .boton:disabled {
   cursor: not-allowed;
-  opacity: 0.55;
+  opacity: 0.5;
 }
 
-/* Divisor y acciones secundarias (Mis listas / Compartir). */
 .divisor {
-  width: 100%;
-  height: 1px;
-  margin: 6px 0;
-  background: var(--color-borde-2);
+  display: none;
 }
 
+/* Acciones secundarias: dos botones iguales, con contorno fino. */
 .accionesSecundarias {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
   width: 100%;
-  /* Ambos botones SIEMPRE en la misma fila. */
-  flex-wrap: nowrap;
 }
-
 .accionSecundaria {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  padding: 4px 0;
-  border: none;
+  min-height: 46px;
+  padding: 0 12px;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
   background: transparent;
-  color: var(--color-texto-2);
+  color: #172942;
   font: inherit;
-  font-size: var(--type-small);
+  font-size: 14px;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
-  transition: color 0.18s ease;
+  transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
 .accionSecundaria:hover {
-  color: var(--color-acento);
+  border-color: #172942;
 }
-
 .accionIcono {
   display: grid;
   place-items: center;
   flex-shrink: 0;
-  width: 34px;
-  height: 34px;
-  border: 1px solid var(--color-acento);
-  border-radius: var(--radio-caja, 10px);
-  color: var(--color-acento);
-  font-size: 14px;
+  color: #586575;
 }
-
+.accionActiva {
+  border-color: transparent;
+  background: #fdecec;
+  color: #d64545;
+}
+.accionActiva:hover {
+  border-color: #d64545;
+}
 .accionActiva .accionIcono {
-  background: var(--color-acento);
-  color: #fff;
+  color: #d64545;
 }
-
 .accionesLinea {
-  width: 1px;
-  height: 28px;
-  background: var(--color-borde-2);
+  display: none;
 }
 
-/* Favorito: botón secundario con contorno; se tiñe de rojo al marcar. */
-.botonFavorito {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  height: 48px;
-  padding: 0 var(--e-xl);
-  background: transparent;
-  color: var(--color-texto-2);
-  border: 1px solid var(--color-borde-3, rgba(28, 27, 24, 0.18));
-  border-radius: var(--radio-control);
-  font-family: inherit;
-  font-size: 14.5px;
-  font-weight: 500;
-  cursor: pointer;
-  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.botonFavorito:hover {
-  color: var(--color-oferta);
-  border-color: var(--color-oferta);
-}
-
-.botonFavoritoActivo {
-  color: var(--color-oferta);
-  border-color: var(--color-oferta);
-  background: var(--color-oferta-bg, #fdf0ee);
-}
-
-/* Caja de info de entrega (label fijo + valor). */
-.infoBox {
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-sm);
-  padding: var(--e-lg);
-  background-color: var(--color-crudo);
-  border-radius: var(--radio-caja);
-}
-
-.infoRow {
-  display: flex;
-  gap: var(--e-md);
-  font-size: 13px;
-  color: var(--color-texto);
-}
-
-.infoLabel {
-  flex-shrink: 0;
-  width: 92px;
-  color: var(--color-texto-suave);
-}
-
+/* ---- Descripción y ficha ---- */
 .descripcionBloque {
   width: 100%;
+  max-width: 68ch;
 }
-
 .descripcionTitulo {
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--color-texto);
+  color: #172942;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
-
 .descripcion {
-  margin-top: var(--e-xs);
-  font-size: 13px;
-  line-height: 1.65;
-  color: var(--color-texto-suave);
+  margin-top: 14px;
+  color: #586575;
+  font-size: 16px;
+  line-height: 1.7;
 }
 
-/* Datos opcionales del catálogo: cada campo se omite si no está disponible,
-   por lo que la ficha no reserva espacio para atributos aún no cargados. */
+/* Datos opcionales del catálogo: cada campo se omite si no está disponible. */
 .detallesProducto {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%;
-  gap: var(--e-md);
+  margin: 0;
+  padding: 28px 0;
+  border-top: 1px solid #e6e8ec;
+  border-bottom: 1px solid #e6e8ec;
+  gap: 24px;
 }
-
 .detalleProducto dt {
-  font-family: var(--font-mono);
-  font-size: 9px;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--color-texto-tenue);
+  color: #8490a0;
+  font-size: 13px;
 }
-
 .detalleProducto dd {
-  margin: 3px 0 0;
-  font-size: var(--type-caption);
-  color: var(--color-texto-suave);
+  margin: 6px 0 0;
+  color: #172942;
+  font-size: 16px;
+  font-weight: 500;
 }
 
-/* ---- Relacionados ---- */
-.relacionados {
-  display: flex;
-  flex-direction: column;
-  gap: var(--e-lg);
-  margin-top: var(--e-xl);
-  padding: var(--e-2xl);
-  background-color: var(--color-crudo);
-  border-radius: var(--radio-tarjeta);
-}
-
-.relTitulo {
-  font-family: var(--font-display);
-  font-size: 24px;
-  font-weight: 400;
-  color: var(--color-texto);
-}
-
-.relGrid {
-  display: grid;
-  /* El detalle no estira una tarjeta si hay pocos relacionados: conserva la
-     misma medida comercial que el resto de los carruseles del sitio. */
-  grid-template-columns: repeat(auto-fit, 210px);
-  justify-content: start;
-  gap: 16px;
-}
-
-/* Secciones de recomendación dentro de la columna (similares + te interesan). */
 .noEncontrado {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: var(--e-md);
   padding: var(--e-2xl);
+  color: #586575;
   text-align: center;
-  color: var(--color-texto-suave);
 }
 
-/* Escritorio: la imagen y la información ganan una proporción editorial más
-   clara. Se conserva una sola imagen hasta que el backend entregue galería. */
-@media (min-width: 1024px) {
-  .detalle {
-    gap: var(--e-xl);
-  }
-
-  .topBar {
-    padding-bottom: var(--e-lg);
-    border-bottom: 1px solid var(--color-borde-2);
-  }
-
-  .contenido {
-    grid-template-columns: minmax(0, 1fr) minmax(320px, 380px);
-    gap: 48px;
-  }
-
-  .imagenWrap {
-    height: 500px;
-    padding: 56px;
-  }
-
-  .info {
-    max-width: none;
-    padding-top: var(--e-sm);
-  }
-
-  .nombre {
-    font-size: 30px;
-    line-height: 1.08;
-  }
-
-  .relacionados {
-    margin-top: var(--e-2xl);
-    padding: var(--e-xl) 0 0;
-    background: none;
-    border-top: 1px solid var(--color-borde-2);
-    border-radius: 0;
-  }
-}
-
-/* Tablet: dos columnas compactas. La ficha conserva contexto visual sin
-   comprimir el bloque de compra ni adoptar todavía el apilado de móvil. */
+/* Tablet: dos columnas más compactas. */
 @media (min-width: 768px) and (max-width: 1023px) {
-  .detalle {
-    gap: var(--e-lg);
-  }
-
-  .topBar {
-    padding-bottom: var(--e-md);
-    border-bottom: 1px solid var(--color-borde-2);
-  }
-
   .contenido {
     grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
-    gap: var(--e-xl);
+    gap: 48px 40px;
   }
-
   .imagenWrap {
-    height: 360px;
-    padding: var(--e-xl);
+    height: 400px;
+    padding: 32px;
   }
-
-  .info {
-    gap: var(--e-sm);
+  .conMiniaturas .imagenWrap {
+    padding-left: 100px;
   }
-
   .nombre {
-    font-size: 27px;
+    font-size: 28px;
   }
-
-  .compra {
-    gap: var(--e-sm);
+  .precio {
+    font-size: 34px;
   }
-
-  .boton {
-    padding: 0 var(--e-lg);
-  }
-
-  .infoBox {
-    padding: var(--e-md);
-  }
-
-  .infoRow {
-    gap: var(--e-sm);
-    font-size: var(--type-caption);
-  }
-
-  .infoLabel {
-    width: 80px;
-  }
-
-  .relacionados {
-    margin-top: var(--e-lg);
-    padding: var(--e-xl);
+  .accionesSecundarias {
+    grid-template-columns: 1fr;
   }
 }
 
 /* Móvil: una sola columna y acciones fáciles de alcanzar. */
 @media (max-width: 767px) {
   .detalle {
-    gap: var(--e-md);
+    gap: 20px;
   }
-
   .topBar {
     align-items: flex-start;
   }
-
   .migaActual {
     max-width: 18ch;
   }
-
   .contenido {
-    /* minmax(0, …): con 1fr la columna no baja del ancho de la fila "Compartir producto"
-       (no se parte) y el panel de compra se salía del margen derecho. */
+    /* minmax(0, …): evita que una fila que no se parte ensanche la columna. */
     grid-template-columns: minmax(0, 1fr);
-    /* Apilado: primero galería, luego el panel de compra, y al final el
-       detalle (descripción + reseñas). */
     grid-template-areas:
       "galeria"
       "compra"
       "detalle";
-    gap: var(--e-lg);
+    gap: 32px;
   }
-
-  /* El panel de compra no se fija en móvil. */
   .info {
     position: static;
     top: auto;
+    padding-top: 0;
   }
-
   .imagenWrap {
-    height: 300px;
-    padding: var(--e-lg);
+    height: 320px;
+    padding: 24px;
+    border-radius: 20px;
   }
-
+  /* En móvil no hay lugar al costado: vuelven a una fila bajo la imagen. */
+  .miniaturas {
+    position: static;
+    flex-direction: row;
+    transform: none;
+  }
+  .conMiniaturas .imagenWrap {
+    padding-left: 24px;
+  }
   .miniatura {
-    width: 56px;
-    height: 56px;
+    width: 60px;
+    height: 60px;
   }
-
-  .info {
-    gap: var(--e-sm);
+  .precio {
+    font-size: 34px;
   }
-
-  .nombre {
-    font-size: 28px;
+  .zonaDetalle {
+    gap: 48px;
   }
-
-  .compra {
-    display: grid;
-    /* El control grande mide 124 px. max-content evita que invada el gap y
-       deje el CTA visualmente pegado cuando el ancho móvil es reducido. */
-    grid-template-columns: max-content minmax(0, 1fr);
-    width: 100%;
-    flex-wrap: nowrap;
-  }
-
-  .boton {
-    width: 100%;
-    padding: 0 var(--e-md);
-  }
-
-  /* Las dos acciones (listas / compartir) no se parten: más compactas para que quepan
-     en 358 px sin rozar el borde. */
-  .accionesSecundarias {
-    gap: 8px;
-  }
-  .accionSecundaria {
-    gap: 6px;
-    font-size: 13px;
-  }
-  .accionIcono {
-    width: 30px;
-    height: 30px;
-  }
-
-  .infoBox {
-    padding: var(--e-md);
-  }
-
-  .infoRow {
-    gap: var(--e-sm);
-    font-size: var(--type-caption);
-  }
-
-  .infoLabel {
-    width: 82px;
-  }
-
   .detallesProducto {
-    gap: var(--e-sm);
-  }
-
-  .relacionados {
-    margin-top: var(--e-lg);
-    padding: var(--e-lg);
-  }
-
-  .relGrid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: 22px 0;
+    gap: 20px;
   }
 }

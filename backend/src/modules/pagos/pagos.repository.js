@@ -85,8 +85,9 @@ export function crearRepositorioPagos(db = prisma) {
     //   pero NO se toca el stock (caso a reembolsar; no corrompe inventario).
     async aprobarPagoTransaccional(pagoId) {
       return db.$transaction(async (tx) => {
+        // También desde RECHAZADO: un reintento aprobado dentro de la misma preferencia.
         const { count } = await tx.pago.updateMany({
-          where: { id: pagoId, estado: 'PENDIENTE' },
+          where: { id: pagoId, estado: { in: ['PENDIENTE', 'RECHAZADO'] } },
           data: { estado: 'APROBADO' },
         })
         if (count === 0) {

@@ -263,15 +263,53 @@ test('procesarNotificacion ignora si no encuentra el pago', async () => {
   assert.deepEqual(r, { procesado: false, motivo: 'PAGO_NO_ENCONTRADO' })
 })
 
-test('procesarNotificacion rechaza una transición inválida (pago ya terminal)', async () => {
+test('procesarNotificacion ignora un rechazo tardío sobre un pago ya aprobado', async () => {
   const servicio = crearServicioPagos({
-    repositorio: { async buscarPorReferencia() { return { id: 'pago1', estado: 'RECHAZADO' } } },
-    pasarela: crearPasarelaWebhook({ referenciaExterna: 'x', estado: 'APROBADO' }),
+    repositorio: { async buscarPorReferencia() { return { id: 'pago1', estado: 'APROBADO' } } },
+    pasarela: crearPasarelaWebhook({ referenciaExterna: 'x', estado: 'RECHAZADO' }),
   })
 
   const r = await servicio.procesarNotificacion({})
 
   assert.deepEqual(r, { procesado: false, motivo: 'TRANSICION_INVALIDA' })
+})
+
+test('procesarNotificacion aprueba un pago que antes se rechazó (reintento en la misma preferencia)', async () => {
+  let aprobadoId
+  const servicio = crearServicioPagos({
+    repositorio: {
+      async buscarPorReferencia() { return { id: 'pago1', estado: 'RECHAZADO' } },
+      async aprobarPagoTransaccional(id) { aprobadoId = id; return { aplicado: true, consumido: true } },
+    },
+    pasarela: crearPasarelaWebhook({ referenciaExterna: 'x', estado: 'APROBADO' }),
+    notificador: { async enviarConfirmacion() {} },
+  })
+
+  const r = await servicio.procesarNotificacion({})
+
+  assert.equal(aprobadoId, 'pago1')
+  assert.equal(r.estado, 'APROBADO')
+})
+
+test('reconciliarPago reconsulta un pago RECHAZADO por si el comprador reintentó y aprobó', async () => {
+  let consultado = false
+  const servicio = crearServicioPagos({
+    repositorio: {
+      async obtenerReferenciaYEstado() { return { id: 'pago1', estado: 'RECHAZADO', referenciaExterna: 'ref1' } },
+      async buscarPorReferencia() { return { id: 'pago1', estado: 'RECHAZADO' } },
+      async aprobarPagoTransaccional() { return { aplicado: true, consumido: true } },
+    },
+    pasarela: {
+      proveedor: 'mercadopago',
+      async consultarPorReferencia() { consultado = true; return { referenciaExterna: 'ref1', estado: 'APROBADO' } },
+    },
+    notificador: { async enviarConfirmacion() {} },
+  })
+
+  const r = await servicio.reconciliarPago('pago1')
+
+  assert.equal(consultado, true)
+  assert.equal(r.estado, 'APROBADO')
 })
 
 // --- Reconciliación del retorno: reconciliarPago ---

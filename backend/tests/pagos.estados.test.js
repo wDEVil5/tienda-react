@@ -18,12 +18,12 @@ test('desde PENDIENTE se puede aprobar o rechazar', () => {
   assert.equal(esTransicionPagoValida('PENDIENTE', 'RECHAZADO'), true)
 })
 
-test('los estados terminales no admiten salida', () => {
+test('APROBADO es final; RECHAZADO aún puede aprobarse (reintento en la misma preferencia)', () => {
   assert.equal(esEstadoPagoTerminal('APROBADO'), true)
-  assert.equal(esEstadoPagoTerminal('RECHAZADO'), true)
+  assert.equal(esEstadoPagoTerminal('RECHAZADO'), false)
   assert.equal(esEstadoPagoTerminal('PENDIENTE'), false)
   assert.equal(esTransicionPagoValida('APROBADO', 'RECHAZADO'), false)
-  assert.equal(esTransicionPagoValida('RECHAZADO', 'APROBADO'), false)
+  assert.equal(esTransicionPagoValida('RECHAZADO', 'APROBADO'), true)
 })
 
 test('re-aplicar el mismo estado no es una transición válida (se trata como no-op)', () => {

@@ -1,7 +1,7 @@
 import { repositorioPagos } from './pagos.repository.js'
 import { crearPasarelaFalsa } from './pagos.pasarela.js'
 import { crearPasarelaMercadoPago } from './pagos.pasarela.mercadopago.js'
-import { esTransicionPagoValida } from './pagos.estados.js'
+import { esEstadoPagoTerminal, esTransicionPagoValida } from './pagos.estados.js'
 import { notificadorPedidos } from '../pedidos/pedidos.notificaciones.js'
 
 // Selección de pasarela por entorno: si hay access token de Mercado Pago se usa
@@ -72,6 +72,15 @@ export function crearServicioPagos({
               `No se pudo enviar la confirmación del pedido ${resultado.pedido.numero}: ${error.message}`,
             ),
           )
+      }
+
+      // Cobrado pero sin consumir: el pedido ya no estaba PENDIENTE (expiró, se canceló
+      // o ya lo había pagado otro intento). No se toca el stock; hay que reembolsar o
+      // revisar a mano. Queda en el log para no pasar inadvertido.
+      if (resultado.aplicado && !resultado.consumido) {
+        console.error(
+          `[pagos] ALERTA: pago ${pago.id} aprobado pero el pedido ${pago.pedidoId} no estaba pendiente (${resultado.motivo ?? 'sin motivo'}). Revisar/reembolsar en Mercado Pago.`,
+        )
       }
 
       // El pedido completo no debe viajar en la respuesta.
@@ -151,8 +160,9 @@ export function crearServicioPagos({
       if (!pago) {
         return { procesado: false, motivo: 'PAGO_NO_ENCONTRADO' }
       }
-      // Ya resolvió (lo confirmó el webhook u otra reconciliación): nada que hacer.
-      if (pago.estado !== 'PENDIENTE') {
+      // Ya aprobado (lo confirmó el webhook u otra reconciliación): nada que hacer. Un
+      // RECHAZADO sí se reconsulta: el comprador pudo reintentar y aprobar después.
+      if (esEstadoPagoTerminal(pago.estado)) {
         return { procesado: true, idempotente: true, estado: pago.estado }
       }
       if (!pago.referenciaExterna) {

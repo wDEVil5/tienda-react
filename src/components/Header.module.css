@@ -586,11 +586,6 @@
   color: var(--bnv-tinta);
   font-weight: 600;
 }
-.megaCategoriaIcono {
-  display: inline-flex;
-  flex-shrink: 0;
-  color: var(--bnv-verde-claro);
-}
 .megaCategoriaNombre {
   flex: 1;
   min-width: 0;
@@ -598,7 +593,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-/* Solo el chevron (hijo directo) va tenue; el ícono de categoría va en verde. */
+/* El chevron (hijo directo) va tenue. */
 .megaCategoria > svg {
   color: var(--bnv-tenue);
   flex-shrink: 0;
@@ -630,14 +625,6 @@
   font-size: 20px;
   font-weight: 600;
   color: var(--bnv-tinta);
-}
-.megaTituloIcono {
-  display: inline-flex;
-  color: var(--bnv-verde);
-}
-.megaTituloIcono svg {
-  width: 23px;
-  height: 23px;
 }
 .megaVerTodo {
   flex-shrink: 0;

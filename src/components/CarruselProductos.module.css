@@ -30,7 +30,7 @@
   font-size: var(--type-small);
 }
 .accion a {
-  color: var(--color-acento);
+  color: #3158c9;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
@@ -81,13 +81,13 @@
   justify-content: center;
   width: 44px;
   height: 44px;
-  border: 1px solid var(--color-borde);
+  border: 1px solid #e6e8ec;
   border-radius: 50%;
-  background: var(--color-superficie);
-  color: var(--color-texto);
+  background: #fff;
+  color: #172942;
   font-size: 15px;
   cursor: pointer;
-  box-shadow: 0 4px 14px rgba(21, 32, 26, 0.1);
+  box-shadow: 0 4px 14px rgba(23, 41, 66, 0.1);
   transition: opacity 0.15s ease, background 0.15s ease;
 }
 .flechaIzq {
@@ -97,7 +97,7 @@
   right: 4px;
 }
 .flecha:hover:not(:disabled) {
-  background: var(--color-crudo);
+  background: #f6f7f9;
 }
 .flecha:disabled {
   opacity: 0;
@@ -117,7 +117,12 @@
   padding: 0;
 }
 .encajado .header {
-  margin-bottom: var(--e-md);
+  margin-bottom: 20px;
+}
+/* Mismo peso que "Descripción" y "Reseñas" en la ficha. */
+.encajado .titulo {
+  font-size: 20px;
+  font-weight: 700;
 }
 
 @media (max-width: 1023px) {

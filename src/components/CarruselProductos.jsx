@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import TarjetaProducto from "./TarjetaProducto.jsx";
 import styles from "./CarruselProductos.module.css";
+import Icono from "./Icono.jsx";
 
 // Fila horizontal de productos (patrón "Lo más vendido" de un súper): reusa las
 // TarjetaProducto en una pista con scroll y flechas de avance. `accion` es un
@@ -60,7 +61,7 @@ function CarruselProductos({ titulo, productos, accion, encajado = false }) {
           disabled={alInicio}
           aria-label="Ver productos anteriores"
         >
-          <i className="fa-solid fa-chevron-left" aria-hidden="true"></i>
+          <Icono nombre="chevronIzq" />
         </button>
 
         <ul className={styles.pista} ref={pistaRef} onScroll={actualizarFlechas}>
@@ -78,7 +79,7 @@ function CarruselProductos({ titulo, productos, accion, encajado = false }) {
           disabled={alFinal}
           aria-label="Ver más productos"
         >
-          <i className="fa-solid fa-chevron-right" aria-hidden="true"></i>
+          <Icono nombre="chevronDer" />
         </button>
       </div>
     </section>

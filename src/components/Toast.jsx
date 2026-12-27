@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import styles from "./Toast.module.css";
 import { useCarritoContext } from "../context/CarritoContext.jsx";
+import Icono from "./Icono.jsx";
 
 const DURACION_MS = 2600; // aviso simple
 const DURACION_ACCION_MS = 5000; // con botón: más tiempo para reaccionar
@@ -38,25 +39,26 @@ function Toast({
 
   const esAdvertencia = aviso.tipo === "advertencia";
   const icono = aviso.accion
-    ? "fa-trash-can"
+    ? "papelera"
     : esAdvertencia
-      ? "fa-circle-exclamation"
-      : "fa-circle-check";
+      ? "alertaCirculo"
+      : "checkCirculo";
 
   return (
     <div
       className={`${styles.toast} ${ubicacion === "carrito" ? styles.toastCarrito : ""}`}
       role={esAdvertencia ? "alert" : "status"}
     >
-      <i
-        className={`fa-solid ${icono} ${styles.icono} ${
+      <Icono
+        nombre={icono}
+        className={`${styles.icono} ${
           aviso.accion
             ? styles.iconoAccion
             : esAdvertencia
               ? styles.iconoAdvertencia
               : ""
         }`}
-      ></i>
+      />
       <span className={styles.texto}>{aviso.mensaje}</span>
       {aviso.accion && (
         <button

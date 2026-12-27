@@ -5,6 +5,7 @@ import { useCarritoContext } from "../context/CarritoContext.jsx";
 import { useCorazonFavorito } from "../hooks/useCorazonFavorito.js";
 import { useIrAProducto } from "../hooks/useIrAProducto.js";
 import styles from "./RecienAgregados.module.css";
+import Icono from "./Icono.jsx";
 
 const formatoPrecio = (monto) => `$\u202F${monto.toLocaleString("es-CL")}`;
 
@@ -45,7 +46,7 @@ function TarjetaReciente({ producto }) {
               : `Agregar ${producto.nombre} a favoritos`
           }
         >
-          <i className={`${favorito ? "fa-solid" : "fa-regular"} fa-heart`} aria-hidden="true"></i>
+          <Icono nombre="corazon" relleno={favorito} />
         </button>
       </div>
 

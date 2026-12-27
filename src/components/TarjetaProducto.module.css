@@ -84,7 +84,7 @@
 }
 
 .nombre a:hover {
-  color: var(--color-acento);
+  color: #3158c9;
 }
 
 .calificacion {
@@ -105,7 +105,7 @@
 
 /* Sin reseñas: estrella apagada + texto tenue. */
 .sinCalificar {
-  color: #cfc9bd;
+  color: #c3c9d3;
 }
 
 .textoSinCalificar {
@@ -155,10 +155,10 @@
 }
 
 .ahorro {
-  padding: 2px 5px;
-  border-radius: 3px;
-  background: var(--color-acento-bg);
-  color: var(--color-acento);
+  padding: 2px 6px;
+  border-radius: 6px;
+  background: #fdecec;
+  color: #d64545;
   font-size: 10.5px;
   font-weight: 700;
 }
@@ -220,19 +220,19 @@
   align-items: center;
   justify-content: center;
   padding: 0 16px;
-  background-color: var(--color-verde);
+  background-color: #3158c9;
   color: #fff;
   border: none;
-  border-radius: var(--radio-caja);
+  border-radius: 12px;
   font: inherit;
   font-size: 15px;
-  font-weight: 700;
+  font-weight: 600;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.1s ease;
 }
 
 .boton:hover {
-  background-color: var(--color-verde-hover);
+  background-color: #284aae;
 }
 
 .boton:active {

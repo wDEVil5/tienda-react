@@ -4,6 +4,7 @@ import ImagenProducto from "./ImagenProducto.jsx";
 import { useCarritoContext } from "../context/CarritoContext.jsx";
 import { useCorazonFavorito } from "../hooks/useCorazonFavorito.js";
 import { useIrAProducto } from "../hooks/useIrAProducto.js";
+import Icono from "./Icono.jsx";
 
 function TarjetaProducto({ producto }) {
     const { agregarAlCarrito } = useCarritoContext();
@@ -43,7 +44,7 @@ function TarjetaProducto({ producto }) {
                     aria-label={favorito ? `Quitar ${producto.nombre} de favoritos` : `Agregar ${producto.nombre} a favoritos`}
                     title={favorito ? "Quitar de favoritos" : "Agregar a favoritos"}
                 >
-                    <i className={`${favorito ? "fa-solid" : "fa-regular"} fa-heart`} aria-hidden="true"></i>
+                    <Icono nombre="corazon" relleno={favorito} />
                 </button>
             </div>
 

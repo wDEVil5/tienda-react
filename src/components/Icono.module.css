@@ -1,0 +1,6 @@
+/* Base de todos los íconos: no se aplastan dentro de contenedores flex y se
+   alinean con la línea base del texto cuando van en línea. */
+.ico {
+  flex: none;
+  vertical-align: -0.14em;
+}

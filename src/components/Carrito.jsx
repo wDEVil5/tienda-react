@@ -8,6 +8,7 @@ import BarraEnvioGratis from "./BarraEnvioGratis.jsx";
 import { useCarritoContext } from "../context/CarritoContext.jsx";
 import { useReglas } from "../context/ReglasContext.jsx";
 import { useConfirm } from "../context/ConfirmContext.jsx";
+import Icono from "./Icono.jsx";
 
 function Carrito({ onCerrar, abierto, productos }) {
   const {
@@ -104,6 +105,10 @@ function Carrito({ onCerrar, abierto, productos }) {
     (producto) => typeof producto.precioAnterior === "number",
   );
   const cantidadOfertas = ofertas.length;
+  // Hasta cuatro categorías del catálogo como atajos en el estado vacío.
+  const categoriasSugeridas = [...new Map(
+    productos.filter((p) => p.categoriaSlug).map((p) => [p.categoriaSlug, { slug: p.categoriaSlug, nombre: p.categoria }]),
+  ).values()].slice(0, 4);
   const descuentoMaximo = cantidadOfertas
     ? Math.max(
         ...ofertas.map((producto) =>
@@ -124,10 +129,11 @@ function Carrito({ onCerrar, abierto, productos }) {
       {/* Zona 1: cabecera */}
       <div className={styles.cabecera}>
         <h2 id="carrito-titulo" className={styles.titulo}>
-          Tu carrito{totalItems > 0 && ` (${totalItems})`}
+          Tu carrito
+          {totalItems > 0 && <span className={styles.cuenta}>{totalItems}</span>}
         </h2>
         <button className={styles.cerrar} type="button" onClick={onCerrar} aria-label="Cerrar carrito">
-          <i className="fa-solid fa-xmark"></i>
+          <Icono nombre="cerrar" />
         </button>
       </div>
 
@@ -146,21 +152,37 @@ function Carrito({ onCerrar, abierto, productos }) {
       <div className={styles.lista}>
         {carrito.length === 0 ? (
           <div className={styles.vacio}>
-            <i className={`fa-solid fa-cart-shopping ${styles.vacioIcono}`}></i>
-            <p className={styles.vacioTexto}>Tu carrito está vacío</p>
-            <p className={styles.vacioSub}>
-              {cantidadOfertas > 0
-                ? `Parte por las ofertas: ${cantidadOfertas} productos con hasta ${descuentoMaximo}% de descuento esta semana.`
-                : "Explora el catálogo y encuentra productos para tu carrito."}
-            </p>
-            <div className={styles.vacioAcciones}>
-              <Link className={styles.vacioBotonPrimario} to="/ofertas" onClick={onCerrar}>
-                Ver ofertas
-              </Link>
-              <Link className={styles.vacioBotonSecundario} to="/catalogo" onClick={onCerrar}>
-                Ir al catálogo
-              </Link>
+            <div className={styles.vacioPanel}>
+              <span className={styles.vacioIcono} aria-hidden="true">
+                <Icono nombre="carrito" />
+              </span>
+              <p className={styles.vacioTexto}>Tu carrito está vacío</p>
+              <p className={styles.vacioSub}>
+                {cantidadOfertas > 0
+                  ? `Parte por las ofertas: ${cantidadOfertas} productos con hasta ${descuentoMaximo}% de descuento esta semana.`
+                  : "Explora el catálogo y encuentra productos para tu carrito."}
+              </p>
+              <div className={styles.vacioAcciones}>
+                <Link className={styles.vacioBotonPrimario} to="/ofertas" onClick={onCerrar}>
+                  Ver ofertas
+                </Link>
+                <Link className={styles.vacioBotonSecundario} to="/catalogo" onClick={onCerrar}>
+                  Ir al catálogo
+                </Link>
+              </div>
             </div>
+            {categoriasSugeridas.length > 0 && (
+              <>
+                <p className={styles.vacioEtiqueta}>Explora por categoría</p>
+                <div className={styles.vacioChips}>
+                  {categoriasSugeridas.map((categoria) => (
+                    <Link key={categoria.slug} to={`/categoria/${categoria.slug}`} onClick={onCerrar}>
+                      {categoria.nombre}
+                    </Link>
+                  ))}
+                </div>
+              </>
+            )}
           </div>
         ) : (
           carrito.map((item) => (
@@ -191,7 +213,7 @@ function Carrito({ onCerrar, abierto, productos }) {
                     onClick={() => eliminarDelCarrito(item.id)}
                     aria-label={`Eliminar ${item.nombre}`}
                   >
-                    <i className="fa-solid fa-xmark" aria-hidden="true"></i>
+                    <Icono nombre="papelera" />
                   </button>
                 </div>
 
@@ -279,6 +301,7 @@ function Carrito({ onCerrar, abierto, productos }) {
             }}
           >
             Ir a pagar
+            <Icono nombre="flechaDer" />
           </button>
 
           <div className={styles.accionesSec}>

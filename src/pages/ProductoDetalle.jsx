@@ -11,6 +11,7 @@ import ResenasProducto from "../components/ResenasProducto.jsx";
 import { leerDetalleProducto, obtenerMasVendidos, obtenerProductoDetalle, obtenerProductosSimilares } from "../services/productosApi.js";
 import { fetchSilencioso } from "../lib/sondaDeRed.js";
 import styles from "./ProductoDetalle.module.css";
+import Icono from "../components/Icono.jsx";
 
 // Límite de presentación. El backend y el panel admin deberán validar el
 // mismo máximo al guardar imágenes; el frontend se protege por si recibe más.
@@ -265,7 +266,7 @@ function ProductoDetalle({ productos }) {
 
       <div className={styles.contenido}>
         {/* Galería (arriba-izquierda) */}
-        <div className={styles.galeria}>
+        <div className={`${styles.galeria} ${imagenes.length > 1 ? styles.conMiniaturas : ""}`}>
           <div className={styles.imagenWrap}>
             <ImagenProducto
               className={styles.imagen}
@@ -275,8 +276,8 @@ function ProductoDetalle({ productos }) {
             {enOferta && <span className={styles.badge}>−{descuento}%</span>}
           </div>
 
-          {/* Fake Store muestra una sola miniatura. El backend podrá enviar
-              imágenes adicionales y el usuario podrá seleccionar cualquiera. */}
+          {/* Con una sola imagen no hay nada que elegir: las miniaturas se omiten. */}
+          {imagenes.length > 1 && (
           <div className={styles.miniaturas} aria-label="Imágenes del producto">
             {imagenes.map((imagen, indice) => (
               <button
@@ -295,6 +296,7 @@ function ProductoDetalle({ productos }) {
               </button>
             ))}
           </div>
+          )}
         </div>
 
         {/* Columna derecha (sticky): panel de compra */}
@@ -368,14 +370,14 @@ function ProductoDetalle({ productos }) {
               aria-pressed={favorito}
             >
               <span className={styles.accionIcono}>
-                <i className={`${favorito ? "fa-solid" : "fa-regular"} fa-heart`} aria-hidden="true" />
+                <Icono nombre="corazon" relleno={favorito} />
               </span>
               {favorito ? "En Mis listas" : "Agregar a Mis listas"}
             </button>
             <span className={styles.accionesLinea} aria-hidden="true" />
             <button type="button" className={styles.accionSecundaria} onClick={compartir}>
               <span className={styles.accionIcono}>
-                <i className="fa-solid fa-arrow-up-from-bracket" aria-hidden="true" />
+                <Icono nombre="compartir" />
               </span>
               {copiado ? "¡Enlace copiado!" : "Compartir producto"}
             </button>

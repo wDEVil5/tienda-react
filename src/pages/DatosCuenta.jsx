@@ -4,6 +4,7 @@ import CuentaShell from "../components/CuentaShell.jsx";
 import { useCuenta } from "../context/CuentaContext.jsx";
 import { obtenerPreferenciasCuenta, actualizarPreferenciasCuenta } from "../services/cuentaApi.js";
 import styles from "./DatosCuenta.module.css";
+import Icono from "../components/Icono.jsx";
 
 const crearPerfilEditable = (cliente) => ({
   nombre: cliente?.nombre ?? "",
@@ -255,7 +256,7 @@ function DatosCuenta() {
               </div>
 
               <div className={styles.aviso}>
-                <span className={styles.iconoAviso} aria-hidden="true"><i className="fa-solid fa-shield-halved" /></span>
+                <span className={styles.iconoAviso} aria-hidden="true"><Icono nombre="escudo" /></span>
                 <p>Nombre y teléfono se guardan en tu cuenta. El email y las opciones de seguridad tienen un flujo de verificación separado.</p>
               </div>
 
@@ -372,7 +373,7 @@ function DatosCuenta() {
                 <h2 id="titulo-cambio-contrasena">Cambiar contraseña</h2>
               </div>
               <button type="button" className={styles.cerrarModal} onClick={cerrarCambioContrasena} disabled={guardandoContrasena} aria-label="Cerrar">
-                <i className="fa-solid fa-xmark" aria-hidden="true" />
+                <Icono nombre="cerrar" />
               </button>
             </header>
 
@@ -392,7 +393,7 @@ function DatosCuenta() {
               </label>
 
               <div className={styles.avisoSesiones}>
-                <i className="fa-solid fa-shield-halved" aria-hidden="true" />
+                <Icono nombre="escudo" />
                 <p>Al confirmar, cerraremos las sesiones activas en otros dispositivos.</p>
               </div>
               {errorContrasena && <p className={styles.errorModal} role="alert">{errorContrasena}</p>}
@@ -430,12 +431,12 @@ function DatosCuenta() {
                 <h2 id="titulo-cierre-sesiones">Cerrar todas las sesiones</h2>
               </div>
               <button type="button" className={styles.cerrarModal} onClick={cerrarCierreSesiones} disabled={cerrandoSesiones} aria-label="Cerrar">
-                <i className="fa-solid fa-xmark" aria-hidden="true" />
+                <Icono nombre="cerrar" />
               </button>
             </header>
 
             <div className={styles.confirmacionSesiones}>
-              <span className={styles.iconoConfirmacion} aria-hidden="true"><i className="fa-solid fa-shield-halved" /></span>
+              <span className={styles.iconoConfirmacion} aria-hidden="true"><Icono nombre="escudo" /></span>
               <p>Se cerrará tu sesión en este navegador y en todos los demás dispositivos donde hayas iniciado sesión.</p>
               <p className={styles.notaConfirmacion}>Para volver a entrar tendrás que usar tu email y contraseña.</p>
               {errorSesiones && <p className={styles.errorModal} role="alert">{errorSesiones}</p>}
@@ -472,7 +473,7 @@ function DatosCuenta() {
                 <h2 id="titulo-modal-eliminar">Eliminar tu cuenta</h2>
               </div>
               <button type="button" className={styles.cerrarModal} onClick={cerrarEliminarCuenta} disabled={eliminandoCuenta} aria-label="Cerrar">
-                <i className="fa-solid fa-xmark" aria-hidden="true" />
+                <Icono nombre="cerrar" />
               </button>
             </header>
             <div className={styles.formularioContrasena}>

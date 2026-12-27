@@ -1,15 +1,16 @@
-/* Footer claro de cuatro columnas (marca · explorar · ayuda · boletín) + barra
-   inferior. Va en el flujo normal de la página, con aire arriba para separarlo
-   del contenido anterior. */
+/* Footer estilo editorial: fondo gris muy claro con línea superior uniforme, marca +
+   boletín + redes a la izquierda y cuatro columnas de enlaces a la derecha. */
 .footer {
+  position: relative;
   margin-top: 72px;
-  border-top: 1px solid #e3e7ee;
-  background: #fff;
-  color: #202735;
+  border-top: 1px solid #e6e8ec;
+  background: #fafafa;
+  color: #172942;
+  font-family: var(--font-nav);
 }
 
 .contenedor {
-  width: min(100% - 48px, 1240px);
+  width: min(100% - 48px, 1288px);
   margin-inline: auto;
 }
 
@@ -17,59 +18,81 @@
 
 .columnas {
   display: grid;
-  grid-template-columns: minmax(220px, 1.4fr) repeat(2, minmax(130px, 0.8fr)) minmax(280px, 1.4fr);
+  grid-template-columns: minmax(300px, 1.5fr) repeat(4, minmax(100px, 0.7fr));
   gap: clamp(28px, 4vw, 56px);
-  padding: 44px 0 40px;
+  padding: clamp(56px, 6vw, 88px) 0 48px;
 }
 
 .colMarca {
-  max-width: 320px;
+  min-width: 0;
+  max-width: 420px;
 }
 
 .marca {
   display: inline-block;
-  margin-bottom: 14px;
+  margin-bottom: 40px;
   color: #172942;
-  font-size: 26px;
+  font-size: 30px;
   font-weight: 600;
   letter-spacing: -0.05em;
   line-height: 1;
   text-decoration: none;
 }
 
+.nlTitulo {
+  margin: 0 0 10px;
+  color: #172942;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
 .lema {
-  margin-bottom: 14px;
-  color: #6b7586;
-  font-size: var(--type-small);
+  margin: 0 0 16px;
+  color: #4a5568;
+  font-size: 14px;
   line-height: 1.55;
 }
 
+/* Redes: discos blancos con sombra suave y el color de cada marca. */
 .redes {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 6px;
-  margin-top: 20px;
+  gap: 14px;
+  margin-top: 36px;
 }
 
 .redes a,
 .redInactiva {
   display: grid;
-  width: 38px;
-  height: 38px;
+  width: 40px;
+  height: 40px;
   place-items: center;
-  border: 1px solid transparent;
   border-radius: 50%;
-  color: #5d6677;
-  font-size: 17px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(23, 41, 66, 0.12);
+  color: var(--color-red, #172942);
+  font-size: 18px;
   text-decoration: none;
-  transition: color 150ms ease, border-color 150ms ease, background-color 150ms ease;
+  transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
 .redes a:hover {
-  border-color: #3158c9;
-  background: #f1f4fd;
-  color: #3158c9;
+  box-shadow: 0 6px 16px rgba(23, 41, 66, 0.18);
+  transform: translateY(-2px);
 }
+
+.redInactiva {
+  cursor: default;
+}
+
+.fa-facebook { --color-red: #1877f2; }
+.fa-x-twitter { --color-red: #111; }
+.fa-instagram { --color-red: #e1306c; }
+.fa-tiktok { --color-red: #111; }
 
 .col {
   min-width: 0;
@@ -82,11 +105,11 @@
   padding: 0;
   border: 0;
   background: none;
-  color: #6f7787;
+  color: #172942;
   font: inherit;
-  font-size: 13px;
-  font-weight: 600;
-  letter-spacing: 0.03em;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0;
   line-height: 1.2;
   text-align: left;
   text-transform: uppercase;
@@ -96,16 +119,16 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 11px;
+  gap: 12px;
 }
 
 .enlace {
   padding: 0;
   border: 0;
   background: none;
-  color: #202735;
+  color: #2f3a4d;
   font: inherit;
-  font-size: 15px;
+  font-size: 14px;
   line-height: 1.4;
   text-align: left;
   text-decoration: none;
@@ -126,10 +149,6 @@
 
 /* ---------- Boletín ---------- */
 
-.colNewsletter {
-  min-width: 0;
-}
-
 .nlForm {
   display: flex;
   align-items: center;
@@ -144,9 +163,9 @@
 .nlForm input {
   width: 100%;
   min-height: 46px;
-  padding: 0 14px;
-  border: 1px solid #dfe4ec;
-  border-radius: 8px;
+  padding: 0 16px;
+  border: 1px solid #e6e8ec;
+  border-radius: 10px;
   background: #fff;
   color: #202735;
   font: inherit;
@@ -166,10 +185,10 @@
 
 .nlForm button {
   min-height: 46px;
-  padding: 0 18px;
+  padding: 0 22px;
   border: 0;
-  border-radius: 8px;
-  background: #3158c9;
+  border-radius: 10px;
+  background: #172942;
   color: #fff;
   font: inherit;
   font-size: var(--type-small);
@@ -180,7 +199,7 @@
 }
 
 .nlForm button:hover:not(:disabled) {
-  background: #2646be;
+  background: #0f1c2f;
 }
 
 .nlForm button:disabled {
@@ -189,7 +208,7 @@
 }
 
 .nlNota {
-  margin-top: 12px;
+  margin: 12px 0 0;
   color: #6b7586;
   font-size: 13px;
   line-height: 1.55;
@@ -231,61 +250,42 @@
 /* ---------- Barra inferior ---------- */
 
 .barra {
-  border-top: 1px solid #e3e7ee;
+  border-top: 1px solid #ebecef;
 }
 
 .legal {
-  display: flex;
+  display: grid;
+  grid-template-columns: 1fr auto;
   align-items: center;
-  justify-content: space-between;
   gap: 18px;
-  padding-block: 18px;
-}
-
-.legalIzq {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 24px;
-}
-
-.copyright,
-.legalLinks .enlace {
-  font-size: var(--type-caption);
-  line-height: 1.4;
+  padding-block: 22px 28px;
 }
 
 .copyright {
-  color: #7d8796;
-}
-
-.legalLinks {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 20px;
-}
-
-.legalLinks .enlace {
+  margin: 0;
   color: #6b7586;
+  font-size: 12px;
+  line-height: 1.4;
+  text-align: right;
 }
 
 .pagos {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+  margin: 0;
   color: #6b7586;
-  font-size: var(--type-caption);
+  font-size: 12px;
   line-height: 1.4;
 }
 
-.pagos i {
+.pagos svg {
   color: #2f9e62;
-  font-size: 12px;
+  font-size: 13px;
 }
 
 .pagos strong {
-  color: #202735;
+  color: #172942;
   font-weight: 600;
 }
 
@@ -324,12 +324,23 @@
 @media (max-width: 1023px) {
   .columnas {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 32px 40px;
-    padding-block: 36px 32px;
+    gap: 36px 40px;
+    padding-block: 44px 36px;
   }
 
   .colMarca {
-    max-width: none;
+    grid-column: 1 / -1;
+    max-width: 460px;
+  }
+
+  .legal {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 14px;
+  }
+
+  .copyright {
+    text-align: center;
   }
 }
 
@@ -342,11 +353,19 @@
   .columnas {
     grid-template-columns: 1fr;
     gap: 0;
-    padding-block: 30px 24px;
+    padding-block: 36px 24px;
   }
 
   .colMarca {
-    padding-bottom: 24px;
+    padding-bottom: 28px;
+  }
+
+  .marca {
+    margin-bottom: 28px;
+  }
+
+  .redes {
+    margin-top: 28px;
   }
 
   .col {
@@ -360,12 +379,8 @@
     width: 100%;
     min-height: 52px;
     margin: 0;
-    color: #202735;
-    font-size: var(--type-small);
-    font-weight: 600;
-    letter-spacing: 0;
+    font-size: 15px;
     cursor: pointer;
-    text-transform: none;
   }
 
   .colTitulo::after {
@@ -392,22 +407,15 @@
 
   .colAbierto {
     max-height: 320px;
-    padding-bottom: 16px;
+    padding-bottom: 18px;
     opacity: 1;
     transform: translateY(0);
     visibility: visible;
     transition-delay: 0s;
   }
 
-  .colNewsletter {
-    padding-top: 24px;
-    border-top: 1px solid #e3e7ee;
-  }
-
   .legal {
-    align-items: flex-start;
-    flex-direction: column;
-    padding-block: 18px 22px;
+    padding-block: 22px 28px;
   }
 }
 

@@ -77,6 +77,53 @@
   line-height: 1.55;
 }
 
+/* Variante de estado (404, error): más alta, con un disco con ícono sobre el círculo. */
+.conIcono .interior {
+  padding-bottom: clamp(56px, 7vw, 104px);
+}
+.icono {
+  position: absolute;
+  top: 50%;
+  right: 11%;
+  display: grid;
+  width: clamp(120px, 12vw, 180px);
+  aspect-ratio: 1;
+  place-items: center;
+  border-radius: 50%;
+  background: #fff;
+  color: #3158c9;
+  font-size: clamp(44px, 4.6vw, 68px);
+  transform: translate(50%, -50%);
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+.acciones :is(a, button) {
+  display: inline-flex;
+  align-items: center;
+  height: 48px;
+  padding: 0 24px;
+  border: 1px solid #172942;
+  border-radius: 8px;
+  background: transparent;
+  color: #172942;
+  font: 500 15px var(--font-nav);
+  text-decoration: none;
+  cursor: pointer;
+}
+.acciones :is(a, button):first-child {
+  border-color: #3158c9;
+  background: #3158c9;
+  color: #fff;
+}
+.acciones :is(a, button):hover {
+  opacity: 0.88;
+}
+
 /* Igual que el hero: en pantallas angostas ocupa todo el ancho. */
 @media (max-width: 860px) {
   .banda {
@@ -85,6 +132,9 @@
 }
 
 @media (max-width: 760px) {
+  .icono {
+    display: none;
+  }
   .banda {
     border-radius: 0 0 32px 32px;
   }

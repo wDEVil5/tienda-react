@@ -18,15 +18,14 @@
   justify-items: center;
 }
 .accesoCaja h1 {
-  font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 400;
+  font-weight: 700;
 }
 .accesoCaja button {
   min-height: 40px;
   padding: 0 16px;
   border: 1px solid var(--color-acento);
-  border-radius: var(--radio-control);
+  border-radius: 12px;
   background: var(--color-acento);
   color: #fff;
   font: inherit;
@@ -37,14 +36,15 @@
 .pagina {
   padding: clamp(20px, 3vw, 34px);
   max-width: 920px;
+  font-family: var(--font-nav);
 }
 .cabecera {
   margin-bottom: 22px;
 }
 .titulo {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 400;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 .subtitulo {
   margin-top: 6px;
@@ -61,15 +61,15 @@
 }
 
 .tarjeta {
-  padding: 22px;
+  padding: 24px;
   border: 1px solid var(--color-borde);
-  border-radius: var(--radio-tarjeta);
+  border-radius: 16px;
   background: var(--color-superficie);
 }
 .tarjetaTitulo {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 .tarjeta > .tarjetaTitulo {
   margin-bottom: 16px;
@@ -88,11 +88,13 @@
 /* Campos. */
 .grid2 {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 16px;
 }
 .grid3 {
   display: grid;
+  align-items: start;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
 }
@@ -102,22 +104,25 @@
   min-width: 0;
 }
 .campo > span {
-  color: var(--color-texto-2);
-  font-size: 12.5px;
+  color: var(--color-texto);
+  font-size: 13px;
+  font-weight: 600;
 }
 .campo input {
-  min-height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-superficie);
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: #f4f5f7;
   color: var(--color-texto);
   font: inherit;
   font-size: 14px;
 }
 .campo input:focus-visible {
-  outline: 2px solid var(--color-acento);
-  outline-offset: 1px;
+  outline: 0;
+  border-color: var(--color-acento);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(49, 88, 201, 0.14);
 }
 .ayuda {
   color: var(--color-texto-tenue);
@@ -136,10 +141,9 @@
   grid-template-columns: 110px 120px 1fr;
   align-items: center;
   gap: 14px;
-  padding: 10px 12px;
-  border: 1px solid var(--color-borde-2);
-  border-radius: var(--radio-campo);
-  background: var(--color-fondo);
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: #f6f7f9;
 }
 .diaCerrado {
   opacity: 0.7;
@@ -173,8 +177,8 @@
   min-height: 36px;
   padding: 0 10px;
   border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-superficie);
+  border-radius: 10px;
+  background-color: var(--color-superficie);
   color: var(--color-texto);
   font: inherit;
   font-size: 13.5px;
@@ -182,8 +186,9 @@
   cursor: pointer;
 }
 .selectHora:focus-visible {
-  outline: 2px solid var(--color-acento);
-  outline-offset: 1px;
+  outline: 0;
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px rgba(49, 88, 201, 0.14);
 }
 .diaGuion {
   color: var(--color-texto-suave);
@@ -191,8 +196,8 @@
 }
 .horarioPreview {
   margin-top: 14px;
-  padding: 10px 14px;
-  border-radius: var(--radio-campo);
+  padding: 12px 16px;
+  border-radius: 12px;
   background: var(--color-acento-bg);
   color: var(--color-acento);
   font-size: 13px;
@@ -213,10 +218,10 @@
   background: linear-gradient(to top, var(--color-fondo) 70%, transparent);
 }
 .botonGuardar {
-  min-height: 42px;
-  padding: 0 22px;
+  min-height: 44px;
+  padding: 0 24px;
   border: 1px solid var(--color-acento);
-  border-radius: var(--radio-control);
+  border-radius: 12px;
   background: var(--color-acento);
   color: #fff;
   font: inherit;
@@ -225,7 +230,8 @@
   cursor: pointer;
 }
 .botonGuardar:hover {
-  filter: brightness(0.96);
+  background: #284aae;
+  border-color: #284aae;
 }
 .botonGuardar:disabled {
   cursor: wait;
@@ -252,7 +258,7 @@
   min-height: 34px;
   padding: 0 12px;
   border: 1px solid var(--color-borde-3);
-  border-radius: var(--radio-control);
+  border-radius: 10px;
   background: var(--color-superficie);
   font: inherit;
   font-size: 13px;

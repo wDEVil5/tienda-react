@@ -1,5 +1,6 @@
 import { useState } from "react";
 import styles from "./ImagenProducto.module.css";
+import Icono from "./Icono.jsx";
 
 // Centraliza el fallback de imágenes externas: la UI no muestra el ícono roto
 // nativo si una URL falla o aún no existe en el catálogo.
@@ -10,7 +11,7 @@ function ImagenProducto({ src, alt, className }) {
   if (falló || !src) {
     return (
       <div className={styles.placeholder} role="img" aria-label={alt}>
-        <i className="fa-solid fa-image" aria-hidden="true"></i>
+        <Icono nombre="imagen" />
       </div>
     );
   }

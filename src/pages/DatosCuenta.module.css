@@ -1,102 +1,22 @@
-.pantalla {
-  width: min(100%, 1180px);
-  margin: 0 auto;
-  overflow: hidden;
-  border: 1px solid var(--color-borde);
-  border-radius: 18px;
-  background: var(--color-fondo);
-  box-shadow: 0 22px 54px rgba(28, 27, 24, .1);
-}
-
-.cabecera {
-  min-height: 64px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--e-xl);
-  padding: 0 42px;
-  border-bottom: 1px solid var(--color-borde);
-  background: var(--color-superficie);
-}
-
-/* Antes era el wordmark; ahora un enlace discreto de vuelta a la tienda. */
-.logo {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--color-texto-2);
-  font-size: 14px;
-  line-height: 1;
-  text-decoration: none;
-}
-.logo:hover { color: var(--color-texto); }
-
-.sesionActual {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  color: var(--color-texto-2);
-  font-size: 15px;
-}
-
-.sesionActual button {
-  padding: 3px;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-}
-
-.sesionActual button:hover { color: var(--color-acento); }
-
-.cuerpo { display: grid; grid-template-columns: 236px minmax(0, 1fr); }
-
-.navegacion {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  min-height: 748px;
-  padding: 38px 28px;
-  border-right: 1px solid var(--color-borde);
-  background: #fcfbf8;
-}
-
-.navegacion a,
-.navActiva {
-  display: block;
-  width: 100%;
-  padding: 12px 16px;
-  border-radius: var(--radio-caja);
-  color: var(--color-texto-suave);
-  font-size: 15px;
-  text-decoration: none;
-}
-
-.navegacion a:hover { color: var(--color-acento); }
-.navActiva { color: var(--color-texto); background: var(--color-crudo); font-weight: 650; }
-
+/* Datos y seguridad. Los tokens (azul, Inter, radios) los re-mapea CuentaShell. */
 .contenido {
   min-width: 0;
-  padding: 42px 54px 48px;
+  max-width: 860px;
+  padding-top: 36px;
 }
 
+/* El eyebrow ya no se usa: el título de página va solo, como en el resto de la cuenta. */
 .eyebrow {
-  color: var(--color-texto-suave);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: .18em;
-  text-transform: uppercase;
+  display: none;
 }
 
 .encabezadoPagina h1 {
-  margin-top: 11px;
+  margin: 0;
   color: var(--color-texto);
-  font-family: var(--font-display);
-  font-size: var(--type-page-title);
-  font-weight: 400;
-  letter-spacing: -.02em;
-  line-height: 1;
+  font-family: var(--font-nav);
+  font-size: clamp(26px, 2.4vw, 34px);
+  font-weight: 700;
+  line-height: 1.1;
 }
 
 .encabezadoPagina > p:last-child {
@@ -108,13 +28,13 @@
 }
 
 .tarjeta {
-  margin-top: 32px;
-  padding: 30px 32px;
+  margin-top: 20px;
+  padding: 28px 30px;
   border: 1px solid var(--color-borde);
   border-radius: var(--radio-tarjeta);
   background: var(--color-superficie);
 }
-.tarjetaPeligro { border-color: #e7d3d0; background: #fdf7f6; }
+.tarjetaPeligro { border-color: #f0d4cf; background: #fff8f7; }
 .tarjetaPeligro h2 { color: #ad3b26; }
 
 .cabeceraTarjeta {
@@ -245,7 +165,7 @@
   transition: background-color .18s ease, opacity .18s ease;
 }
 
-.guardarCambios:hover:not(:disabled) { background: #285d40; }
+.guardarCambios:hover:not(:disabled) { opacity: .88; }
 .guardarCambios:disabled { cursor: not-allowed; opacity: .5; }
 
 .error,
@@ -387,7 +307,7 @@
 .campoContrasena input:focus { outline: none; border-color: var(--color-acento); box-shadow: 0 0 0 3px var(--color-acento-bg); }
 
 .avisoSesiones { display: flex; align-items: flex-start; gap: 11px; padding: 14px 15px; border-radius: var(--radio-caja); background: var(--color-crudo); color: var(--color-texto-suave); }
-.avisoSesiones i { margin-top: 2px; color: var(--color-acento); font-size: 13px; }
+.avisoSesiones svg { margin-top: 2px; color: var(--color-acento); font-size: 13px; }
 .avisoSesiones p { font-size: var(--type-caption); line-height: 1.45; }
 .errorModal { margin: -4px 0 0; color: var(--color-oferta); font-size: 13px; line-height: 1.45; }
 
@@ -395,7 +315,7 @@
 .cancelarModal, .confirmarContrasena, .confirmarDestructivo { min-height: 45px; padding: 0 18px; border-radius: var(--radio-control); font: inherit; font-size: 14px; }
 .cancelarModal { border: 1px solid var(--color-borde-3); background: var(--color-superficie); color: var(--color-texto-2); cursor: pointer; }
 .confirmarContrasena { border: 1px solid var(--color-acento); background: var(--color-acento); color: #fff; cursor: pointer; font-weight: 600; }
-.confirmarContrasena:hover:not(:disabled) { background: #285d40; }
+.confirmarContrasena:hover:not(:disabled) { opacity: .88; }
 .confirmarDestructivo { border: 1px solid #ad3b26; background: #ad3b26; color: #fff; cursor: pointer; font-weight: 600; }
 .confirmarDestructivo:hover:not(:disabled) { background: #91311f; }
 .cancelarModal:disabled, .confirmarContrasena:disabled, .confirmarDestructivo:disabled { cursor: wait; opacity: .7; }
@@ -409,22 +329,8 @@
 @keyframes aparecerModal { from { opacity: 0; } to { opacity: 1; } }
 @keyframes subirModal { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-@media (max-width: 900px) {
-  .cabecera { padding: 0 26px; }
-  .cuerpo { grid-template-columns: 190px minmax(0, 1fr); }
-  .navegacion { padding: 30px 18px; }
-  .contenido { padding: 34px 30px; }
-}
-
 @media (max-width: 680px) {
-  .pantalla { border-radius: 0; border-right: 0; border-left: 0; }
-  .cabecera { min-height: 60px; padding: 0 18px; }
-  .sesionActual { font-size: 13px; }
-  .cuerpo { display: block; }
-  .navegacion { min-height: auto; flex-direction: row; overflow-x: auto; padding: 12px 16px; border-right: 0; border-bottom: 1px solid var(--color-borde); }
-  .navegacion a, .navActiva { width: auto; flex: 0 0 auto; padding: 9px 12px; font-size: 13px; white-space: nowrap; }
-  .contenido { padding: 30px 18px 36px; }
-  .encabezadoPagina h1 { font-size: 30px; }
+  .contenido { padding-top: 24px; }
   .tarjeta { padding: 24px 20px; }
   .cabeceraTarjeta, .ajuste { align-items: flex-start; flex-direction: column; }
   .formulario { grid-template-columns: 1fr; }
@@ -433,7 +339,7 @@
   .acciones button, .ajuste button { width: 100%; }
   .modalFondo { padding: 16px; }
   .modalCabecera { padding: 24px 22px 20px; }
-  .modalCabecera h2 { font-size: 29px; }
+  .modalCabecera h2 { font-size: 24px; }
   .formularioContrasena { padding: 22px; }
   .confirmacionSesiones { padding: 22px; }
   .accionesModal { flex-direction: column-reverse; }

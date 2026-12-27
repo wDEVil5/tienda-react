@@ -7,12 +7,12 @@ import { obtenerPedidoCuenta } from "../services/cuentaApi.js";
 import styles from "./DetallePedido.module.css";
 
 const ETIQUETAS_ESTADO = {
-  PENDIENTE: "Pendiente",
+  PENDIENTE: "Pendiente de pago",
   PREPARANDO: "En preparación",
   LISTO_PARA_RETIRO: "Listo para retiro",
-  ENVIADO: "Enviada",
-  ENTREGADO: "Entregada",
-  CANCELADO: "Cancelada",
+  ENVIADO: "Enviado",
+  ENTREGADO: "Entregado",
+  CANCELADO: "Cancelado",
 };
 
 const TITULOS_ESTADO = {

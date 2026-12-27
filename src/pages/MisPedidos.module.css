@@ -1,61 +1,56 @@
-.pantalla {
-  width: min(100%, 1180px);
-  margin: 0 auto;
-  overflow: hidden;
-  border: 1px solid var(--color-borde);
-  border-radius: 18px;
-  background: var(--color-fondo);
-  box-shadow: 0 22px 54px rgba(28, 27, 24, .1);
-}
+/* Pantalla "Mis pedidos". Los tokens (azul, Inter, radios) los re-mapea CuentaShell. */
+.contenidoPedidos { min-width: 0; padding-top: 36px; }
 
-.cabecera { min-height: 64px; display: flex; align-items: center; padding: 0 42px; border-bottom: 1px solid var(--color-borde); background: var(--color-superficie); }
-/* Antes era el wordmark; ahora un enlace discreto de vuelta a la tienda. */
-.logo { display: inline-flex; align-items: center; gap: 6px; color: var(--color-texto-2); font-size: 14px; line-height: 1; text-decoration: none; }
-.logo:hover { color: var(--color-texto); }
-
-.cuerpo { display: grid; grid-template-columns: 236px minmax(0, 1fr); }
-.navegacion { display: flex; flex-direction: column; gap: 6px; min-height: 710px; padding: 38px 28px; border-right: 1px solid var(--color-borde); background: #fcfbf8; }
-.navegacion a, .navActiva, .navPendiente { display: block; width: 100%; padding: 12px 16px; border-radius: var(--radio-caja); color: var(--color-texto-suave); font-size: 15px; text-decoration: none; }
-.navegacion a:hover { color: var(--color-acento); }
-.navActiva { color: var(--color-texto); background: var(--color-crudo); font-weight: 650; }
-.navPendiente { cursor: help; }
-.contenidoPedidos { min-width: 0; }
-
-.encabezadoPagina { min-height: 148px; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 30px 42px; border-bottom: 1px solid var(--color-borde-2); }
-.encabezadoPagina h1 { font-family: var(--font-display); font-size: var(--type-page-title); font-weight: 600; letter-spacing: -.035em; line-height: 1.1; }
-.filtros { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 12px; }
-.filtros button { min-height: 50px; padding: 0 24px; border: 1px solid var(--color-borde-3); border-radius: var(--radio-pill); background: var(--color-superficie); color: var(--color-texto-2); font: inherit; font-size: 16px; cursor: pointer; transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
-.filtros button:hover { border-color: var(--color-texto-suave); color: var(--color-texto); }
+.encabezadoPagina { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 24px; margin-bottom: 24px; }
+.encabezadoPagina h1 { margin: 0; color: var(--color-texto); font-family: var(--font-nav); font-size: clamp(26px, 2.4vw, 34px); font-weight: 700; line-height: 1.1; }
+.filtros { display: flex; flex-wrap: wrap; gap: 8px; }
+.filtros button { min-height: 42px; padding: 0 20px; border: 1px solid var(--color-borde); border-radius: var(--radio-pill); background: #fff; color: var(--color-texto-suave); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; transition: color .2s ease, background-color .2s ease, border-color .2s ease; }
+.filtros button:hover { border-color: var(--color-texto); color: var(--color-texto); }
 .filtros .filtroActivo { border-color: var(--color-texto); background: var(--color-texto); color: #fff; }
 
-.lista { display: flex; flex-direction: column; }
-.pedido { min-height: 148px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto auto auto; align-items: center; gap: 26px; padding: 22px 42px; border-bottom: 1px solid var(--color-borde-2); }
-.previsualizaciones { display: flex; gap: 10px; }
-.miniatura { width: 72px; height: 72px; display: grid; place-items: center; overflow: hidden; border-radius: 9px; background: var(--color-crudo); }
+/* Cada pedido es una tarjeta, no una fila de tabla. */
+.lista { display: flex; flex-direction: column; gap: 14px; }
+.pedido { display: flex; align-items: center; gap: 22px; padding: 18px 24px; border: 1px solid var(--color-borde); border-radius: var(--radio-tarjeta); background: #fff; transition: border-color .2s ease, box-shadow .2s ease; }
+.pedido:hover { border-color: var(--color-borde-3); box-shadow: 0 10px 28px rgba(23, 41, 66, .07); }
+.previsualizaciones { display: flex; gap: 8px; }
+.miniatura { width: 64px; height: 64px; display: grid; place-items: center; overflow: hidden; border-radius: 12px; background: var(--color-crudo); }
 .imagenMiniatura { width: 100%; height: 100%; object-fit: contain; }
-.infoPedido { min-width: 0; }
-.identificador { color: var(--color-texto-suave); font-family: var(--font-mono); font-size: var(--type-caption); letter-spacing: .06em; line-height: 1.45; }
-.identificador span { margin: 0 7px; color: var(--color-texto-tenue); }
-.descripcion { margin-top: 6px; color: var(--color-texto-2); font-size: 15px; line-height: 1.45; }
-.estadoPedido { padding: 6px 13px; border-radius: 8px; background: var(--color-crudo); color: var(--color-texto-suave); font-size: 13px; font-weight: 600; white-space: nowrap; }
+.infoPedido { flex: 1; min-width: 0; }
+.identificador { margin: 0; color: var(--color-texto); font-size: 16px; font-weight: 700; line-height: 1.4; }
+.identificador span { margin: 0 7px; color: var(--color-texto-tenue); font-weight: 400; }
+.descripcion { margin: 4px 0 0; color: var(--color-texto-suave); font-size: 14px; line-height: 1.45; }
+.estadoPedido { padding: 6px 14px; border-radius: var(--radio-pill); background: var(--color-crudo); color: var(--color-texto-suave); font-size: 13px; font-weight: 600; white-space: nowrap; }
 .estadoENVIADO { background: var(--color-info-bg); color: var(--color-info); }
 .estadoPENDIENTE, .estadoPREPARANDO, .estadoLISTO_PARA_RETIRO { background: var(--color-aviso-bg); color: var(--color-aviso); }
+.estadoENTREGADO { background: #e4f3ea; color: #23724a; }
 .estadoCANCELADO { background: var(--color-oferta-bg); color: var(--color-oferta); }
-.total { color: var(--color-texto); font-family: var(--font-precio); font-size: var(--tam-precio-drawer-total); font-weight: var(--peso-precio); letter-spacing: var(--tracking-precio); white-space: nowrap; }
-.ver { color: var(--color-acento); font-size: 15px; font-weight: 600; text-decoration: none; white-space: nowrap; }
-.ver:hover { text-decoration: underline; }
-.accionesFila { display: flex; align-items: center; gap: 16px; white-space: nowrap; }
-.repetirFila { padding: 0; border: 0; background: transparent; color: var(--color-texto-2); font: inherit; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-.repetirFila:hover:not(:disabled) { color: var(--color-acento); text-decoration: underline; }
+.total { color: var(--color-texto); font-family: var(--font-nav); font-size: 18px; font-weight: 700; white-space: nowrap; }
+.ver { display: inline-flex; align-items: center; min-height: 40px; padding: 0 18px; border: 1px solid var(--color-texto); border-radius: var(--radio-control); color: var(--color-texto); font-size: 14px; font-weight: 500; text-decoration: none; white-space: nowrap; }
+.ver:hover { background: var(--color-texto); color: #fff; }
+.accionesFila { display: flex; align-items: center; justify-content: flex-end; gap: 16px; min-width: 132px; white-space: nowrap; }
+.repetirFila { padding: 0; border: 0; background: transparent; color: var(--color-acento); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; }
+.repetirFila:hover:not(:disabled) { text-decoration: underline; }
 .repetirFila:disabled { cursor: wait; opacity: .6; }
 
-.estado, .error { padding: 32px 42px; color: var(--color-texto-suave); font-size: 14px; }
+.estado, .error { padding: 24px 0; color: var(--color-texto-suave); font-size: 14px; }
 .error { color: var(--color-oferta); }
-.vacio { padding: 74px 42px; text-align: center; }
-.vacio h2 { font-family: var(--font-display); font-size: var(--type-section-title); font-weight: 600; }
-.vacio p { margin-top: 10px; color: var(--color-texto-suave); font-size: 15px; }
-.vacio a { display: inline-block; margin-top: 22px; color: var(--color-acento); font-weight: 600; text-decoration: none; }
+.vacio { position: relative; overflow: hidden; padding: 64px 24px; border-radius: 24px; background: var(--color-crudo); text-align: center; }
+.vacio::before { content: ""; position: absolute; top: -110px; right: -60px; width: 280px; aspect-ratio: 1; border-radius: 50%; background: #e3e4e6; }
+.vacio > * { position: relative; }
+.vacio h2 { margin: 0; color: var(--color-texto); font-family: var(--font-nav); font-size: 24px; font-weight: 700; }
+.vacio p { margin: 10px 0 0; color: var(--color-texto-suave); font-size: 15px; }
+.vacio a { display: inline-block; margin-top: 22px; padding: 14px 26px; border-radius: var(--radio-control); background: var(--color-acento); color: #fff; font-size: 15px; font-weight: 500; text-decoration: none; }
 .pieLista { display: grid; place-items: center; padding: 28px; }
-.pieLista button { border: 0; background: transparent; color: var(--color-texto-suave); font: inherit; font-size: 15px; cursor: pointer; }
-.pieLista button:hover:not(:disabled) { color: var(--color-acento); }
+.pieLista button { min-height: 44px; padding: 0 24px; border: 1px solid var(--color-texto); border-radius: var(--radio-control); background: transparent; color: var(--color-texto); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+.pieLista button:hover:not(:disabled) { background: var(--color-texto); color: #fff; }
 .pieLista button:disabled { cursor: wait; opacity: .7; }
+
+@media (max-width: 860px) {
+  .pedido { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px 16px; padding: 16px; }
+  .previsualizaciones { grid-column: 1 / -1; }
+  .infoPedido { grid-column: 1 / -1; }
+  .estadoPedido { grid-column: 1; justify-self: start; }
+  .total { grid-column: 2; grid-row: auto; justify-self: end; }
+  .accionesFila { grid-column: 1 / -1; justify-content: space-between; min-width: 0; padding-top: 12px; border-top: 1px solid var(--color-borde-2); }
+  .ver { flex: 1; justify-content: center; }
+}

@@ -51,21 +51,16 @@ export default function PaginaContenido({ slug }) {
   if (estado.error) {
     const noEncontrada = estado.error.status === 404;
     return (
-      <section className={styles.estado}>
-        <span className={styles.iconoEstado} aria-hidden="true">
-          <i className={`fa-solid ${noEncontrada ? "fa-file-circle-xmark" : "fa-circle-exclamation"}`} />
-        </span>
-        <h1>{noEncontrada ? "Esta página no está disponible" : "No pudimos cargar la página"}</h1>
-        <p>{estado.error.message}</p>
-        <div className={styles.accionesEstado}>
-          {!noEncontrada && (
-            <button type="button" className={styles.botonPrincipal} onClick={() => setIntento((valor) => valor + 1)}>
-              Reintentar
-            </button>
-          )}
-          <Link to="/" className={styles.botonSecundario}>Volver a la tienda</Link>
-        </div>
-      </section>
+      <CabeceraPagina
+        titulo={noEncontrada ? "Esta página no está disponible" : "No pudimos cargar la página"}
+        intro={estado.error.message}
+        icono={noEncontrada ? "archivoX" : "alertaCirculo"}
+      >
+        {!noEncontrada && (
+          <button type="button" onClick={() => setIntento((valor) => valor + 1)}>Reintentar</button>
+        )}
+        <Link to="/">Volver a la tienda</Link>
+      </CabeceraPagina>
     );
   }
 

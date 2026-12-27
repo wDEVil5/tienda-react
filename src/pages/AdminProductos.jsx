@@ -275,7 +275,7 @@ export default function AdminProductos() {
               type="button"
               onClick={() => navegar("/admin/productos/nuevo")}
             >
-              + Nuevo
+              Nuevo producto
             </button>
           </div>
         </header>

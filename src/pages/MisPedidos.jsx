@@ -14,12 +14,12 @@ const ESTADOS_EN_CURSO = new Set([
 ]);
 
 const etiquetasEstado = {
-  PENDIENTE: "Pendiente",
+  PENDIENTE: "Pendiente de pago",
   PREPARANDO: "En preparación",
   LISTO_PARA_RETIRO: "Listo para retiro",
-  ENVIADO: "Enviada",
-  ENTREGADO: "Entregada",
-  CANCELADO: "Cancelada",
+  ENVIADO: "Enviado",
+  ENTREGADO: "Entregado",
+  CANCELADO: "Cancelado",
 };
 
 function formatearCLP(monto) {

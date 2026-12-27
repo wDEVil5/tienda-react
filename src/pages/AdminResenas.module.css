@@ -16,9 +16,8 @@
 }
 
 .accesoCaja h1 {
-  font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 400;
+  font-weight: 700;
 }
 
 .accesoCaja button {
@@ -35,27 +34,29 @@
 
 /* Contenido dentro del AdminShell. */
 .contenido {
-  padding: 30px 42px 48px;
+  padding: 32px 40px 48px;
 }
 
 .cabecera {
   display: flex;
-  align-items: baseline;
-  gap: 14px;
+  align-items: center;
+  gap: 12px;
   margin-bottom: 24px;
-  padding-bottom: 20px;
-  border-bottom: 1px solid var(--color-borde-2);
 }
 
 .cabecera h1 {
-  font-family: var(--font-display);
-  font-size: 34px;
-  font-weight: 400;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .total {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--color-crudo);
   color: var(--color-texto-suave);
-  font-size: 14px;
+  font-size: 12.5px;
+  font-weight: 500;
 }
 
 .error {
@@ -73,7 +74,7 @@
 .lista {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 12px;
   list-style: none;
 }
 
@@ -82,9 +83,9 @@
   align-items: flex-start;
   justify-content: space-between;
   gap: 18px;
-  padding: 16px 18px;
-  border: 1px solid var(--color-borde-2);
-  border-radius: var(--radio-tarjeta, 12px);
+  padding: 18px 20px;
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
   background: var(--color-superficie, #fff);
 }
 
@@ -100,8 +101,8 @@
 }
 
 .filaTitulo {
-  font-size: 14.5px;
-  font-weight: 700;
+  font-size: 15px;
+  font-weight: 600;
   color: var(--color-texto);
 }
 
@@ -132,20 +133,19 @@
   flex-shrink: 0;
   min-height: 36px;
   padding: 0 14px;
-  border: 1px solid var(--color-oferta);
-  border-radius: var(--radio-pill, 999px);
-  background: transparent;
+  border: 1px solid var(--color-borde-3);
+  border-radius: 10px;
+  background: var(--color-superficie, #fff);
   color: var(--color-oferta);
   font: inherit;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 500;
   cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease;
+  transition: border-color 0.15s ease;
 }
 
 .borrar:hover:not(:disabled) {
-  background: var(--color-oferta);
-  color: #fff;
+  border-color: var(--color-oferta);
 }
 
 .borrar:disabled {
@@ -166,8 +166,8 @@
 .paginacion button {
   min-height: 38px;
   padding: 0 16px;
-  border: 1px solid var(--color-borde-3, rgba(28, 27, 24, 0.18));
-  border-radius: var(--radio-caja, 8px);
+  border: 1px solid var(--color-borde-3);
+  border-radius: 12px;
   background: var(--color-superficie, #fff);
   font: inherit;
   font-size: 14px;

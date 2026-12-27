@@ -16,15 +16,15 @@
   border-radius: var(--radio-caja);
 }
 
+/* Variante del carrito: sin banda ni bordes, solo texto y una pista fina. */
 .drawer {
-  padding: 12px 24px;
-  border-bottom: 1px solid #e7ebf1;
-  background: #f7f8fa;
+  padding: 14px 24px 4px;
+  background: transparent;
 }
 
-.drawer .texto { color: #526074; }
-.drawer .texto i { margin-right: 5px; color: #3158c9; }
-.drawer .pista { height: 5px; background: #e4e8ef; }
+.drawer .texto { color: #586575; }
+.drawer .texto svg { margin-right: 5px; color: #3158c9; }
+.drawer .pista { height: 4px; background: #e6e8ec; }
 .drawer .relleno { background: #3158c9; }
 
 .texto {

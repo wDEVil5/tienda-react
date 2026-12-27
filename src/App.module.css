@@ -34,11 +34,13 @@
   display: flex;
   align-items: flex-start;
   justify-content: center;
+  padding-top: clamp(24px, 9vh, 96px);
 }
 
 .contenidoCuenta {
-  max-width: 1400px;
-  padding: clamp(18px, 3vw, 44px);
+  /* El marco de la cuenta (CuentaShell) maneja sus propios anchos y márgenes. */
+  max-width: none;
+  padding: 0 0 0;
 }
 
 /* En móvil el checkout va de borde a borde: sin padding externo. Los gutters

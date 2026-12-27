@@ -10,6 +10,7 @@ import { obtenerCatalogo } from "../services/productosApi.js";
 import { fetchSilencioso } from "../lib/sondaDeRed.js";
 import { useIrAProducto } from "../hooks/useIrAProducto.js";
 import BarraProgreso from "./BarraProgreso.jsx";
+import Icono from "./Icono.jsx";
 
 // Íconos lineales (1.5px) recreados como SVG inline: sin dependencia de Font
 // Awesome y sin emoji, como pide la dirección visual. Heredan currentColor.
@@ -41,44 +42,6 @@ const IconoLupa = () => (
     <path d="m20 20-3.2-3.2" />
   </Svg>
 );
-const IconoCarrito = () => (
-  <Svg size={17}>
-    <circle cx="9" cy="20" r="1.4" />
-    <circle cx="18" cy="20" r="1.4" />
-    <path d="M2.5 3h2l2.2 12.2a1.6 1.6 0 0 0 1.6 1.3h8.6a1.6 1.6 0 0 0 1.6-1.3L21 7H6" />
-  </Svg>
-);
-
-// Íconos por categoría del mega-menú. Se eligen por palabra clave del nombre;
-// cualquier categoría que el dueño cree a futuro cae en el genérico (etiqueta).
-const IconoFrutas = () => (<Svg size={17}><path d="M12 8c0-2 1.6-4 4-4 0 2-1.6 4-4 4Z" /><path d="M12 8c-2.4 0-6 1.5-6 6a5 5 0 0 0 5 5c.6 0 1.1-.2 1-.9.2.7.8.9 1.4.9a4.6 4.6 0 0 0 4.6-5c0-4.5-3.6-6-6-6Z" /></Svg>);
-const IconoLacteos = () => (<Svg size={17}><path d="M8 3h8l-1 3.5V19a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2V6.5L8 3Z" /><path d="M8.5 8.5h7" /></Svg>);
-const IconoLimpieza = () => (<Svg size={17}><path d="M10 3h3v4h-3z" /><path d="M13 5h3l2 4.5V19a2 2 0 0 1-2 2h-6a2 2 0 0 1-2-2v-7.5L11 9h2" /></Svg>);
-const IconoCarnes = () => (<Svg size={17}><path d="M13 3a7 7 0 0 1 6 6.5c0 2-1.2 3.2-2.8 3.7C15 14 14 15.5 14 17.5a3.5 3.5 0 1 1-6-2.4" /><circle cx="7" cy="17" r="3" /></Svg>);
-const IconoPanaderia = () => (<Svg size={17}><path d="M4 12a4 4 0 0 1 4-4h8a4 4 0 0 1 0 8H8a4 4 0 0 1-4-4Z" /><path d="M9.5 9l-1 6M13 9l-1 6" /></Svg>);
-const IconoBebidas = () => (<Svg size={17}><path d="M9.5 3h5v3l-1 2.5V19a2 2 0 0 1-2 2 2 2 0 0 1-2-2V8.5l-1-2.5z" /></Svg>);
-const IconoDespensa = () => (<Svg size={17}><rect x="6" y="3.5" width="12" height="17" rx="2" /><path d="M6 8.5h12" /><path d="M10 3.5v5" /></Svg>);
-const IconoMascotas = () => (<Svg size={17}><circle cx="6.5" cy="10" r="1.6" /><circle cx="10" cy="7" r="1.6" /><circle cx="14" cy="7" r="1.6" /><circle cx="17.5" cy="10" r="1.6" /><path d="M12 12c-2.4 0-4 2-4 3.6C8 17 9.4 18 12 18s4-1 4-2.4C16 14 14.4 12 12 12Z" /></Svg>);
-const IconoCategoriaGenerico = () => (<Svg size={17}><path d="M20.6 13.4 11 23l-8.6-8.6A2 2 0 0 1 2 13V4a2 2 0 0 1 2-2h9a2 2 0 0 1 1.4.6L23 11a2 2 0 0 1 0 2.8Z" /><circle cx="7.5" cy="7.5" r="1.4" /></Svg>);
-
-const CLAVES_ICONO_CATEGORIA = [
-  { claves: ["fruta", "verdura"], Icono: IconoFrutas },
-  { claves: ["lácteo", "lacteo", "leche", "huevo", "queso", "fiambre"], Icono: IconoLacteos },
-  { claves: ["limpieza", "aseo", "hogar"], Icono: IconoLimpieza },
-  { claves: ["carne", "pescado", "pollo"], Icono: IconoCarnes },
-  { claves: ["pan", "pastel", "reposter"], Icono: IconoPanaderia },
-  { claves: ["bebida", "licor", "agua", "vino", "cerveza"], Icono: IconoBebidas },
-  { claves: ["despensa", "abarrote"], Icono: IconoDespensa },
-  { claves: ["mascota"], Icono: IconoMascotas },
-];
-
-function iconoCategoria(nombre) {
-  const texto = nombre.toLowerCase();
-  const entrada = CLAVES_ICONO_CATEGORIA.find(({ claves }) => claves.some((clave) => texto.includes(clave)));
-  const Icono = entrada?.Icono ?? IconoCategoriaGenerico;
-  return <Icono />;
-}
-
 // Enlaces del segundo piso (además del desplegable de Categorías).
 const NAV = [
   { etiqueta: "Inicio", hash: "/" },
@@ -88,10 +51,11 @@ const NAV = [
   { etiqueta: "Nosotros", hash: "/nosotros" },
 ];
 
-// Dos umbrales evitan que el alto variable del header haga oscilar el estado
-// justo en el punto de colapso: baja después de 96 px y vuelve bajo 56 px.
-const UMBRAL_CONDENSADO_ENTRADA = 96;
-const UMBRAL_CONDENSADO_SALIDA = 56;
+// Al condensarse, el header pierde el piso 2 (74 px). Si la ventana entre los dos
+// umbrales fuera menor que eso, el cambio de alto reajustaría el scroll y el estado
+// oscilaría sin parar: la ventana (130 px) debe ser siempre mayor que ese alto.
+const UMBRAL_CONDENSADO_ENTRADA = 150;
+const UMBRAL_CONDENSADO_SALIDA = 20;
 
 // Búsquedas recientes: se guardan en el navegador (no en el backend) porque son
 // una comodidad local del dispositivo, no dato de negocio. Máximo 6, sin repetir.
@@ -621,7 +585,7 @@ function Header({
 
         <div className={styles.acciones}>
           <button className={styles.carrito} type="button" onClick={onAbrirCarrito}>
-            <IconoCarrito />
+            <Icono nombre="carrito" />
             <span className={styles.carritoTexto}>Carrito</span>
             <span className={styles.carritoContador} aria-label={`${totalItems} productos en el carrito`}>
               {totalItems}
@@ -643,9 +607,7 @@ function Header({
                   })
             }
           >
-            <Svg size={22}>
-              <path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" />
-            </Svg>
+            <Icono nombre="corazon" />
           </button>
           <div className={styles.cuentaMenu} ref={cuentaRef}>
             <button
@@ -660,10 +622,7 @@ function Header({
                 setCuentaAbierta((abierta) => !abierta);
               }}
             >
-              <Svg size={22}>
-                <circle cx="12" cy="8" r="3.6" />
-                <path d="M5 20.5a7 7 0 0 1 14 0" />
-              </Svg>
+              <Icono nombre="usuario" />
               <span className={styles.cuentaEtiqueta}>{etiquetaCuenta}</span>
             </button>
           </div>
@@ -718,7 +677,6 @@ function Header({
                         onFocus={() => setCategoriaActiva(categoria.nombre)}
                         onClick={() => irACategoria(categoria)}
                       >
-                        <span className={styles.megaCategoriaIcono}>{iconoCategoria(categoria.nombre)}</span>
                         <span className={styles.megaCategoriaNombre}>{categoria.nombre}</span>
                         <IconoChevronDer />
                       </button>
@@ -727,12 +685,7 @@ function Header({
                 </ul>
                 <div className={styles.megaContenido}>
                   <div className={styles.megaCabecera}>
-                    <h3>
-                      <span className={styles.megaTituloIcono} aria-hidden="true">
-                        {iconoCategoria(categoriaActiva)}
-                      </span>
-                      {categoriaActiva}
-                    </h3>
+                    <h3>{categoriaActiva}</h3>
                     <button
                       className={styles.megaVerTodo}
                       type="button"

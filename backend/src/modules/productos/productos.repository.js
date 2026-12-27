@@ -241,10 +241,19 @@ function crearFiltrosPublicados({ query, categoria, subcategoria, subcategoriaHi
     where.OR = or
   }
 
+  // "Oferta" = promoción vigente O precio anterior cargado: la misma regla que usan las
+  // tarjetas y las filas del Home. Con solo la promoción, una campaña vencida dejaba
+  // /ofertas vacío mientras el resto de la tienda seguía mostrando precios rebajados.
   if (soloOfertas) {
-    where.promociones = {
-      some: { promocion: crearPromocionVigenteDonde(ahora) },
-    }
+    where.AND = [
+      ...(where.AND ?? []),
+      {
+        OR: [
+          { promociones: { some: { promocion: crearPromocionVigenteDonde(ahora) } } },
+          { precioAnterior: { not: null } },
+        ],
+      },
+    ]
   }
 
   if (precioMin !== undefined || precioMax !== undefined) {

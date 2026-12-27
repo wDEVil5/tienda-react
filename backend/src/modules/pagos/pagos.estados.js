@@ -8,14 +8,18 @@ export const ESTADO_INICIAL_PAGO = 'PENDIENTE'
 // Todos los estados posibles (para validar entradas y el enum del schema).
 export const ESTADOS_PAGO = ['PENDIENTE', 'APROBADO', 'RECHAZADO']
 
-// Estados finales de un intento de pago: una vez aprobado o rechazado, no cambia.
-export const ESTADOS_TERMINALES_PAGO = ['APROBADO', 'RECHAZADO']
+// Solo APROBADO es final. RECHAZADO no lo es: en Checkout Pro el comprador puede
+// reintentar tras un rechazo dentro de la MISMA preferencia (otra tarjeta), y ese
+// nuevo intento llega con el mismo external_reference. Si el rechazo fuera final, un
+// pago aprobado después quedaría ignorado: cobrado en MP pero sin pedido confirmado.
+export const ESTADOS_TERMINALES_PAGO = ['APROBADO']
 
-// Desde PENDIENTE se puede aprobar o rechazar; los terminales no tienen salida.
+// Desde PENDIENTE se aprueba o rechaza; un rechazo aún puede terminar aprobado. Un
+// aprobado no vuelve atrás (un aviso viejo de rechazo llegando tarde se ignora).
 const TRANSICIONES = {
   PENDIENTE: ['APROBADO', 'RECHAZADO'],
   APROBADO: [],
-  RECHAZADO: [],
+  RECHAZADO: ['APROBADO'],
 }
 
 export function esEstadoPagoTerminal(estado) {

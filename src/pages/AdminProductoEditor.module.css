@@ -4,6 +4,9 @@
    shell. Sin esto, al llegar al fondo del formulario el scroll "se pasa" al
    body y arrastra el sidebar fuera de la ventana. */
 .fondoEditor {
+  /* position: los inputs ocultos (archivo, switches) son absolute; sin un ancestro
+     posicionado escapan del overflow:hidden y estiran el scroll del documento. */
+  position: relative;
   height: 100vh;
   overflow: hidden;
   min-width: 320px;
@@ -45,9 +48,9 @@
 
 .estadoContenido h1 {
   margin: 0;
-  font-family: var(--font-display);
-  font-size: 26px;
-  font-weight: 400;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 
 .estadoContenido p {
@@ -70,42 +73,40 @@
   gap: var(--e-lg);
   width: min(100%, 780px);
   margin-inline: auto;
-  padding: 25px 30px 20px;
-  border-bottom: 1px solid var(--color-borde);
+  padding: 28px 30px 8px;
 }
 
 .cabeceraEditor h1 {
   max-width: 26ch;
   margin-top: 4px;
   overflow: hidden;
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 400;
-  line-height: 1.08;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
 
 .volver {
   display: inline-block;
-  color: var(--color-acento);
-  font-size: 12.5px;
+  color: var(--color-texto-suave);
+  font-size: 13px;
+  font-weight: 500;
   text-decoration: none;
 }
 
 .volver:hover {
-  text-decoration: underline;
+  color: var(--color-texto);
 }
 
 .eyebrow {
   color: var(--color-texto-tenue);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  letter-spacing: 0.04em;
+  font-size: 13px;
 }
 
 .cabeceraEditor .eyebrow {
-  margin-top: 10px;
+  margin-top: 12px;
 }
 
 .accionesCabecera {
@@ -120,10 +121,10 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 0 16px;
-  border-radius: var(--radio-control);
+  padding: 0 18px;
+  border-radius: 12px;
   font: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   text-decoration: none;
   cursor: pointer;
 }
@@ -135,8 +136,9 @@
   font-weight: 600;
 }
 
-.botonPrimario:hover {
-  filter: brightness(0.96);
+.botonPrimario:hover:not(:disabled) {
+  border-color: #284aae;
+  background: #284aae;
 }
 
 .botonPrimario:active {
@@ -151,11 +153,12 @@
 .botonSecundario {
   border: 1px solid var(--color-borde-3);
   background: var(--color-superficie);
-  color: var(--color-texto-2);
+  color: var(--color-texto);
+  font-weight: 500;
 }
 
 .botonSecundario:hover {
-  border-color: var(--color-texto-tenue);
+  border-color: var(--color-texto);
 }
 
 .botonInactivo {
@@ -166,13 +169,13 @@
 .formulario {
   width: min(100%, 780px);
   margin-inline: auto;
-  padding: 28px 30px 42px;
+  padding: 20px 30px 48px;
 }
 
 .superficieEditor {
   padding: 0;
   border: 1px solid var(--color-borde);
-  border-radius: var(--radio-tarjeta);
+  border-radius: 16px;
   background: var(--color-superficie);
 }
 
@@ -196,7 +199,7 @@
   width: 98px;
   height: 98px;
   overflow: hidden;
-  border-radius: 11px;
+  border-radius: 12px;
 }
 
 .slotImagen {
@@ -206,7 +209,7 @@
 
 .slotVacio {
   display: block;
-  background: repeating-linear-gradient(135deg, #f0eee8 0 11px, #faf9f5 11px 22px);
+  background: var(--color-crudo);
 }
 
 .slotImagen[draggable="true"] {
@@ -237,7 +240,7 @@
   padding: 0;
   border: 0;
   border-radius: 50%;
-  background: rgba(28, 27, 24, .82);
+  background: rgba(23, 41, 66, .82);
   color: #fff;
   font: inherit;
   font-size: 21px;
@@ -263,8 +266,8 @@
   align-items: center;
   justify-content: center;
   gap: 3px;
-  border: 1px dashed #c9c5ba;
-  background: var(--color-fondo);
+  border: 1px dashed #c3cad5;
+  background: var(--color-superficie);
   color: var(--color-texto-2);
   font: inherit;
   cursor: pointer;
@@ -349,9 +352,9 @@
 }
 
 .grupo>label {
-  color: var(--color-texto-2);
-  font-size: 12.5px;
-  font-weight: 500;
+  color: var(--color-texto);
+  font-size: 13px;
+  font-weight: 600;
 }
 
 .requerido {
@@ -361,35 +364,37 @@
 .input,
 .textarea {
   width: 100%;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-superficie);
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: #f4f5f7;
   color: var(--color-texto);
   font: inherit;
-  font-size: 13px;
+  font-size: 14px;
+  transition: background-color 0.14s ease, border-color 0.14s ease;
 }
 
 .input {
-  min-height: 44px;
-  padding: 9px 11px;
+  min-height: 46px;
+  padding: 9px 14px;
 }
 
 .textarea {
   min-height: 96px;
-  padding: 10px 11px;
+  padding: 12px 14px;
   resize: vertical;
 }
 
 .input:hover,
 .textarea:hover {
-  border-color: var(--color-borde-3);
+  background-color: #eef0f3;
 }
 
 .input:focus,
 .textarea:focus {
   outline: 0;
-  border-color: var(--color-texto);
-  box-shadow: 0 0 0 3px rgba(28, 27, 24, 0.1);
+  border-color: var(--color-acento);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(49, 88, 201, 0.14);
 }
 
 .input[aria-invalid="true"],
@@ -436,10 +441,9 @@
   display: grid;
   gap: 12px;
   margin-top: 18px;
-  padding: 15px;
-  border: 1px solid var(--color-borde-2);
-  border-radius: var(--radio-caja);
-  background: var(--color-fondo);
+  padding: 18px;
+  border-radius: 14px;
+  background: var(--color-crudo);
 }
 .atributosProducto h2 {
   color: var(--color-texto);
@@ -469,19 +473,19 @@
 }
 .atributoCampo select {
   width: 100%;
-  min-height: 38px;
-  padding: 0 10px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-superficie);
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background-color: var(--color-superficie);
   color: var(--color-texto);
   font: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 .atributoCampo select:focus {
   outline: 0;
-  border-color: var(--color-texto);
-  box-shadow: 0 0 0 3px rgba(28, 27, 24, 0.1);
+  border-color: var(--color-acento);
+  box-shadow: 0 0 0 3px rgba(49, 88, 201, 0.14);
 }
 
 .divisor {
@@ -493,9 +497,8 @@
 .detallesCaja {
   margin-top: 20px;
   overflow: hidden;
-  border: 1px solid var(--color-borde-2);
-  border-radius: var(--radio-caja);
-  background: #fcfbf8;
+  border-radius: 14px;
+  background: var(--color-crudo);
 }
 
 .detallesTrigger {
@@ -514,7 +517,7 @@
 }
 
 .detallesTrigger:hover {
-  background: var(--color-fondo);
+  background: #eceef1;
 }
 
 .detallesTrigger>span:first-child {
@@ -535,7 +538,8 @@
 
 .detallesAccion {
   color: var(--color-acento);
-  font-size: 12.5px;
+  font-size: 13px;
+  font-weight: 600;
   white-space: nowrap;
 }
 
@@ -570,11 +574,11 @@
   min-height: 44px;
   display: flex;
   align-items: center;
-  padding: 9px 11px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
+  padding: 9px 14px;
+  border-radius: 12px;
+  background: #f4f5f7;
   color: var(--color-texto);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 400;
 }
 
@@ -589,21 +593,20 @@
   flex-wrap: wrap;
   align-items: center;
   gap: 6px;
-  padding: 7px 9px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-superficie);
+  padding: 7px 10px;
+  border-radius: 12px;
+  background: #f4f5f7;
 }
 
 .etiquetaOpcion {
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 7px;
-  border-radius: var(--radio-badge);
-  background: var(--color-crudo);
+  padding: 5px 9px;
+  border-radius: 8px;
+  background: var(--color-superficie);
   color: var(--color-texto-2);
-  font-size: 11px;
+  font-size: 12px;
   cursor: pointer;
 }
 
@@ -666,7 +669,7 @@
   align-items: center;
   padding: 3px;
   border-radius: var(--radio-pill);
-  background: #d8d5cc;
+  background: #d3d8e0;
   transition: background 180ms ease;
 }
 
@@ -675,7 +678,7 @@
   height: 17px;
   border-radius: 50%;
   background: #fff;
-  box-shadow: 0 1px 2px rgba(28, 27, 24, .15);
+  box-shadow: 0 1px 2px rgba(23, 41, 66, .2);
   transition: transform 180ms ease;
 }
 
@@ -704,8 +707,8 @@
   gap: 16px;
   margin-top: 14px;
   padding: 11px 13px;
-  border: 1px solid #e6c9bf;
-  border-radius: var(--radio-caja);
+  border: 1px solid #f6d9d9;
+  border-radius: 12px;
   background: var(--color-oferta-bg);
   color: var(--color-oferta);
   font-size: 12.5px;

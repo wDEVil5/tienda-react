@@ -65,75 +65,6 @@ function lineaDireccion(direccion) {
     .join(", ");
 }
 
-// Iconos inline (trazo, 24×24) — sin dependencias ni estilos inline.
-function Ico({ d, size = 16 }) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      width={size}
-      height={size}
-      fill="none"
-      stroke="currentColor"
-      strokeWidth="2"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-    >
-      {d}
-    </svg>
-  );
-}
-const ICO_MAIL = (
-  <>
-    <rect x="2" y="4" width="20" height="16" rx="2" />
-    <path d="m22 7-10 6L2 7" />
-  </>
-);
-const ICO_TEL = (
-  <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z" />
-);
-const ICO_BOLSA = (
-  <>
-    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z" />
-    <path d="M3 6h18" />
-    <path d="M16 10a4 4 0 0 1-8 0" />
-  </>
-);
-const ICO_BILLETERA = (
-  <>
-    <path d="M21 12V7H5a2 2 0 0 1 0-4h14v4" />
-    <path d="M3 5v14a2 2 0 0 0 2 2h16v-5" />
-    <path d="M18 12a2 2 0 0 0 0 4h4v-4z" />
-  </>
-);
-const ICO_RELOJ = (
-  <>
-    <circle cx="12" cy="12" r="10" />
-    <path d="M12 6v6l4 2" />
-  </>
-);
-const ICO_PIN = (
-  <>
-    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
-    <circle cx="12" cy="10" r="3" />
-  </>
-);
-const ICO_ESTRELLA = (
-  <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z" />
-);
-const ICO_BLOQUEAR = (
-  <>
-    <circle cx="12" cy="12" r="10" />
-    <path d="m4.9 4.9 14.2 14.2" />
-  </>
-);
-const ICO_CHECK_CIRC = (
-  <>
-    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14" />
-    <path d="m22 4-10 10.01-3-3" />
-  </>
-);
-
 // Ficha del cliente (columna derecha). Datos de contacto, métricas de compra,
 // direcciones guardadas e historial de pedidos recientes.
 function FichaCliente({ ficha, onCambiarEstado, cambiando, errorEstado }) {
@@ -151,7 +82,7 @@ function FichaCliente({ ficha, onCambiarEstado, cambiando, errorEstado }) {
             <h2 className={styles.fichaNombre}>{ficha.nombre}</h2>
             {frecuente && (
               <span className={styles.badgeFrecuente}>
-                <Ico d={ICO_ESTRELLA} size={12} /> Frecuente
+                Frecuente
               </span>
             )}
             {!ficha.activo && <span className={styles.badgeInactivo}>Inactivo</span>}
@@ -167,7 +98,6 @@ function FichaCliente({ ficha, onCambiarEstado, cambiando, errorEstado }) {
           disabled={cambiando}
           onClick={() => onCambiarEstado(!ficha.activo)}
         >
-          <Ico d={ficha.activo ? ICO_BLOQUEAR : ICO_CHECK_CIRC} size={15} />
           {cambiando
             ? "Guardando…"
             : ficha.activo
@@ -184,28 +114,25 @@ function FichaCliente({ ficha, onCambiarEstado, cambiando, errorEstado }) {
 
       <div className={styles.contacto}>
         <a className={styles.contactoLinea} href={`mailto:${ficha.email}`}>
-          <Ico d={ICO_MAIL} size={15} /> {ficha.email}
+          {ficha.email}
         </a>
         {ficha.telefono && (
           <a className={styles.contactoLinea} href={`tel:${ficha.telefono}`}>
-            <Ico d={ICO_TEL} size={15} /> {ficha.telefono}
+            {ficha.telefono}
           </a>
         )}
       </div>
 
       <div className={styles.metricas}>
         <div className={styles.metrica}>
-          <span className={styles.metricaIcono}><Ico d={ICO_BOLSA} size={18} /></span>
           <span className={styles.metricaValor}>{metricas.pedidos}</span>
           <span className={styles.metricaLabel}>Pedidos pagados</span>
         </div>
         <div className={styles.metrica}>
-          <span className={styles.metricaIcono}><Ico d={ICO_BILLETERA} size={18} /></span>
           <span className={styles.metricaValor}>{MONEDA_CLP.format(metricas.totalGastado)}</span>
           <span className={styles.metricaLabel}>Total gastado</span>
         </div>
         <div className={styles.metrica}>
-          <span className={styles.metricaIcono}><Ico d={ICO_RELOJ} size={18} /></span>
           <span className={styles.metricaValor}>
             {metricas.ultimaCompra ? FECHA_CORTA.format(new Date(metricas.ultimaCompra)) : "—"}
           </span>
@@ -223,7 +150,6 @@ function FichaCliente({ ficha, onCambiarEstado, cambiando, errorEstado }) {
           <ul className={styles.direcciones}>
             {ficha.direcciones.map((direccion) => (
               <li key={direccion.id} className={styles.direccion}>
-                <span className={styles.direccionIcono}><Ico d={ICO_PIN} size={15} /></span>
                 <span className={styles.direccionTexto}>
                   <span className={styles.direccionLinea}>
                     {direccion.etiqueta && (

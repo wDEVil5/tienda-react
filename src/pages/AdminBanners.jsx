@@ -350,7 +350,7 @@ export default function AdminBanners() {
           </div>
           {esAdmin && (
             <button type="button" className={styles.botonNuevo} onClick={() => setSeleccion("nuevo")}>
-              + Nuevo banner
+              Nuevo banner
             </button>
           )}
         </header>
@@ -369,7 +369,7 @@ export default function AdminBanners() {
                   <button type="button" onClick={() => { setCargando(true); setReintento((v) => v + 1); }}>Reintentar</button>
                 </div>
               ) : banners.length === 0 ? (
-                <p className={styles.estadoLista}>Aún no hay banners. Crea el primero con “+ Nuevo banner”.</p>
+                <p className={styles.estadoLista}>Aún no hay banners. Crea el primero con “Nuevo banner”.</p>
               ) : (
                 banners.map((banner) => {
                   const estado = estadoBanner(banner);

@@ -35,37 +35,32 @@
   cursor: pointer;
 }
 
-/* ---------- Tablero: paleta y tipografía del diseño Kombai, acotadas a la
-   página de Resumen (el resto del panel conserva su identidad). ---------- */
+/* ---------- Tablero: usa la paleta del panel (marino, azul, gris). Los --k-*
+   se conservan como alias locales; el semáforo (rojo, ámbar) es solo para
+   alertas reales. Tarjetas planas: borde fino, sin sombras. ---------- */
 .pagina {
-  --k-ink: #1a241c;
-  --k-ink-soft: #2a3a30;
-  --k-ink-muted: #4a5c52;
-  --k-ink-faint: #6b7c70;
-  --k-ink-ghost: #8a9a90;
-  --k-sage: #3d7a5d;
-  --k-sage-soft: #f2f7f4;
-  --k-sage-border: #e0ebe4;
-  --k-card-border: #e8f0eb;
-  --k-coral: #e06b5e;
-  --k-coral-soft: #fdf3f2;
-  --k-coral-border: #f3ddd9;
-  --k-coral-ink: #8a3f38;
-  --k-gold: #c4a35a;
-  --k-gold-soft: #fbf6ee;
-  --k-gold-border: #efe4cf;
-  --k-gold-text: #8a6b28;
-  --k-track: #eef3f0;
-  --k-shadow-kpi: 0 8px 24px rgba(61, 122, 93, 0.08);
-  --k-shadow-card: 0 8px 24px rgba(61, 122, 93, 0.06);
-  --k-shadow-btn: 0 6px 16px rgba(61, 122, 93, 0.25);
-  --k-shadow-action: 0 4px 12px rgba(61, 122, 93, 0.22);
-  --k-shadow-coral: 0 4px 12px rgba(224, 107, 94, 0.28);
+  --k-ink: #172942;
+  --k-ink-soft: #3d4a5c;
+  --k-ink-muted: #586575;
+  --k-ink-faint: #6b7787;
+  --k-ink-ghost: #8490a0;
+  --k-sage: #3158c9;
+  --k-sage-soft: #eef2fd;
+  --k-sage-border: #e6e8ec;
+  --k-card-border: #e6e8ec;
+  --k-coral: #d64545;
+  --k-coral-soft: #fdf2f2;
+  --k-coral-border: #f6d9d9;
+  --k-coral-ink: #a12f2f;
+  --k-gold: #e0a73a;
+  --k-gold-soft: #fdf6e8;
+  --k-gold-border: #f3e3bd;
+  --k-gold-text: #8a5a0b;
+  --k-track: #eef0f3;
 
   flex: 1;
-  background: #fff;
   color: var(--k-ink);
-  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  font-family: var(--font-nav);
   -webkit-font-smoothing: antialiased;
 }
 .contenedor {
@@ -75,7 +70,7 @@
   width: 100%;
   max-width: 1240px;
   margin-inline: auto;
-  padding: clamp(20px, 3vw, 30px);
+  padding: clamp(20px, 3vw, 32px);
 }
 
 /* Cabecera */
@@ -87,15 +82,15 @@
   gap: 16px;
 }
 .titulo {
-  font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  line-height: 1;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.1;
 }
 .subtitulo {
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--k-ink-faint);
-  font-size: 13px;
+  font-size: 14px;
 }
 .accionesHeader {
   display: flex;
@@ -109,43 +104,35 @@
 }
 .selector select {
   height: 40px;
-  padding: 0 34px 0 16px;
+  padding: 0 34px 0 14px;
   border: 1px solid var(--k-sage-border);
-  border-radius: 999px;
-  background: #fff;
+  border-radius: 12px;
+  background-color: #fff;
   color: var(--k-ink-soft);
   font: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
   appearance: none;
-  box-shadow: 0 1px 2px rgba(33, 46, 36, 0.04);
 }
 .selector select:focus-visible {
   outline: 2px solid var(--k-sage);
   outline-offset: 1px;
-}
-.selectorChevron {
-  position: absolute;
-  right: 14px;
-  color: var(--k-ink-faint);
-  pointer-events: none;
 }
 .botonRefrescar {
   display: inline-flex;
   align-items: center;
   gap: 7px;
   height: 40px;
-  padding: 0 18px;
+  padding: 0 16px;
   border: 1px solid var(--k-sage-border);
-  border-radius: 999px;
+  border-radius: 12px;
   background: #fff;
   color: var(--k-ink-soft);
   font: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 500;
   cursor: pointer;
-  box-shadow: 0 1px 2px rgba(33, 46, 36, 0.04);
 }
 .botonRefrescar:hover {
   border-color: var(--k-sage);
@@ -174,10 +161,8 @@
 .atencionLabel {
   margin-right: 2px;
   color: var(--k-ink-faint);
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  font-size: 13px;
+  font-weight: 500;
 }
 .chipSage,
 .chipCoral,
@@ -188,12 +173,12 @@
   gap: 6px;
   height: 32px;
   padding: 0 12px;
-  border-radius: 999px;
+  border-radius: 10px;
   border: 1px solid var(--k-sage-border);
-  background: var(--k-sage-soft);
+  background: #fff;
   color: var(--k-ink-soft);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 500;
   text-decoration: none;
   cursor: pointer;
@@ -201,17 +186,14 @@
 .chipSageEstatico {
   cursor: default;
 }
-.chipSage .chipPunto,
-.chipSageEstatico .chipPunto {
-  background: var(--k-sage);
+.chipSage:hover {
+  border-color: var(--k-sage);
+  color: var(--k-sage);
 }
 .chipCoral {
   border-color: var(--k-coral-border);
   background: var(--k-coral-soft);
   color: var(--k-coral-ink);
-}
-.chipCoral .chipPunto {
-  background: var(--k-coral);
 }
 .chipGold {
   border-color: var(--k-gold-border);
@@ -219,18 +201,10 @@
   color: var(--k-gold-text);
   cursor: default;
 }
-.chipGold .chipPunto {
-  background: var(--k-gold);
-}
-.chipPunto {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-}
 .chipSkeleton {
   width: 120px;
   height: 32px;
-  border-radius: 999px;
+  border-radius: 10px;
 }
 
 /* KPIs */
@@ -245,14 +219,11 @@
   border: 1px solid var(--k-card-border);
   border-radius: 16px;
   background: #fff;
-  box-shadow: var(--k-shadow-kpi);
 }
 .kpiLabel {
-  color: #7a8b80;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.07em;
-  text-transform: uppercase;
+  color: var(--k-ink-faint);
+  font-size: 13px;
+  font-weight: 500;
 }
 .kpiRow {
   margin-top: 10px;
@@ -266,8 +237,8 @@
 }
 .kpiValor {
   font-size: 28px;
-  font-weight: 600;
-  letter-spacing: -0.01em;
+  font-weight: 700;
+  letter-spacing: -0.025em;
   line-height: 1;
 }
 .kpiHintSage,
@@ -277,7 +248,7 @@
   font-size: 12px;
 }
 .kpiHintSage {
-  color: #5c6b61;
+  color: var(--k-ink-muted);
   font-weight: 500;
 }
 .kpiHintCoral {
@@ -334,7 +305,6 @@
   border: 2px solid #fff;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  box-shadow: 0 0 0 2px rgba(33, 46, 36, 0.05);
   transition: left 0.12s ease, top 0.12s ease;
 }
 .miniTip {
@@ -344,13 +314,12 @@
   transform: translate(-50%, calc(-100% - 8px));
   padding: 3px 7px;
   border-radius: 6px;
-  background: #212e24;
+  background: var(--k-ink);
   color: #fff;
   font-size: 10px;
   white-space: nowrap;
   pointer-events: none;
   z-index: 4;
-  box-shadow: 0 4px 12px rgba(33, 46, 36, 0.24);
   transition: left 0.12s ease, top 0.12s ease;
 }
 .miniTip b {
@@ -370,16 +339,15 @@
   border: 1px solid var(--k-card-border);
   border-radius: 16px;
   background: #fff;
-  box-shadow: var(--k-shadow-card);
 }
 .panelChart {
   padding: 24px;
 }
 .panelVerde {
   padding: 22px;
-  border: 1px solid var(--k-sage-border);
+  border: 1px solid var(--k-card-border);
   border-radius: 16px;
-  background: var(--k-sage-soft);
+  background: #fff;
 }
 .panelCabecera {
   display: flex;
@@ -406,11 +374,10 @@
 .rangoPill {
   flex: 0 0 auto;
   padding: 4px 10px;
-  border: 1px solid var(--k-sage-border);
-  border-radius: 999px;
-  background: var(--k-sage-soft);
+  border-radius: 8px;
+  background: var(--k-track);
   color: var(--k-ink-faint);
-  font-size: 11px;
+  font-size: 11.5px;
   font-weight: 500;
 }
 
@@ -443,7 +410,7 @@
   overflow: visible;
 }
 .gGrid {
-  stroke: rgba(33, 46, 36, 0.07);
+  stroke: rgba(23, 41, 66, 0.07);
   stroke-width: 1;
 }
 .gLinea {
@@ -453,7 +420,7 @@
   fill: none;
 }
 .gLineaVacia {
-  stroke: #9bb5a6;
+  stroke: #b6c3ea;
   stroke-width: 2;
   stroke-dasharray: 5 4;
   stroke-linecap: round;
@@ -470,7 +437,6 @@
   border: 2px solid #fff;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  box-shadow: 0 0 0 1px rgba(61, 122, 93, 0.18);
 }
 
 /* Interacción del gráfico: columnas invisibles capturan el hover/foco por día;
@@ -498,7 +464,7 @@
   bottom: 0;
   left: var(--x);
   width: 1px;
-  background: rgba(61, 122, 93, 0.3);
+  background: rgba(49, 88, 201, 0.3);
   transform: translateX(-50%);
   pointer-events: none;
   transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1);
@@ -514,7 +480,7 @@
   border: 2px solid #fff;
   transform: translate(-50%, -50%);
   pointer-events: none;
-  box-shadow: 0 0 0 4px rgba(61, 122, 93, 0.15);
+  box-shadow: 0 0 0 4px rgba(49, 88, 201, 0.15);
   transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1),
     top 0.18s cubic-bezier(0.22, 1, 0.36, 1);
 }
@@ -528,12 +494,11 @@
   gap: 1px;
   padding: 6px 10px;
   border-radius: 8px;
-  background: #212e24;
+  background: var(--k-ink);
   color: #fff;
   white-space: nowrap;
   pointer-events: none;
   z-index: 2;
-  box-shadow: 0 6px 16px rgba(33, 46, 36, 0.25);
   animation: aparecerTip 0.12s ease-out;
   transition: left 0.18s cubic-bezier(0.22, 1, 0.36, 1),
     top 0.18s cubic-bezier(0.22, 1, 0.36, 1);
@@ -564,8 +529,8 @@
   align-items: center;
   gap: 20px;
   margin-top: 14px;
-  color: #7a8b80;
-  font-size: 11.5px;
+  color: var(--k-ink-faint);
+  font-size: 12px;
 }
 .leyendaItem {
   display: inline-flex;
@@ -580,7 +545,7 @@
 }
 .leyendaLineaPunteada {
   width: 16px;
-  border-top: 2px dashed #9bb5a6;
+  border-top: 2px dashed #b6c3ea;
 }
 .leyendaUltimo {
   margin-left: auto;
@@ -591,16 +556,15 @@
 /* Más vendidos (toggle + barras) */
 .toggle {
   display: inline-flex;
-  padding: 2px;
-  border: 1px solid var(--k-sage-border);
-  border-radius: 999px;
-  background: #fff;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--k-track);
 }
 .toggleBoton,
 .toggleActivo {
   border: 0;
-  padding: 4px 10px;
-  border-radius: 999px;
+  padding: 4px 11px;
+  border-radius: 8px;
   background: transparent;
   font: inherit;
   font-size: 11.5px;
@@ -610,8 +574,10 @@
   transition: background 0.2s ease, color 0.2s ease;
 }
 .toggleActivo {
-  background: var(--k-sage);
-  color: #fff;
+  background: #fff;
+  color: var(--k-ink);
+  font-weight: 600;
+  box-shadow: 0 1px 2px rgba(23, 41, 66, 0.12);
 }
 .vendidosLista {
   display: flex;
@@ -641,9 +607,9 @@
   font-weight: 600;
 }
 .progresoPista {
-  height: 10px;
+  height: 8px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.8);
+  background: var(--k-track);
   overflow: hidden;
 }
 .progresoBarra {
@@ -662,7 +628,7 @@
 .vendidosNota {
   margin-top: 22px;
   padding-top: 16px;
-  border-top: 1px solid #dce8e1;
+  border-top: 1px solid var(--k-card-border);
   color: var(--k-ink-faint);
   font-size: 12px;
   line-height: 1.5;
@@ -679,7 +645,6 @@
   border: 1px solid var(--k-card-border);
   border-radius: 16px;
   background: #fff;
-  box-shadow: var(--k-shadow-card);
 }
 .donutCabecera {
   display: flex;
@@ -694,10 +659,8 @@
 }
 .donutNota {
   color: var(--k-ink-ghost);
-  font-size: 10.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 500;
 }
 .donutCuerpo {
   display: flex;
@@ -751,12 +714,11 @@
   gap: 2px;
   padding: 7px 11px;
   border-radius: 9px;
-  background: #212e24;
+  background: var(--k-ink);
   color: #fff;
   text-align: center;
   white-space: nowrap;
   pointer-events: none;
-  box-shadow: 0 8px 20px rgba(33, 46, 36, 0.28);
   animation: donutTipIn 0.12s ease-out;
 }
 .donutTipLabel {
@@ -823,6 +785,12 @@
   background: var(--c);
   transition: transform 0.15s ease;
 }
+.leyenda,
+.leyendaBloques {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 .leyenda li,
 .leyendaBloques li {
   cursor: pointer;
@@ -841,11 +809,11 @@
   color: var(--k-ink);
 }
 .leyendaMuted {
-  color: #9aaba1;
+  color: var(--k-ink-ghost);
 }
 .leyendaMuted .leyendaLabel,
 .leyendaMuted .leyendaValor {
-  color: #9aaba1;
+  color: var(--k-ink-ghost);
 }
 
 /* Leyenda en bloques (cobros, modalidad) */
@@ -896,7 +864,6 @@
   border: 1px solid var(--k-card-border);
   border-radius: 16px;
   background: #fff;
-  box-shadow: var(--k-shadow-card);
   overflow: hidden;
 }
 .colaCabecera {
@@ -907,13 +874,13 @@
   padding: 20px 24px 16px;
 }
 .colaTitulo {
-  font-size: 19px;
-  font-weight: 700;
+  font-size: 16px;
+  font-weight: 600;
   letter-spacing: -0.01em;
   color: var(--k-ink);
 }
 .colaSub {
-  margin-top: 4px;
+  margin-top: 2px;
   color: var(--k-ink-faint);
   font-size: 13px;
 }
@@ -949,20 +916,20 @@
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  height: 40px;
-  padding: 0 16px;
-  border: 1px solid var(--k-sage-border);
-  border-radius: 13px;
-  background: #fff;
+  height: 36px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--k-track);
   color: var(--k-ink-soft);
   font: inherit;
-  font-size: 13.5px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
 }
 .colaTab:hover {
-  border-color: var(--k-sage);
+  background: #e3e4e6;
 }
 .colaTabActiva {
   background: var(--k-ink);
@@ -983,20 +950,20 @@
 }
 /* Conteo con color semántico cuando la pestaña está inactiva. */
 .count_todos {
-  background: #eef1ef;
-  color: #5a6b60;
+  background: #fff;
+  color: var(--k-ink-muted);
 }
 .count_urgentes {
   background: var(--k-coral);
   color: #fff;
 }
 .count_pendientes {
-  background: var(--k-gold);
-  color: #3a2e0f;
+  background: var(--k-gold-soft);
+  color: var(--k-gold-text);
 }
 .count_preparando {
-  background: #cfe7d8;
-  color: #2f6b4d;
+  background: var(--k-sage-soft);
+  color: var(--k-sage);
 }
 /* En la pestaña activa (fondo oscuro) el conteo pasa a chip translúcido. */
 .colaTabActiva .colaTabCount {
@@ -1015,7 +982,7 @@
   max-height: 372px; /* ~6 filas visibles; el resto se scrollea */
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--k-sage-border) transparent;
+  scrollbar-color: #d3d8e0 transparent;
   overscroll-behavior: contain;
 }
 .colaLista::-webkit-scrollbar {
@@ -1026,7 +993,7 @@
 }
 .colaLista::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: var(--k-sage-border);
+  background: #d3d8e0;
 }
 .colaVacioFiltro {
   padding: 22px 24px;
@@ -1050,13 +1017,13 @@
   border-bottom: 0;
 }
 .colaFila:hover {
-  background: rgba(242, 247, 244, 0.55);
+  background: #f9fafb;
 }
 .colaFilaUrgente {
-  background: #fdf9ee;
+  background: #fffaf0;
 }
 .colaFilaUrgente:hover {
-  background: #fbf4e2;
+  background: #fff5e2;
 }
 .colaInfo {
   min-width: 0;
@@ -1077,9 +1044,6 @@
   font-weight: 700;
   color: var(--k-ink);
   white-space: nowrap;
-}
-.colaFuego {
-  font-size: 11px;
 }
 .colaTiempo {
   font-size: 12px;
@@ -1114,10 +1078,8 @@
   height: 24px;
   padding: 0 10px;
   border-radius: 8px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 12px;
+  font-weight: 600;
   white-space: nowrap;
 }
 .badgeGold {
@@ -1125,12 +1087,12 @@
   color: var(--k-gold-text);
 }
 .badgeVerde {
-  background: #e8f3ec;
-  color: #2f6b4d;
+  background: var(--k-sage-soft);
+  color: var(--k-sage);
 }
 .badgeNeutro {
-  background: #eef1ef;
-  color: #7a8b80;
+  background: var(--k-track);
+  color: var(--k-ink-faint);
 }
 .colaTotal {
   font-size: 14px;
@@ -1140,10 +1102,10 @@
   text-align: right;
 }
 .colaBoton {
-  height: 40px;
+  height: 38px;
   padding: 0 12px;
-  border: 1.5px solid transparent;
-  border-radius: 11px;
+  border: 1px solid transparent;
+  border-radius: 10px;
   font: inherit;
   font-size: 13px;
   font-weight: 600;
@@ -1156,21 +1118,15 @@
   cursor: wait;
   opacity: 0.6;
 }
-/* Preparar: acción principal → negro sólido. */
-.botonPreparar {
-  background: var(--k-ink);
-  color: #fff;
-}
-.botonPreparar:hover:not(:disabled) {
-  background: #0f1712;
-}
-/* Marcar listo: avance del retiro → verde sólido. */
+/* Preparar / Marcar listo: acción principal → azul sólido. */
+.botonPreparar,
 .botonListo {
-  background: #46b06f;
+  background: var(--k-sage);
   color: #fff;
 }
+.botonPreparar:hover:not(:disabled),
 .botonListo:hover:not(:disabled) {
-  filter: brightness(0.96);
+  background: #284aae;
 }
 /* Marcar enviado / Entregar: secundarios → contorno. */
 .botonEnviar,
@@ -1181,7 +1137,7 @@
 }
 .botonEnviar:hover:not(:disabled),
 .botonEntregar:hover:not(:disabled) {
-  background: #f4f7f5;
+  background: #f6f7f9;
 }
 .sinAccion {
   color: var(--k-ink-ghost);
@@ -1198,20 +1154,17 @@
   display: flex;
   flex-direction: column;
   padding: 20px;
-  border: 1px solid var(--k-sage-border);
+  border: 1px solid var(--k-card-border);
   border-radius: 16px;
-  background: var(--k-sage-soft);
+  background: #fff;
 }
 .badgeStock {
-  padding: 2px 8px;
-  border: 1px solid var(--k-coral-border);
-  border-radius: 999px;
+  padding: 3px 9px;
+  border-radius: 8px;
   background: var(--k-coral-soft);
-  color: var(--k-coral);
-  font-size: 10.5px;
+  color: var(--k-coral-ink);
+  font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
 }
 .reponerLista {
   display: flex;
@@ -1220,7 +1173,7 @@
   max-height: 372px;
   overflow-y: auto;
   scrollbar-width: thin;
-  scrollbar-color: var(--k-sage-border) transparent;
+  scrollbar-color: #d3d8e0 transparent;
   overscroll-behavior: contain;
 }
 .reponerLista::-webkit-scrollbar {
@@ -1231,19 +1184,17 @@
 }
 .reponerLista::-webkit-scrollbar-thumb {
   border-radius: 999px;
-  background: var(--k-sage-border);
+  background: #d3d8e0;
 }
 .reponerAgotadoCard {
   padding: 16px;
-  border: 1px solid #f0d4cf;
   border-radius: 12px;
-  background: var(--k-coral-soft);
+  background: #f6f7f9;
 }
 .reponerBajoCard {
   padding: 16px;
-  border: 1px solid var(--k-sage-border);
   border-radius: 12px;
-  background: #fff;
+  background: #f6f7f9;
 }
 .reponerNombre {
   color: var(--k-ink);
@@ -1257,13 +1208,13 @@
   gap: 5px;
   margin-top: 6px;
   color: var(--k-coral);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
 }
 .reponerBajo {
   margin-top: 6px;
-  color: #b08d3a;
-  font-size: 11.5px;
+  color: var(--k-gold-text);
+  font-size: 12px;
   font-weight: 500;
 }
 .reponerBotonCoral,
@@ -1275,7 +1226,7 @@
   width: 100%;
   height: 36px;
   margin-top: 12px;
-  border-radius: 999px;
+  border-radius: 10px;
   font-size: 12.5px;
   font-weight: 600;
   text-decoration: none;
@@ -1283,17 +1234,20 @@
 }
 .reponerBotonCoral {
   border: 0;
-  background: var(--k-coral);
+  background: var(--k-sage);
   color: #fff;
-  box-shadow: var(--k-shadow-coral);
+}
+.reponerBotonCoral:hover {
+  background: #284aae;
 }
 .reponerBotonOutline {
-  border: 1px solid var(--k-sage);
+  border: 1px solid #d3d8e0;
   background: #fff;
-  color: var(--k-sage);
+  color: var(--k-ink);
 }
 .reponerBotonOutline:hover {
-  background: var(--k-sage-soft);
+  border-color: var(--k-sage);
+  color: var(--k-sage);
 }
 .reponerVerTodo {
   display: inline-flex;
@@ -1330,7 +1284,7 @@
   min-height: 36px;
   padding: 0 14px;
   border: 1px solid var(--k-sage-border);
-  border-radius: 999px;
+  border-radius: 10px;
   background: #fff;
   font: inherit;
   font-size: 13px;
@@ -1390,17 +1344,6 @@
 }
 .donuts > *:nth-child(3) {
   animation-delay: 0.16s;
-}
-
-/* Realce al pasar el cursor sobre las tarjetas-tile. */
-.kpi,
-.donutCard {
-  transition: box-shadow 0.2s ease, transform 0.2s ease;
-}
-.kpi:hover,
-.donutCard:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 30px rgba(61, 122, 93, 0.12);
 }
 
 /* Accesibilidad: quien pide menos movimiento ve el estado final sin animación. */

@@ -7,6 +7,7 @@ import {
   listarDireccionesCuenta,
 } from "../services/cuentaApi.js";
 import styles from "./Direcciones.module.css";
+import Icono from "../components/Icono.jsx";
 
 const DIRECCION_INICIAL = {
   etiqueta: "",
@@ -223,7 +224,7 @@ export default function Direcciones() {
                 <h2 id="titulo-direccion">{enEdicion ? "Editar dirección" : "Agregar dirección"}</h2>
               </div>
               <button type="button" className={styles.cerrarModal} onClick={cerrarFormulario} aria-label="Cerrar formulario">
-                <i className="fa-solid fa-xmark" aria-hidden="true" />
+                <Icono nombre="cerrar" />
               </button>
             </div>
 

@@ -155,11 +155,23 @@
   justify-items: center;
   width: clamp(92px, 7.3vw, 137px);
   aspect-ratio: 1;
-  border-radius: 50%;
+  /* Forma de burbuja: casi círculo, con los radios apenas desiguales. */
+  border-radius: 62% 38% 54% 46% / 44% 58% 42% 56%;
   background: #fff;
+  box-shadow: 0 6px 18px rgba(23, 41, 66, 0.08);
   color: var(--hero-tinta);
   line-height: 1.2;
   text-align: center;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .burbuja {
+    animation: burbuja 6s ease-in-out infinite alternate;
+  }
+}
+@keyframes burbuja {
+  to {
+    border-radius: 42% 58% 46% 54% / 58% 44% 56% 42%;
+  }
 }
 .burbuja strong {
   color: #e0604f;

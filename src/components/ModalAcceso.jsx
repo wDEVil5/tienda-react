@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { Login, Registro } from "../pages/Acceso.jsx";
 import styles from "./ModalAcceso.module.css";
+import Icono from "./Icono.jsx";
 
 // Capa de acceso para visitantes: reutiliza el formulario y contrato de sesión
 // de /login, por lo que no crea un segundo flujo de autenticación que mantener.
@@ -50,7 +51,7 @@ function ModalAcceso({ alCerrar, alCompletar, modoInicial = "login", mensaje = "
         </header>
         {mensaje && (
           <p className={styles.aviso} role="status">
-            <i className="fa-solid fa-circle-info" aria-hidden="true" /> {mensaje}
+            <Icono nombre="info" /> {mensaje}
           </p>
         )}
         <div

@@ -18,15 +18,14 @@
   justify-items: center;
 }
 .accesoCaja h1 {
-  font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 400;
+  font-weight: 700;
 }
 .accesoCaja button {
   min-height: 40px;
   padding: 0 16px;
   border: 1px solid var(--color-acento);
-  border-radius: var(--radio-control);
+  border-radius: 12px;
   background: var(--color-acento);
   color: #fff;
   font: inherit;
@@ -37,6 +36,7 @@
 .pagina {
   padding: clamp(20px, 3vw, 34px);
   max-width: 720px;
+  font-family: var(--font-nav);
 }
 
 /* Cabecera de identidad: avatar con inicial + nombre + email + rol. */
@@ -53,10 +53,10 @@
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: var(--color-acento);
+  background: var(--color-texto);
   color: #fff;
-  font-family: var(--font-display);
-  font-size: 26px;
+  font-size: 24px;
+  font-weight: 700;
 }
 .identidad {
   display: flex;
@@ -65,9 +65,9 @@
   min-width: 0;
 }
 .nombre {
-  font-family: var(--font-display);
   font-size: 26px;
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 .email {
   color: var(--color-texto-suave);
@@ -76,17 +76,18 @@
 .rolBadge {
   align-self: flex-start;
   padding: 3px 10px;
-  border-radius: var(--radio-badge);
+  border-radius: 8px;
   background: var(--color-acento-bg);
   color: var(--color-acento);
-  font-size: 11px;
+  font-size: 12px;
+  font-weight: 600;
 }
 
 /* Tarjeta de seguridad. */
 .tarjeta {
-  padding: 22px;
+  padding: 24px;
   border: 1px solid var(--color-borde);
-  border-radius: var(--radio-tarjeta);
+  border-radius: 16px;
   background: var(--color-superficie);
 }
 .tarjeta + .tarjeta {
@@ -94,9 +95,9 @@
 }
 .tarjetaTitulo {
   margin-bottom: 16px;
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 400;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 /* Form de cambio de contraseña. */
 .formulario {
@@ -109,22 +110,25 @@
   gap: 5px;
 }
 .campo span {
-  color: var(--color-texto-2);
-  font-size: 12.5px;
+  color: var(--color-texto);
+  font-size: 13px;
+  font-weight: 600;
 }
 .campo input {
-  min-height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-superficie);
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: #f4f5f7;
   color: var(--color-texto);
   font: inherit;
   font-size: 14px;
 }
 .campo input:focus-visible {
-  outline: 2px solid var(--color-acento);
-  outline-offset: 1px;
+  outline: 0;
+  border-color: var(--color-acento);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(49, 88, 201, 0.14);
 }
 .formAcciones {
   display: flex;
@@ -133,19 +137,20 @@
   margin-top: 2px;
 }
 .botonGuardar {
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 42px;
+  padding: 0 20px;
   border: 1px solid var(--color-acento);
-  border-radius: var(--radio-control);
+  border-radius: 12px;
   background: var(--color-acento);
   color: #fff;
   font: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
 }
 .botonGuardar:hover {
-  filter: brightness(0.96);
+  background: #284aae;
+  border-color: #284aae;
 }
 .botonGuardar:disabled {
   cursor: wait;
@@ -162,7 +167,7 @@
 .separador {
   margin: 22px 0;
   border: 0;
-  border-top: 1px solid var(--color-borde-2);
+  border-top: 1px solid var(--color-borde);
 }
 
 .fila {
@@ -177,6 +182,7 @@
 .filaTitulo {
   color: var(--color-texto);
   font-size: 14px;
+  font-weight: 600;
 }
 .filaNota {
   margin-top: 2px;
@@ -185,10 +191,10 @@
 }
 .botonSalir {
   flex: 0 0 auto;
-  min-height: 40px;
-  padding: 0 16px;
+  min-height: 42px;
+  padding: 0 18px;
   border: 1px solid var(--color-borde-3);
-  border-radius: var(--radio-control);
+  border-radius: 12px;
   background: var(--color-superficie);
   color: var(--color-oferta);
   font: inherit;

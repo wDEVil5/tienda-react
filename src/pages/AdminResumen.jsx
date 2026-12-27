@@ -91,14 +91,6 @@ function textoVariacion(valor, comparacion) {
 
 /* ---------- Iconos inline (sin lucide) ---------- */
 
-function IconoChevron({ className }) {
-  return (
-    <svg className={className} width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M6 9l6 6 6-6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
-    </svg>
-  );
-}
-
 function IconoFlecha() {
   return (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
@@ -302,8 +294,8 @@ function GraficoVentas({ serie }) {
             >
               <defs>
                 <linearGradient id="ventasArea" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#3d7a5d" stopOpacity="0.28" />
-                  <stop offset="100%" stopColor="#3d7a5d" stopOpacity="0.02" />
+                  <stop offset="0%" stopColor="#3158c9" stopOpacity="0.16" />
+                  <stop offset="100%" stopColor="#3158c9" stopOpacity="0" />
                 </linearGradient>
               </defs>
 
@@ -512,12 +504,12 @@ const FLUJO_ESTADOS = [
 ];
 const ETIQUETA_ESTADO = Object.fromEntries(FLUJO_ESTADOS.map((e) => [e.clave, e.etiqueta]));
 const COLOR_ESTADO = {
-  PENDIENTE: "#c4a35a",
-  PREPARANDO: "#3d7a5d",
-  LISTO_PARA_RETIRO: "#6baf8d",
-  ENVIADO: "#8fb8a2",
-  ENTREGADO: "#a8c4b4",
-  CANCELADO: "#e0d6d2",
+  PENDIENTE: "#e0a73a",
+  PREPARANDO: "#3158c9",
+  LISTO_PARA_RETIRO: "#6d8ce0",
+  ENVIADO: "#a3b6ee",
+  ENTREGADO: "#2f9e6e",
+  CANCELADO: "#d5d9e0",
 };
 const CLASE_BADGE = {
   PENDIENTE: styles.badgeGold,
@@ -528,8 +520,7 @@ const CLASE_BADGE = {
   CANCELADO: styles.badgeNeutro,
 };
 // El botón de acción se estiliza según la variante de avance (no todos iguales):
-// "Preparar" resalta como acción principal (negro), "Marcar listo" es el avance
-// del retiro (verde) y "Marcar enviado"/"Entregar" son secundarios (contorno).
+// "Preparar" y "Marcar listo" son la acción principal (azul) y "Marcar enviado"/"Entregar" son secundarios (contorno).
 const CLASE_ACCION_BTN = {
   preparar: styles.botonPreparar,
   listo: styles.botonListo,
@@ -759,7 +750,7 @@ function DonutCobros({ cobros }) {
     {
       clave: "aprobado",
       etiqueta: "Cobrado",
-      color: "#3d7a5d",
+      color: "#3158c9",
       valor: cobros.aprobado.monto,
       valorTexto: MONEDA_CLP.format(cobros.aprobado.monto),
       sub: `${cobros.aprobado.cantidad} ${cobros.aprobado.cantidad === 1 ? "pago" : "pagos"}`,
@@ -767,7 +758,7 @@ function DonutCobros({ cobros }) {
     {
       clave: "pendiente",
       etiqueta: "Por cobrar",
-      color: "#c4a35a",
+      color: "#e0a73a",
       valor: cobros.pendiente.monto,
       valorTexto: MONEDA_CLP.format(cobros.pendiente.monto),
       sub: `${cobros.pendiente.cantidad} ${cobros.pendiente.cantidad === 1 ? "pago" : "pagos"}`,
@@ -792,7 +783,7 @@ function DonutModalidad({ modalidad, periodo }) {
     {
       clave: "retiro",
       etiqueta: "Retiro en tienda",
-      color: "#3d7a5d",
+      color: "#3158c9",
       valor: modalidad.retiro,
       valorTexto: MONEDA_CLP.format(modalidad.retiro),
       muted: modalidad.retiro === 0,
@@ -800,7 +791,7 @@ function DonutModalidad({ modalidad, periodo }) {
     {
       clave: "despacho",
       etiqueta: "Despacho a domicilio",
-      color: "#a8c4b4",
+      color: "#a3b6ee",
       valor: modalidad.despacho,
       valorTexto: MONEDA_CLP.format(modalidad.despacho),
       muted: modalidad.despacho === 0,
@@ -854,7 +845,7 @@ function PanelRequierenAccion({ pedidos, onAccion, cambiandoId, errorAccion }) {
       </div>
 
       {pedidos.length === 0 ? (
-        <p className={styles.panelVacioPad}>Todo al día — no hay pedidos por atender. 🎉</p>
+        <p className={styles.panelVacioPad}>Todo al día — no hay pedidos por atender.</p>
       ) : (
         <>
           <div className={styles.colaTabs} role="tablist" aria-label="Filtrar la cola">
@@ -892,11 +883,6 @@ function PanelRequierenAccion({ pedidos, onAccion, cambiandoId, errorAccion }) {
                       <div className={styles.colaLinea1}>
                         <span className={styles.colaNumero}>
                           {referencia(pedido.numero)}
-                          {urgente && (
-                            <span className={styles.colaFuego} aria-hidden="true">
-                              🔥
-                            </span>
-                          )}
                         </span>
                         <span className={urgente ? styles.colaTiempoUrgente : styles.colaTiempo}>
                           {"· "}
@@ -959,7 +945,7 @@ function PanelPorReponer({ productos }) {
       </div>
 
       {productos.length === 0 ? (
-        <p className={styles.panelVacio}>Todo con stock sano. 👍</p>
+        <p className={styles.panelVacio}>Todo con stock sano.</p>
       ) : (
         <div className={styles.reponerLista}>
           {productos.map((producto) =>
@@ -1215,7 +1201,6 @@ export default function AdminResumen() {
                       </option>
                     ))}
                   </select>
-                  <IconoChevron className={styles.selectorChevron} />
                 </label>
                 <button
                   type="button"
@@ -1262,29 +1247,23 @@ export default function AdminResumen() {
                   <span className={styles.atencionLabel}>Atención hoy</span>
                   {resumen.pedidos.pendientesPreparar > 0 && (
                     <Link className={styles.chipSage} to="/admin/pedidos?estado=PENDIENTE">
-                      <span className={styles.chipPunto} />
                       {resumen.pedidos.pendientesPreparar} preparar
                     </Link>
                   )}
                   {resumen.stockCritico > 0 && (
                     <button type="button" className={styles.chipCoral} onClick={irAReponer}>
-                      <span className={styles.chipPunto} />
                       {resumen.stockCritico} stock
                     </button>
                   )}
                   {resumen.cobros.pendiente.monto > 0 && (
                     <span className={styles.chipGold}>
-                      <span className={styles.chipPunto} />
                       Por cobrar {MONEDA_CLP.format(resumen.cobros.pendiente.monto)}
                     </span>
                   )}
                   {resumen.pedidos.pendientesPreparar === 0 &&
                     resumen.stockCritico === 0 &&
                     resumen.cobros.pendiente.monto === 0 && (
-                      <span className={styles.chipSageEstatico}>
-                        <span className={styles.chipPunto} />
-                        Todo al día 🎉
-                      </span>
+                      <span className={styles.chipSageEstatico}>Todo al día</span>
                     )}
                 </div>
 
@@ -1300,7 +1279,7 @@ export default function AdminResumen() {
                           id="ventas"
                           serie={serieDiaria.map((dia) => dia.monto)}
                           fechas={fechasDiarias}
-                          color={ventasVar.tono === "down" ? "#e06b5e" : "#3d7a5d"}
+                          color={ventasVar.tono === "down" ? "#d64545" : "#3158c9"}
                           formato={montoCorto}
                         />
                       )
@@ -1318,7 +1297,7 @@ export default function AdminResumen() {
                           id="pedidos"
                           serie={serieDiaria.map((dia) => dia.pedidos)}
                           fechas={fechasDiarias}
-                          color="#3d7a5d"
+                          color="#3158c9"
                           formato={(v) => `${v} ped.`}
                         />
                       )
@@ -1341,7 +1320,7 @@ export default function AdminResumen() {
                           id="ticket"
                           serie={serieDiaria.map((dia) => dia.ticket)}
                           fechas={fechasDiarias}
-                          color={ticketVar.tono === "down" ? "#e06b5e" : "#3d7a5d"}
+                          color={ticketVar.tono === "down" ? "#d64545" : "#3158c9"}
                           formato={montoCorto}
                         />
                       )

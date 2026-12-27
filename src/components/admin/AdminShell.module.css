@@ -1,206 +1,251 @@
+/* Marco del panel. Claro y minimalista, con el mismo lenguaje que la tienda:
+   azul #3158c9, marino #172942, Inter y radios generosos.
+   Los tokens se remapean aquí para que las 19 pantallas del panel hereden el
+   estilo sin reescribir cada archivo: lo que usa var(--color-*) cambia solo. */
 .pantalla {
-  width: 100%;
-  min-width: 900px;
-  height: 100vh;
+  --color-texto: #172942;
+  --color-texto-2: #3d4a5c;
+  --color-texto-suave: #586575;
+  --color-texto-tenue: #8490a0;
+  --color-borde: #e6e8ec;
+  --color-borde-2: #eef0f3;
+  --color-borde-3: #dcdfe5;
+  --color-fondo: #f6f7f9;
+  --color-superficie: #fff;
+  --color-crudo: #f1f2f4;
+  --color-acento: #3158c9;
+  --color-acento-claro: #a8b9ff;
+  --color-acento-bg: #eef2fd;
+  --font-display: var(--font-nav);
+  --font-mono: var(--font-nav);
+  --radio-control: 10px;
+  --radio-campo: 10px;
+  --radio-caja: 12px;
+  --radio-tarjeta: 16px;
+
   display: flex;
+  width: 100%;
+  min-width: 760px;
+  height: 100vh;
   overflow: hidden;
   background: var(--color-fondo);
+  color: var(--color-texto);
+  font-family: var(--font-nav);
 }
 
+/* ---------- Barra lateral ---------- */
 .sidebar {
-  width: 186px;
-  flex: 0 0 auto;
   display: flex;
+  width: 232px;
+  flex: 0 0 auto;
   flex-direction: column;
-  gap: 18px;
-  padding: 20px 14px;
-  background: var(--color-texto);
+  gap: 8px;
+  padding: 22px 14px 14px;
+  overflow-y: auto;
+  border-right: 1px solid var(--color-borde);
+  background: #fff;
 }
 
 .marca {
-  padding: 0 12px;
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: 18px;
-  line-height: 1.2;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px 14px;
+  color: var(--color-texto);
   text-decoration: none;
 }
 
-.marca em {
-  color: var(--color-acento-claro);
-  font-style: italic;
+.marcaNombre {
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: -.03em;
+}
+
+.marcaEtiqueta {
+  color: var(--color-texto-tenue);
+  font-size: 14px;
+  font-weight: 500;
 }
 
 .navegacion {
   display: flex;
   flex-direction: column;
-  gap: 2px;
+  gap: 18px;
 }
 
-.enlaceActivo,
-.enlace,
-.enlacePendiente {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  width: 100%;
-  min-height: 38px;
-  padding: 9px 12px;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  font: inherit;
-  font-size: 13px;
-  text-align: left;
-}
+.grupo { display: flex; flex-direction: column; gap: 2px; }
 
-/* Icono de la sección: hereda el color del texto (activo/enlace/pendiente). */
-.navIcono {
-  flex: 0 0 auto;
-  opacity: 0.85;
-}
-
-.enlaceActivo {
-  background: rgba(255, 255, 255, 0.1);
-  color: #fff;
+.grupoTitulo {
+  margin: 0;
+  padding: 0 10px 6px;
+  color: var(--color-texto-tenue);
+  font-size: 12.5px;
   font-weight: 500;
 }
 
-.enlacePendiente {
-  color: #a5a29a;
-}
-
-.enlacePendiente:disabled {
-  cursor: not-allowed;
-  opacity: 1;
-}
-
-/* Sección implementada pero no activa: navega, con contraste mayor que las
-   pendientes y realce al pasar el cursor. */
-.enlace {
-  color: #cfccc4;
+.enlace,
+.enlaceActivo {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  width: 100%;
+  min-height: 40px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--color-texto-suave);
   cursor: pointer;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  transition: background-color .14s ease, color .14s ease;
 }
 
-.enlace:hover {
-  background: rgba(255, 255, 255, 0.06);
-  color: #fff;
+.enlace:hover { background: var(--color-crudo); color: var(--color-texto); }
+
+/* Activo: fondo gris suave y texto marino; solo el ícono lleva el azul. */
+.enlaceActivo {
+  background: var(--color-crudo);
+  color: var(--color-texto);
+  font-weight: 600;
+  cursor: default;
 }
 
-/* Chip de perfil del staff (arriba del menú): avatar con inicial + nombre + rol.
-   Lleva a /admin/cuenta. */
-.perfilChip,
-.perfilChipActivo {
+.enlaceActivo .navIcono { color: var(--color-acento); }
+
+.navIcono { flex: 0 0 auto; font-size: 19px; }
+
+.enlace:focus-visible,
+.perfil:focus-visible,
+.tienda:focus-visible,
+.marca:focus-visible {
+  outline: 2px solid var(--color-acento);
+  outline-offset: 2px;
+}
+
+/* ---------- Pie: tienda y perfil ---------- */
+.pie {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid var(--color-borde);
+}
+
+/* "Ver la tienda" es un enlace más del menú, sin adornos. */
+.tienda {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 40px;
+  padding: 0 10px;
+  border-radius: 10px;
+  color: var(--color-texto-suave);
+  font-size: 14px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color .14s ease, color .14s ease;
+}
+
+.tienda:hover { background: var(--color-crudo); color: var(--color-texto); }
+
+.tiendaTexto { flex: 1; }
+
+.perfil,
+.perfilActivo {
   display: flex;
   align-items: center;
   gap: 10px;
   width: 100%;
   padding: 8px 10px;
   border: 0;
-  border-radius: 10px;
+  border-radius: 12px;
   background: transparent;
+  cursor: pointer;
   font: inherit;
   text-align: left;
-  cursor: pointer;
+  transition: background-color .14s ease;
 }
-.perfilChip:hover {
-  background: rgba(255, 255, 255, 0.06);
-}
-.perfilChipActivo {
-  background: rgba(255, 255, 255, 0.1);
-  cursor: default;
-}
+
+.perfil:hover { background: var(--color-crudo); }
+.perfilActivo { background: var(--color-crudo); cursor: default; }
+
 .perfilAvatar {
-  flex: 0 0 auto;
+  display: grid;
   width: 34px;
   height: 34px;
-  display: grid;
+  flex: 0 0 auto;
   place-items: center;
   border-radius: 50%;
-  background: var(--color-acento);
+  background: var(--color-texto);
   color: #fff;
-  font-family: var(--font-display);
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: 600;
 }
-.perfilInfo {
-  display: flex;
-  flex-direction: column;
-  gap: 1px;
-  min-width: 0;
-}
+
+.perfilInfo { display: flex; min-width: 0; flex-direction: column; gap: 1px; }
+
 .perfilNombre {
   overflow: hidden;
-  color: #fff;
-  font-size: 13px;
+  color: var(--color-texto);
+  font-size: 13.5px;
+  font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.perfilRol {
-  color: #a5a29a;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: 0.04em;
-}
 
-/* Tarjeta al fondo del sidebar: identidad de la tienda + acceso al storefront
-   público (abre en otra pestaña, sin perder la sesión del panel). */
-.tiendaCard {
-  margin-top: auto;
-  display: block;
-  padding: 12px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 10px;
-  background: rgba(255, 255, 255, 0.06);
-  text-decoration: none;
-}
-.tiendaCard:hover {
-  background: rgba(255, 255, 255, 0.1);
-}
-.tiendaEyebrow {
-  display: block;
-  color: rgba(255, 255, 255, 0.4);
-  font-family: var(--font-mono);
-  font-size: 10px;
-  font-weight: 500;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-}
-.tiendaNombre {
-  display: block;
-  margin-top: 4px;
-  color: rgba(255, 255, 255, 0.9);
-  font-size: 13px;
-  font-weight: 500;
-}
-.tiendaEstado {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 7px;
-  color: var(--color-acento-claro);
-  font-size: 11px;
-}
-.tiendaPunto {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-acento-claro);
-  box-shadow: 0 0 0 3px rgba(143, 199, 168, 0.18);
-}
-.tiendaFlecha {
-  margin-left: auto;
-  color: rgba(255, 255, 255, 0.5);
-}
-.tiendaCard:hover .tiendaFlecha {
-  color: rgba(255, 255, 255, 0.85);
-}
+.perfilRol { color: var(--color-texto-tenue); font-size: 12px; text-transform: capitalize; }
 
+/* ---------- Contenido ---------- */
 .contenido {
+  display: flex;
   min-width: 0;
   flex: 1;
-  display: flex;
   flex-direction: column;
   overflow-y: auto;
   background: var(--color-fondo);
+}
+
+/* Tablet: la barra se reduce a íconos (el nombre queda en el tooltip). */
+@media (max-width: 1099px) {
+  .sidebar { width: 72px; align-items: center; padding: 18px 10px 12px; }
+  .marca { padding: 0 0 12px; }
+  .marcaNombre,
+  .grupoTitulo,
+  .enlaceTexto,
+  .tiendaTexto,
+  .perfilInfo,
+  .marcaEtiqueta { display: none; }
+  .navegacion { align-items: center; gap: 12px; }
+  .grupo { align-items: center; }
+  .enlace,
+  .enlaceActivo { width: 44px; justify-content: center; padding: 0; }
+  .navIcono { font-size: 20px; }
+  .pie { align-items: center; }
+  .tienda { width: 44px; justify-content: center; padding: 0; }
+  .perfil,
+  .perfilActivo { width: 44px; justify-content: center; padding: 6px 0; }
+}
+
+/* En tablet el marcador de marca muestra solo una "S". */
+@media (max-width: 1099px) {
+  .marca::before {
+    display: grid;
+    width: 38px;
+    height: 38px;
+    place-items: center;
+    border-radius: 12px;
+    background: var(--color-texto);
+    color: #fff;
+    font-size: 17px;
+    font-weight: 700;
+    content: "S";
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enlace, .enlaceActivo, .tienda, .perfil { transition: none; }
 }

@@ -18,9 +18,8 @@
   justify-items: center;
 }
 .accesoCaja h1 {
-  font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 400;
+  font-weight: 700;
 }
 .accesoCaja button {
   min-height: 40px;
@@ -37,14 +36,15 @@
 .pagina {
   padding: clamp(20px, 3vw, 34px);
   max-width: 920px;
+  font-family: var(--font-nav);
 }
 .cabecera {
   margin-bottom: 22px;
 }
 .titulo {
-  font-family: var(--font-display);
-  font-size: 30px;
-  font-weight: 400;
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 .subtitulo {
   margin-top: 6px;
@@ -61,9 +61,9 @@
 }
 
 .tarjeta {
-  padding: 22px;
+  padding: 24px;
   border: 1px solid var(--color-borde);
-  border-radius: var(--radio-tarjeta);
+  border-radius: 16px;
   background: var(--color-superficie);
 }
 .tarjetaCabecera {
@@ -74,9 +74,9 @@
   margin-bottom: 16px;
 }
 .tarjetaTitulo {
-  font-family: var(--font-display);
-  font-size: 18px;
-  font-weight: 400;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .tarjeta > .tarjetaTitulo {
   margin-bottom: 16px;
@@ -104,45 +104,48 @@
   min-width: 0;
 }
 .campo > span {
-  color: var(--color-texto-2);
-  font-size: 12.5px;
+  color: var(--color-texto);
+  font-size: 13px;
+  font-weight: 600;
 }
 .campo input {
-  min-height: 40px;
-  padding: 0 12px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-superficie);
+  min-height: 44px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: #f4f5f7;
   color: var(--color-texto);
   font: inherit;
   font-size: 14px;
 }
 .campo input:focus-visible {
-  outline: 2px solid var(--color-acento);
-  outline-offset: 1px;
+  outline: 0;
+  border-color: var(--color-acento);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(49, 88, 201, 0.14);
 }
 .ayuda {
   color: var(--color-texto-tenue);
-  font-size: 11.5px;
+  font-size: 12.5px;
   line-height: 1.4;
 }
 
 /* Tarifas por comuna. */
 .botonAgregar {
-  min-height: 34px;
+  min-height: 36px;
   padding: 0 14px;
-  border: 1px solid var(--color-acento);
-  border-radius: var(--radio-control);
+  border: 1px solid var(--color-borde-3);
+  border-radius: 10px;
   background: transparent;
-  color: var(--color-acento);
+  color: var(--color-texto);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
 }
 .botonAgregar:hover {
-  background: var(--color-acento-bg);
+  border-color: var(--color-texto);
 }
 .vacio {
   color: var(--color-texto-suave);
@@ -159,11 +162,8 @@
   padding: 0 10px 10px 0;
   border-bottom: 1px solid var(--color-borde-2);
   color: var(--color-texto-tenue);
-  font-family: var(--font-mono);
-  font-size: 11px;
-  font-weight: 400;
-  letter-spacing: 0.05em;
-  text-transform: uppercase;
+  font-size: 12.5px;
+  font-weight: 500;
   text-align: left;
   white-space: nowrap;
 }
@@ -186,12 +186,12 @@
 }
 .inputCelda,
 .inputCeldaNum {
-  min-height: 36px;
+  min-height: 38px;
   width: 100%;
-  padding: 0 10px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-superficie);
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: #f4f5f7;
   color: var(--color-texto);
   font: inherit;
   font-size: 13.5px;
@@ -201,15 +201,17 @@
 }
 .inputCelda:focus-visible,
 .inputCeldaNum:focus-visible {
-  outline: 2px solid var(--color-acento);
-  outline-offset: 1px;
+  outline: 0;
+  border-color: var(--color-acento);
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(49, 88, 201, 0.14);
 }
 .botonQuitar {
-  width: 30px;
-  height: 30px;
-  border: 1px solid var(--color-borde-3);
-  border-radius: var(--radio-control);
-  background: var(--color-superficie);
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--color-crudo);
   color: var(--color-texto-tenue);
   font-size: 13px;
   line-height: 1;
@@ -237,10 +239,10 @@
   background: linear-gradient(to top, var(--color-fondo) 70%, transparent);
 }
 .botonGuardar {
-  min-height: 42px;
-  padding: 0 22px;
+  min-height: 44px;
+  padding: 0 24px;
   border: 1px solid var(--color-acento);
-  border-radius: var(--radio-control);
+  border-radius: 12px;
   background: var(--color-acento);
   color: #fff;
   font: inherit;
@@ -248,8 +250,9 @@
   font-weight: 600;
   cursor: pointer;
 }
-.botonGuardar:hover {
-  filter: brightness(0.96);
+.botonGuardar:hover:not(:disabled) {
+  border-color: #284aae;
+  background: #284aae;
 }
 .botonGuardar:disabled {
   cursor: wait;
@@ -273,10 +276,10 @@
   font-size: 13px;
 }
 .estado button {
-  min-height: 34px;
-  padding: 0 12px;
+  min-height: 36px;
+  padding: 0 14px;
   border: 1px solid var(--color-borde-3);
-  border-radius: var(--radio-control);
+  border-radius: 10px;
   background: var(--color-superficie);
   font: inherit;
   font-size: 13px;

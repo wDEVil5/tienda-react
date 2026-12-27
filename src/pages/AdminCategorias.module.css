@@ -17,9 +17,8 @@
   justify-items: center;
 }
 .accesoCaja h1 {
-  font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 400;
+  font-weight: 700;
 }
 .accesoCaja button {
   min-height: 40px;
@@ -40,22 +39,27 @@
   justify-content: space-between;
   gap: 16px;
   min-height: 76px;
-  padding: 18px 22px;
+  padding: 18px 24px;
   border-bottom: 1px solid var(--color-borde);
+  background: var(--color-superficie);
 }
 .cabecera h1 {
-  font-family: var(--font-display);
   font-size: 24px;
-  font-weight: 400;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 .subtitulo {
   margin-top: 2px;
   color: var(--color-texto-suave);
-  font-size: 12.5px;
+  font-size: 13.5px;
 }
 .contador {
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: var(--color-crudo);
   color: var(--color-texto-suave);
-  font-size: 13px;
+  font-size: 12.5px;
+  font-weight: 500;
 }
 .soloAdmin {
   padding: 34px 22px;
@@ -77,9 +81,10 @@
   display: flex;
   flex-direction: column;
   gap: 8px;
-  padding: 14px;
+  padding: 16px;
   overflow-y: auto;
   border-right: 1px solid var(--color-borde);
+  background: var(--color-superficie);
 }
 .nuevaCat {
   display: flex;
@@ -88,19 +93,19 @@
 .nuevaCat input {
   flex: 1;
   min-width: 0;
-  min-height: 38px;
-  padding: 0 12px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-superficie);
+  min-height: 40px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #f4f5f7;
   font: inherit;
   font-size: 14px;
 }
 .nuevaCat button {
-  min-height: 38px;
-  padding: 0 14px;
+  min-height: 40px;
+  padding: 0 16px;
   border: 1px solid var(--color-acento);
-  border-radius: var(--radio-control);
+  border-radius: 12px;
   background: var(--color-acento);
   color: #fff;
   font: inherit;
@@ -115,48 +120,51 @@
   align-items: center;
   gap: 2px 10px;
   padding: 12px 14px;
-  border: 1px solid var(--color-borde-2);
-  border-radius: var(--radio-tarjeta);
-  background: var(--color-superficie);
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
   font: inherit;
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+  transition: background-color 0.14s ease;
 }
 .fila:hover {
-  border-color: var(--color-texto-tenue);
+  background: #f9fafb;
 }
-.filaActiva {
-  border-color: var(--color-acento);
-  box-shadow: 0 0 0 1px var(--color-acento);
+.filaActiva,
+.filaActiva:hover {
+  background: var(--color-crudo);
 }
 .filaNombre {
   grid-area: nombre;
   color: var(--color-texto);
   font-size: 14px;
-  font-weight: 500;
+  font-weight: 600;
 }
 .filaMeta {
   grid-area: meta;
   color: var(--color-texto-tenue);
-  font-size: 11.5px;
+  font-size: 12px;
 }
 .filaOculta {
   color: var(--color-oferta);
 }
 .filaToggle {
   grid-area: toggle;
-  padding: 5px 10px;
-  border: 1px solid var(--color-borde-3);
-  border-radius: var(--radio-control);
-  background: var(--color-fondo);
+  padding: 5px 11px;
+  border: 0;
+  border-radius: 8px;
+  background: var(--color-superficie);
   color: var(--color-texto-2);
-  font-size: 11.5px;
+  font-size: 12px;
+  font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
 }
+.filaActiva .filaToggle { background: var(--color-superficie); }
+.fila:not(.filaActiva) .filaToggle { background: var(--color-crudo); }
 .filaToggle:hover {
-  border-color: var(--color-texto-tenue);
+  color: var(--color-texto);
 }
 
 /* Detalle: subcategorías (derecha). */
@@ -181,14 +189,13 @@
   margin-bottom: 16px;
 }
 .panelCabecera h2 {
-  font-family: var(--font-display);
-  font-size: 21px;
-  font-weight: 400;
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
 }
 .panelMeta {
   color: var(--color-texto-tenue);
-  font-size: 12.5px;
-  font-family: var(--font-mono);
+  font-size: 13px;
 }
 
 .nuevaSub {
@@ -199,19 +206,19 @@
 .nuevaSub input {
   flex: 1;
   min-width: 0;
-  min-height: 40px;
+  min-height: 42px;
   padding: 0 14px;
   border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
+  border-radius: 12px;
   background: var(--color-superficie);
   font: inherit;
   font-size: 14px;
 }
 .nuevaSub button {
-  min-height: 40px;
-  padding: 0 18px;
+  min-height: 42px;
+  padding: 0 20px;
   border: 1px solid var(--color-acento);
-  border-radius: var(--radio-control);
+  border-radius: 12px;
   background: var(--color-acento);
   color: #fff;
   font: inherit;
@@ -233,7 +240,7 @@
   min-height: 34px;
   padding: 0 12px;
   border: 1px solid var(--color-borde-3);
-  border-radius: var(--radio-control);
+  border-radius: 12px;
   background: var(--color-superficie);
   font: inherit;
   font-size: 13px;
@@ -258,14 +265,11 @@
   gap: 8px;
   padding: 0 2px 5px;
   color: var(--color-texto-tenue);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: .04em;
-  text-transform: uppercase;
+  font-size: 12.5px;
 }
 .subBloque {
-  border: 1px solid var(--color-borde-2);
-  border-radius: var(--radio-tarjeta);
+  border: 1px solid var(--color-borde);
+  border-radius: 16px;
   background: var(--color-superficie);
   overflow: hidden;
 }
@@ -284,43 +288,39 @@
   text-align: left;
   cursor: pointer;
 }
-.subResumen:hover { background: var(--color-crudo); }
+.subResumen:hover { background: #f9fafb; }
 .subResumen:focus-visible {
   outline: 2px solid var(--color-acento);
   outline-offset: -2px;
 }
-.subResumenNombre { overflow: hidden; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
-.subResumenMeta { color: var(--color-texto-tenue); font-size: 11.5px; white-space: nowrap; }
+.subResumenNombre { overflow: hidden; font-size: 14.5px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.subResumenMeta { color: var(--color-texto-tenue); font-size: 12.5px; white-space: nowrap; }
 .subResumenEstado {
   display: inline-flex;
   align-items: center;
   gap: 5px;
   color: var(--color-texto-tenue);
-  font-size: 11.5px;
+  font-size: 12.5px;
+  font-weight: 500;
   white-space: nowrap;
 }
-.subResumenEstado > span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--color-texto-tenue);
-}
+.subResumenEstado > span { display: none; }
 .subResumenActiva { color: var(--color-acento); }
-.subResumenActiva > span { background: var(--color-acento); }
 .subChevron {
   display: grid;
   width: 28px;
   height: 28px;
   place-items: center;
-  border: 1px solid var(--color-borde-2);
+  border: 0;
   border-radius: 50%;
-  color: var(--color-texto-tenue);
+  background: var(--color-crudo);
+  color: var(--color-texto-suave);
   font-size: 17px;
   line-height: 1;
   transition: transform .18s ease, border-color .18s ease;
 }
 .subResumen[aria-expanded="true"] .subChevron { transform: rotate(180deg); }
-.subResumen[aria-expanded="true"] .subChevron { border-color: var(--color-acento); color: var(--color-acento); }
+.subResumen[aria-expanded="true"] .subChevron { background: var(--color-acento-bg); color: var(--color-acento); }
 .subContenido { padding: 8px; border-top: 1px solid var(--color-borde-2); }
 .subContenido .subFila {
   padding-bottom: 8px;
@@ -333,10 +333,8 @@
 }
 .hijasTitulo {
   color: var(--color-texto-tenue);
-  font-family: var(--font-mono);
-  font-size: 10.5px;
-  letter-spacing: .05em;
-  text-transform: uppercase;
+  font-size: 12.5px;
+  font-weight: 500;
 }
 .hijaFila,
 .nuevaHija {
@@ -347,25 +345,26 @@
 .hijaFila input,
 .nuevaHija input {
   min-width: 0;
-  min-height: 32px;
-  padding: 0 9px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-fondo);
+  min-height: 34px;
+  padding: 0 10px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #f4f5f7;
   color: var(--color-texto);
   font: inherit;
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .hijaFila input:first-child { text-align: center; }
 .hijaActiva,
 .hijaOculta,
 .hijaEliminar,
 .nuevaHija button {
-  min-height: 32px;
-  padding: 0 10px;
-  border-radius: var(--radio-control);
+  min-height: 34px;
+  padding: 0 11px;
+  border-radius: 10px;
   font: inherit;
-  font-size: 11.5px;
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
 }
 .hijaActiva { border: 1px solid transparent; background: var(--color-acento-bg); color: var(--color-acento); }
@@ -375,25 +374,35 @@
 .nuevaHija button { border: 1px solid var(--color-borde-3); background: var(--color-superficie); color: var(--color-texto-2); }
 .subOrden,
 .subNombre {
-  min-height: 38px;
-  padding: 0 10px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-superficie);
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background: #f4f5f7;
   font: inherit;
   font-size: 14px;
   color: var(--color-texto);
+}
+.subOrden:focus,
+.subNombre:focus,
+.hijaFila input:focus,
+.nuevaHija input:focus {
+  outline: 0;
+  border-color: var(--color-acento);
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(49, 88, 201, 0.14);
 }
 .subOrden {
   text-align: center;
 }
 .subEstado {
-  min-height: 34px;
+  min-height: 36px;
   padding: 0 12px;
-  border-radius: var(--radio-badge);
+  border-radius: 10px;
   border: 1px solid transparent;
   font: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
+  font-weight: 500;
   cursor: pointer;
   white-space: nowrap;
 }
@@ -406,10 +415,10 @@
   color: var(--color-texto-tenue);
 }
 .subGuardar {
-  min-height: 34px;
-  padding: 0 14px;
+  min-height: 36px;
+  padding: 0 16px;
   border: 1px solid var(--color-acento);
-  border-radius: var(--radio-control);
+  border-radius: 10px;
   background: var(--color-acento);
   color: #fff;
   font: inherit;
@@ -422,10 +431,10 @@
   cursor: default;
 }
 .subEliminar {
-  width: 34px;
-  height: 34px;
+  width: 36px;
+  height: 36px;
   border: 1px solid var(--color-borde-3);
-  border-radius: var(--radio-control);
+  border-radius: 10px;
   background: var(--color-superficie);
   color: var(--color-oferta);
   font-size: 13px;
@@ -460,12 +469,14 @@
 }
 .seccionCabecera h3 {
   color: var(--color-texto);
-  font-size: 16px;
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .seccionCabecera p {
   margin-top: 3px;
   color: var(--color-texto-tenue);
-  font-size: 12.5px;
+  font-size: 13px;
 }
 .nuevoAtributo,
 .nuevaOpcion {
@@ -476,28 +487,28 @@
 .nuevoAtributo select,
 .nuevaOpcion input {
   min-width: 0;
-  min-height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--color-borde);
-  border-radius: var(--radio-campo);
-  background: var(--color-superficie);
+  min-height: 38px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 10px;
+  background-color: #f4f5f7;
   color: var(--color-texto);
   font: inherit;
-  font-size: 13px;
+  font-size: 13.5px;
 }
 .nuevoAtributo input,
 .nuevaOpcion input { flex: 1; }
 .nuevoAtributo select { width: 120px; }
 .nuevoAtributo button,
 .nuevaOpcion button {
-  min-height: 36px;
-  padding: 0 12px;
+  min-height: 38px;
+  padding: 0 14px;
   border: 1px solid var(--color-borde-3);
-  border-radius: var(--radio-control);
+  border-radius: 10px;
   background: var(--color-superficie);
   color: var(--color-texto-2);
   font: inherit;
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   cursor: pointer;
 }
@@ -513,9 +524,9 @@
 .atributo {
   display: grid;
   gap: 10px;
-  padding: 12px;
-  border: 1px solid var(--color-borde-2);
-  border-radius: var(--radio-tarjeta);
+  padding: 14px;
+  border: 1px solid var(--color-borde);
+  border-radius: 14px;
   background: var(--color-superficie);
 }
 .atributoCabecera,
@@ -531,7 +542,8 @@
 .atributoCabecera strong {
   display: block;
   color: var(--color-texto);
-  font-size: 13.5px;
+  font-size: 14px;
+  font-weight: 600;
 }
 .atributoCabecera span {
   display: block;
@@ -548,11 +560,11 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 4px 7px 4px 9px;
-  border-radius: var(--radio-control);
+  padding: 5px 8px 5px 10px;
+  border-radius: 8px;
   background: var(--color-crudo);
   color: var(--color-texto-2);
-  font-size: 11.5px;
+  font-size: 12.5px;
 }
 .opcion button {
   width: 17px;

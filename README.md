@@ -38,7 +38,8 @@ construida con Express, PostgreSQL y Prisma. Proyecto personal de aprendizaje.
 ## ✨ Stack
 
 **Frontend** — React 19, React Router, Vite. Hooks, Context API y `useReducer`;
-CSS Modules + design tokens para un sistema visual responsive. Vitest + Testing Library.
+CSS Modules + design tokens para un sistema visual responsive (tipografía Inter, azul
+`#3158c9` sobre tinta `#172942`) y un set de iconos SVG propio (`Icono`). Vitest + Testing Library.
 
 **Backend** — Node.js + Express 5 (API REST), PostgreSQL 16 con Prisma 7 y
 migraciones versionadas, Zod para validar todo contrato de entrada. Argon2id y
@@ -49,8 +50,9 @@ del ID token en el servidor). Cloudinary + Sharp para imágenes y Brandfetch par
 ## 🧩 Funcionalidades
 
 ### 🛍️ Tienda pública
-- Inicio editorial: **carrusel de banners** administrable, filas de destacados,
-  **lo más vendido** (ranking real de ventas) y ofertas — sin catálogo embutido.
+- Inicio editorial: **hero con carrusel de banners** administrable (estilo "producto con
+  texto" sobre círculo, con burbuja de descuento, o imagen completa), franja de beneficios,
+  marcas, destacados, **lo más vendido** (ranking real de ventas) y ofertas — sin catálogo embutido.
 - Navegación tipo supermercado: **mega-menú** de categorías con subcategorías y
   **buscador** con **autocompletado en vivo**, historial de búsquedas y resultados
   **tolerantes a la separación** (escribir "camposur" encuentra la marca "Campo Sur").
@@ -58,31 +60,36 @@ del ID token en el servidor). Cloudinary + Sharp para imágenes y Brandfetch par
   orden, paginación, **píldoras contextuales** que bajan al siguiente nivel de la
   taxonomía y **sidebar de filtros** (marcas, rango de precio y atributos, calculados
   por facetas del servidor).
-- Ficha de producto con galería, **panel de compra sticky**, **reseñas y calificaciones**,
+- Ficha de producto minimalista: galería con **miniaturas flotantes** a un costado,
+  **panel de compra sticky**, descripción y datos del producto, **reseñas y calificaciones**,
   y filas con scroll de **productos similares** y "te podrían interesar".
 - **Barra de progreso** de carga ligada a la actividad de red real, y navegación que
   **precarga la ficha** antes de mostrarla (sin páginas a medio cargar).
 - **Reseñas con compra verificada**: solo califica quien compró el producto; el promedio y
   las estrellas se ven también en las tarjetas del catálogo.
-- **Favoritos** (lista de deseos por cuenta): corazón en tarjetas y ficha, con página propia.
+- **Favoritos** (lista de deseos por cuenta): corazón en tarjetas y ficha, con página propia
+  en formato compacto (agregar al carrito o quitar desde la fila).
 - **Modal de acceso**: el login/registro se abre sobre la misma página (sin navegar), con un
   mensaje según la acción y reanudándola al iniciar sesión.
-- Carrito persistente (`localStorage`) con deshacer y drawer accesible.
+- Carrito persistente (`localStorage`) con deshacer, barra de **envío gratis** y drawer accesible.
 - **Checkout** en dos pasos (retiro o despacho), cotización en vivo y pago iniciado desde el
   servidor; si falta stock, muestra qué productos y permite **ajustar las cantidades en línea**.
 - Cuentas de cliente: registro/login (correo o Google), recuperación de contraseña por
-  enlace de un solo uso (también para el staff), **panel
-  con resumen**, direcciones, favoritos, historial y detalle de pedidos.
-- **Boletín** con suscripción desde el footer y baja con un clic, y footer con efecto
-  cortina (parallax en escritorio, respeta `prefers-reduced-motion`).
+  enlace de un solo uso (también para el staff), **área de cuenta** con resumen,
+  direcciones, favoritos, datos y seguridad, historial y detalle de pedidos.
+- **Páginas informativas** (Cómo comprar, Preguntas frecuentes, Sobre nosotros, términos y
+  privacidad) editables desde el panel en Markdown, y una página 404 propia.
+- **Boletín** con suscripción desde el footer y baja con un clic; el footer muestra las
+  redes de la tienda que se configuran en el panel (Identidad).
 - Responsive, con foco visible y navegación por teclado.
 
 ### 🔐 Panel de administración
+Interfaz clara y minimalista, con barra lateral y pensada para escritorio y tablet.
 Resumen (KPIs, gráficos SVG sin librerías), Pedidos (comanda + CSV), Productos
 (con **taxonomía de 3 niveles asignable** por producto y atributos por categoría),
 Inventario (con bitácora de movimientos), Clientes, Categorías (**taxonomía de 3
 niveles + atributos configurables**), Marcas, Envíos, Identidad, Contenido (Markdown),
-Banners, **Reseñas** (moderación) y Equipo. Control por rol (`ADMIN` / `OPERADOR`).
+Banners, **Reseñas** (moderación), Equipo y Cuenta propia. Control por rol (`ADMIN` / `OPERADOR`).
 
 ### ⚙️ API propia (garantías del servidor)
 - Los **montos, descuentos, envío y stock los recalcula el servidor**: el cliente

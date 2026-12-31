@@ -477,7 +477,11 @@ export default function PaginaCatalogo({ categorias = [] }) {
             <p className={styles.estado} role="alert">{error}</p>
           ) : productos.length === 0 ? (
             <div className={styles.vacio}>
-              <p>No encontramos productos con estos filtros.</p>
+              <p>
+                {modo === "buscar" && !hayFiltros
+                  ? `No encontramos resultados para “${consulta}”. Prueba con otra palabra.`
+                  : "No encontramos productos con estos filtros."}
+              </p>
               {hayFiltros ? (
                 <button type="button" className={styles.volver} onClick={limpiarFiltros}>
                   Quitar filtros

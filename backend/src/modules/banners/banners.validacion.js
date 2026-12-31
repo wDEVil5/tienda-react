@@ -14,7 +14,12 @@ const enlaceOpcional = z.preprocess(
     const texto = String(valor).trim()
     return texto === '' ? null : texto
   },
-  z.string().max(500).nullable(),
+  z
+    .string()
+    .max(500)
+    // Solo http(s) o ruta interna: un "javascript:..." acabaría en un href público.
+    .regex(/^(https?:\/\/|\/(?!\/))/i, 'Usa una URL https:// o una ruta interna.')
+    .nullable(),
 )
 
 // Texto opcional corto (etiqueta, texto del botón): "" → null.

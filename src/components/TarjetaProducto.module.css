@@ -6,11 +6,8 @@
   height: 100%;
   min-width: 0;
   background: transparent;
-  transition: transform 0.2s ease;
-}
-
-.tarjeta:hover {
-  transform: translateY(-2px);
+  /* Sin "levantar" la tarjeta al pasar el mouse: al mover el botón (que ahora está
+     en el borde inferior) el cursor quedaba fuera y el hover parpadeaba. */
 }
 
 .imagenWrap {
@@ -67,14 +64,16 @@
 }
 
 .nombre {
+  margin: 0;
+  color: #172942;
   font-size: 15px;
-  font-weight: 500;
-  line-height: 1.38;
-  /* El espacio de tres líneas conserva una grilla estable con nombres reales. */
-  min-height: 4.14em;
+  font-weight: 600;
+  line-height: 1.35;
+  /* Dos líneas reservadas: la grilla queda estable con nombres de largo distinto. */
+  min-height: 2.7em;
   overflow: hidden;
   display: -webkit-box;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
 }
 
@@ -91,10 +90,14 @@
   display: flex;
   align-items: center;
   gap: 5px;
-  /* Va justo debajo del botón (que ya está anclado al fondo con margin-top:auto). */
-  margin-top: 10px;
+  margin: 10px 0 0;
   color: #f5a623; /* estrella ámbar de calificación */
   font-size: 13px;
+}
+
+.calificacionConteo {
+  color: #8490a0;
+  font-size: 12px;
 }
 
 .calificacionPromedio {
@@ -103,29 +106,18 @@
   font-weight: 600;
 }
 
-/* Sin reseñas: estrella apagada + texto tenue. */
-.sinCalificar {
-  color: #c3c9d3;
-}
-
-.textoSinCalificar {
-  color: var(--color-texto-suave, #7a756c);
-  font-size: 13px;
-  font-weight: 600;
-}
-
-/* Precio comercial primero; marca y nombre describen después el producto. */
+/* Marca y nombre arriba; el precio cierra el bloque, junto al botón. */
 .precios {
   display: flex;
   align-items: baseline;
   flex-wrap: wrap;
-  gap: 5px 8px;
+  gap: 2px 8px;
   line-height: 1.15;
 }
 
 .precioAntes {
-  font-size: 11.5px;
-  color: var(--color-texto-tenue);
+  font-size: 13px;
+  color: #8490a0;
   text-decoration: line-through;
 }
 
@@ -140,33 +132,19 @@
 }
 
 .precioUnidad {
-  color: var(--color-texto-suave);
+  margin: -2px 0 12px;
+  min-height: 1.2em;
+  color: #8490a0;
   font-size: 12px;
   font-weight: 500;
-}
-
-.ofertaInfo {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-  /* Reservada aunque no haya oferta, para alinear las filas siguientes. */
-  min-height: 18px;
-}
-
-.ahorro {
-  padding: 2px 6px;
-  border-radius: 6px;
-  background: #fdecec;
-  color: #d64545;
-  font-size: 10.5px;
-  font-weight: 700;
+  line-height: 1.2;
 }
 
 .marca {
-  color: var(--color-texto-2);
+  margin: 0;
+  color: #8490a0;
   font-size: var(--type-caption);
-  font-weight: 700;
+  font-weight: 500;
   line-height: 1.2;
   /* Reservada aunque el producto no tenga marca (espacio en blanco). */
   min-height: 1.2em;
@@ -215,24 +193,33 @@
 .boton {
   width: 100%;
   margin-top: auto;
-  height: 46px;
+  height: 44px;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 0 16px;
-  background-color: #3158c9;
-  color: #fff;
+  background-color: #eef2fd;
+  color: #3158c9;
   border: none;
   border-radius: 12px;
   font: inherit;
   font-size: 15px;
   font-weight: 600;
   cursor: pointer;
-  transition: background-color 0.2s ease, transform 0.1s ease;
+  /* Sin transición de color: al animar fondo y texto a la vez, a mitad de camino
+     texto y fondo son casi del mismo azul y el rótulo "parpadea". Cambia al instante. */
+  transition: transform 0.1s ease;
 }
 
+/* Discreto en reposo (4 botones por fila no deben hacer una pared azul); sólido al apuntar. */
 .boton:hover {
-  background-color: #284aae;
+  background-color: #3158c9;
+  color: #fff;
+}
+
+.boton:focus-visible {
+  outline: 2px solid #3158c9;
+  outline-offset: 2px;
 }
 
 .boton:active {
@@ -247,13 +234,11 @@
     font-size: 13px;
   }
   .precio { font-size: 18px; }
-  .precioUnidad { font-size: 10.5px; }
-  .ofertaInfo { gap: 4px; }
-  .ahorro,
-  .precioAntes { font-size: 9.5px; }
+  .precioAntes { font-size: 11px; }
+  .precioUnidad { font-size: 10.5px; margin-bottom: 10px; }
   .marca { font-size: 11px; }
   .nombre {
-    min-height: 3.96em;
+    min-height: 2.64em;
     font-size: 13px;
     line-height: 1.32;
   }

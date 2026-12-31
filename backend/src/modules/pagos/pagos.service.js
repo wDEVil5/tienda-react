@@ -10,6 +10,11 @@ function pasarelaPorDefecto() {
   if (process.env.MP_ACCESS_TOKEN) {
     return crearPasarelaMercadoPago({ accessToken: process.env.MP_ACCESS_TOKEN })
   }
+  // La falsa acepta "pagado" sin verificar nada: en producción un token olvidado
+  // no puede degradarse en silencio a ella; mejor que el arranque falle.
+  if (process.env.NODE_ENV === 'production') {
+    throw new Error('Falta MP_ACCESS_TOKEN: en producción no se permite la pasarela de pago falsa.')
+  }
   return crearPasarelaFalsa()
 }
 

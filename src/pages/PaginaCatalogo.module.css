@@ -1,5 +1,9 @@
 .pagina {
-  font-family: var(--font-ui);
+  /* El catálogo usaba el verde antiguo de marca: se remapea al azul del rediseño. */
+  --bnv-verde: #3158c9;
+  --bnv-verde-claro: #284aae;
+  --bnv-borde: #e6e8ec;
+  font-family: var(--font-nav);
   color: var(--bnv-tinta);
   padding-bottom: var(--e-2xl);
 }
@@ -79,9 +83,9 @@
 .orden select {
   min-height: 40px;
   padding: 0 34px 0 14px;
-  border: 1px solid #8d918d;
-  border-radius: var(--radio-control);
-  background: #fff;
+  border: 1px solid #e6e8ec;
+  border-radius: 12px;
+  background-color: #f4f5f7;
   font: inherit;
   font-size: 14px;
   color: var(--bnv-tinta);
@@ -195,9 +199,9 @@
   width: 100%;
   padding: 0 0 8px;
   border: none;
-  font-size: 14px;
-  font-weight: 600;
-  color: var(--bnv-tinta);
+  font-size: 15px;
+  font-weight: 700;
+  color: #172942;
   border-bottom: 1px solid var(--bnv-borde);
   background: none;
   font-family: inherit;
@@ -222,27 +226,60 @@
   align-items: center;
   justify-content: space-between;
   min-height: 48px;
-  padding: 0 12px;
-  border: 1px solid var(--bnv-borde);
-  border-radius: 10px;
-  color: var(--bnv-texto-2);
+  padding: 0 14px;
+  border-radius: 12px;
+  background: #f4f5f7;
+  color: #172942;
   font-size: var(--type-small);
+  font-weight: 500;
   cursor: pointer;
+  transition: background-color 0.15s ease;
 }
+.ofertasFiltro:hover {
+  background: #eef0f3;
+}
+/* Interruptor: el mismo <input type="checkbox">, dibujado como switch. */
 .ofertasFiltro input {
-  width: 36px;
-  height: 20px;
+  position: relative;
+  width: 38px;
+  height: 22px;
   margin: 0;
-  accent-color: var(--bnv-verde);
+  flex-shrink: 0;
+  appearance: none;
+  border-radius: 999px;
+  background: #cfd5de;
   cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+.ofertasFiltro input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgba(23, 41, 66, 0.25);
+  transition: transform 0.2s ease;
+}
+.ofertasFiltro input:checked {
+  background: var(--bnv-verde);
+}
+.ofertasFiltro input:checked::after {
+  transform: translateX(16px);
+}
+.ofertasFiltro input:focus-visible {
+  outline: 2px solid var(--bnv-verde);
+  outline-offset: 2px;
 }
 .buscarMarca {
   width: 100%;
-  min-height: 36px;
-  padding: 0 10px;
-  border: 1px solid var(--bnv-borde);
-  border-radius: 8px;
-  background: #fff;
+  min-height: 40px;
+  padding: 0 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background: #f4f5f7;
   color: var(--bnv-tinta);
   font: inherit;
   font-size: 13px;
@@ -261,21 +298,36 @@
   display: flex;
   align-items: center;
   gap: 9px;
-  padding: 6px 4px;
-  border-radius: 6px;
+  padding: 8px 8px;
+  border-radius: 10px;
   font-size: var(--type-small);
-  color: var(--bnv-texto-2);
+  color: #172942;
   cursor: pointer;
 }
 .opcion:hover {
-  background: var(--bnv-neblina);
+  background: #f4f5f7;
 }
+/* Casilla propia: redondeada, azul con marca blanca al activarse. */
 .opcion input {
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
+  margin: 0;
   flex-shrink: 0;
-  accent-color: var(--bnv-verde);
+  appearance: none;
+  border: 1.5px solid #cfd5de;
+  border-radius: 6px;
+  background: #fff center / 12px no-repeat;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.opcion input:checked {
+  border-color: var(--bnv-verde);
+  background-color: var(--bnv-verde);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+.opcion input:focus-visible {
+  outline: 2px solid var(--bnv-verde);
+  outline-offset: 2px;
 }
 .opcionNombre {
   flex: 1;
@@ -285,7 +337,7 @@
   white-space: nowrap;
 }
 .opcionConteo {
-  color: var(--bnv-tenue);
+  color: #8490a0;
   font-size: 12px;
 }
 .atributoFaceta {
@@ -384,6 +436,7 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  text-align: center;
   gap: 14px;
   padding: 56px 0;
   color: var(--bnv-texto-2);

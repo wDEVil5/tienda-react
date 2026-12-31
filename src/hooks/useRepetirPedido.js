@@ -18,6 +18,9 @@ export function useRepetirPedido() {
     disponibles.forEach((item) => agregarAlCarrito(item.productoActual, item.cantidad));
     mostrarAviso(
       `${disponibles.length} ${disponibles.length === 1 ? "producto se agregó" : "productos se agregaron"} al carrito`,
+      null,
+      "exito",
+      { verCarrito: true },
     );
     return true;
   };

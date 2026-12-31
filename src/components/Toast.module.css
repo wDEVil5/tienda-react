@@ -1,112 +1,213 @@
+/* Aviso flotante: tarjeta blanca con miniatura (o medallón), texto y una acción.
+   Una barra fina abajo muestra cuánto falta para que desaparezca. */
 .toast {
   position: fixed;
-  bottom: var(--e-2xl);
-  left: var(--e-2xl); /* abajo a la izquierda (handoff §8.3) */
+  bottom: 24px;
+  left: 24px;
   z-index: 1100; /* por encima del carrito (1000) */
 
   display: flex;
   align-items: center;
-  gap: var(--e-sm);
-  padding: var(--e-md) var(--e-lg);
+  gap: 14px;
+  width: min(380px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 14px 16px;
+  overflow: hidden;
 
-  background-color: var(--color-texto);
-  color: #fff;
-  border-radius: var(--radio-caja);
-  box-shadow: 0 8px 24px rgba(28, 27, 24, 0.22);
-  font-size: var(--type-small);
+  border: 1px solid #e6e8ec;
+  border-radius: 16px;
+  background: #fff;
+  color: #172942;
+  box-shadow: 0 14px 36px rgba(23, 41, 66, 0.16);
+  font-family: var(--font-nav);
 
-  animation: entrar 0.25s ease;
+  animation: entrar 0.3s cubic-bezier(0.22, 0.8, 0.24, 1);
 }
 
 @keyframes entrar {
   from {
     opacity: 0;
-    transform: translateY(1rem);
+    transform: translateY(14px) scale(0.98);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: translateY(0) scale(1);
   }
 }
 
-.icono {
-  color: var(--color-acento-claro); /* verde claro: éxito sobre fondo oscuro */
-  font-size: 16px;
+.miniaturaWrap {
+  display: grid;
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  place-items: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f1f2f4;
 }
 
-/* Para el toast de "eliminado" el verde no pega: color neutro claro. */
-.iconoAccion {
-  color: var(--color-sobre-oscuro);
+.miniatura {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  mix-blend-mode: multiply;
 }
 
-/* Sin stock y cantidades parciales no son confirmaciones: usan un aviso cálido
-   para diferenciarse del check verde sin volver el mensaje alarmista. */
-.iconoAdvertencia {
-  color: var(--color-oferta);
+.medallon {
+  display: grid;
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  place-items: center;
+  border-radius: 50%;
+  background: #e8f6ef;
+  color: #2f9e6e;
+  font-size: 20px;
 }
 
-/* Botón dentro del toast ("Deshacer"), sobre el fondo oscuro. */
-.accion {
-  margin-left: var(--e-sm);
-  border: none;
-  background: transparent;
-  color: var(--color-acento-claro);
-  font-family: inherit;
-  font-size: var(--type-caption);
+/* "Eliminado": neutro. Advertencias (sin stock, cantidad parcial): rojo suave. */
+.medallonAccion {
+  background: #f1f2f4;
+  color: #586575;
+}
+
+.medallonAdvertencia {
+  background: #fdecec;
+  color: #d64545;
+}
+
+.cuerpo {
+  display: flex;
+  min-width: 0;
+  flex: 1;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.titulo {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  color: #2f9e6e;
+  font-size: 12px;
   font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.02em;
+}
+
+.iconoTitulo {
+  font-size: 14px;
+}
+
+.texto {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: #172942;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.accion {
+  flex-shrink: 0;
+  padding: 9px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: #eef2fd;
+  color: #3158c9;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
   cursor: pointer;
-  padding: 0;
+  transition: background-color 0.15s ease;
 }
 
 .accion:hover {
-  text-decoration: underline;
+  background: #dfe7fb;
 }
 
-.texto strong {
-  font-weight: 600;
+.accion:focus-visible {
+  outline: 2px solid #3158c9;
+  outline-offset: 2px;
 }
 
-/* En el drawer el toast participa del flujo entre productos y resumen. Así no
-   flota sobre cantidades, precios ni el botón de pago. */
+/* Barra de tiempo: dura lo mismo que el temporizador de Toast.jsx (2,6 s; 5 s con acción). */
+.barra {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 3px;
+  background: #3158c9;
+  opacity: 0.55;
+  transform-origin: left;
+  animation: consumir 2.6s linear forwards;
+}
+
+.barraLarga {
+  animation-duration: 5s;
+}
+
+@keyframes consumir {
+  from {
+    transform: scaleX(1);
+  }
+  to {
+    transform: scaleX(0);
+  }
+}
+
+/* En el drawer el aviso ("Deshacer") va en el flujo, entre productos y resumen:
+   así no flota sobre cantidades, precios ni el botón de pago. */
 .toastCarrito {
-  position: static;
+  position: relative;
+  inset: auto; /* anula left/bottom del flotante: relative los desplazaría */
   width: auto;
-  min-height: 50px;
-  margin: var(--e-md) var(--e-lg) 0;
-  padding: var(--e-md) var(--e-lg);
-  border-radius: var(--radio-control);
+  margin: 12px 24px 0;
+  padding: 12px 14px;
+  border: 0;
+  background: #f1f2f4;
   box-shadow: none;
   flex-shrink: 0;
+  animation: none;
 }
 
-.toastCarrito .texto {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
+.toastCarrito .medallon {
+  width: 32px;
+  height: 32px;
+  background: #fff;
+  font-size: 16px;
 }
 
 .toastCarrito .accion {
-  margin-left: auto;
-  flex-shrink: 0;
-  text-transform: none;
-  letter-spacing: 0;
-  font-size: var(--type-small);
+  background: transparent;
+  padding: 6px 4px;
 }
 
-/* Respetar a quien prefiere menos movimiento. */
+.toastCarrito .barra {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .toast {
     animation: none;
   }
+  .barra {
+    animation: none;
+    transform: scaleX(0);
+  }
 }
 
 @media (max-width: 480px) {
-  .toast {
-    left: var(--e-md);
-    right: var(--e-md);
-    bottom: var(--e-md);
+  /* Centrado y a todo el ancho útil, sobre el borde inferior. */
+  .toast:not(.toastCarrito) {
+    right: 16px;
+    bottom: 16px;
+    left: 16px;
+    width: auto;
+  }
+  .toastCarrito {
+    width: auto;
+    margin: 12px 16px 0;
   }
 }

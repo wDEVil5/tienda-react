@@ -374,7 +374,7 @@ function App() {
 
       {/* Los avisos normales siguen flotando siempre. Al borrar dentro del
           drawer, solo el aviso con "Deshacer" se mueve al carrito. */}
-      <Toast ocultarSiAccion={carritoAbierto} />
+      <Toast ocultarSiAccion={carritoAbierto} onVerCarrito={() => setCarritoAbierto(true)} />
 
       {!esCheckout && !esPantallaPrivada && (
         <Footer

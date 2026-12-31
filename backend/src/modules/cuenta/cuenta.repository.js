@@ -30,12 +30,20 @@ export function crearRepositorioCuenta(db = prisma) {
       })
     },
 
-    // Fusión por email: enlaza la cuenta existente con su Google sin tocar la
-    // contraseña. A partir de aquí el cliente puede entrar por ambos caminos.
-    enlazarGoogle(id, googleId) {
-      return db.cliente.update({
-        where: { id },
-        data: { googleId },
+    // Fusión por email: el registro por contraseña no verifica el correo, así que
+    // quien lo registró primero podría no ser su dueño. Google sí lo verificó:
+    // al enlazar se descarta la contraseña previa y se cierran sus sesiones (el
+    // dueño real puede fijar otra con "recuperar contraseña").
+    enlazarGoogle(id, googleId, ahora = new Date()) {
+      return db.$transaction(async (tx) => {
+        await tx.sesionCliente.updateMany({
+          where: { clienteId: id, revocadaEn: null },
+          data: { revocadaEn: ahora },
+        })
+        return tx.cliente.update({
+          where: { id },
+          data: { googleId, passwordHash: null },
+        })
       })
     },
 

@@ -50,6 +50,7 @@ function ProductoDetalle({ productos }) {
     (productoActual) =>
       productoActual.slug === slug || String(productoActual.id) === slug,
   );
+  const [detallesAbiertos, setDetallesAbiertos] = useState(false);
   const [detalleRemoto, setDetalleRemoto] = useState({
     slug: null,
     producto: null,
@@ -395,14 +396,34 @@ function ProductoDetalle({ productos }) {
           </section>
 
           {detalles.length > 0 && (
-            <dl className={styles.detallesProducto}>
-              {detalles.map(({ etiqueta, valor }) => (
-                <div key={etiqueta} className={styles.detalleProducto}>
-                  <dt>{etiqueta}</dt>
-                  <dd>{valor}</dd>
+            <div className={styles.detallesDesplegable}>
+              <button
+                type="button"
+                className={styles.detallesResumen}
+                aria-expanded={detallesAbiertos}
+                aria-controls="detalles-producto"
+                onClick={() => setDetallesAbiertos((abierto) => !abierto)}
+              >
+                Detalles del producto
+              </button>
+              {/* inert: cerrado, su contenido no recibe foco ni lo lee el lector de pantalla. */}
+              <div
+                id="detalles-producto"
+                className={`${styles.detallesPanel} ${detallesAbiertos ? styles.detallesPanelAbierto : ""}`}
+                inert={detallesAbiertos ? undefined : ""}
+              >
+                <div className={styles.detallesInterior}>
+                  <dl className={styles.detallesProducto}>
+                    {detalles.map(({ etiqueta, valor }) => (
+                      <div key={etiqueta} className={styles.detalleProducto}>
+                        <dt>{etiqueta}</dt>
+                        <dd>{valor}</dd>
+                      </div>
+                    ))}
+                  </dl>
                 </div>
-              ))}
-            </dl>
+              </div>
+            </div>
           )}
 
           {sugeridos.length > 0 && (

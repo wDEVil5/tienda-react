@@ -332,7 +332,7 @@ a.marcaLink:hover {
 /* Acciones secundarias: dos botones iguales, con contorno fino. */
 .accionesSecundarias {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 10px;
   width: 100%;
 }
@@ -341,8 +341,9 @@ a.marcaLink:hover {
   align-items: center;
   justify-content: center;
   gap: 8px;
+  min-width: 0;
   min-height: 46px;
-  padding: 0 12px;
+  padding: 6px 12px;
   border: 1px solid #e6e8ec;
   border-radius: 12px;
   background: transparent;
@@ -350,7 +351,8 @@ a.marcaLink:hover {
   font: inherit;
   font-size: 14px;
   font-weight: 500;
-  white-space: nowrap;
+  line-height: 1.2;
+  text-align: center;
   cursor: pointer;
   transition: border-color 0.15s ease, background-color 0.15s ease, color 0.15s ease;
 }
@@ -397,14 +399,76 @@ a.marcaLink:hover {
 }
 
 /* Datos opcionales del catálogo: cada campo se omite si no está disponible. */
+.detallesDesplegable {
+  width: 100%;
+  border-top: 1px solid #e6e8ec;
+  border-bottom: 1px solid #e6e8ec;
+}
+.detallesResumen {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  border: 0;
+  background: none;
+  color: #172942;
+  font: inherit;
+  font-size: 18px;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+.detallesResumen::after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  flex-shrink: 0;
+  margin-right: 4px;
+  border-right: 2px solid #586575;
+  border-bottom: 2px solid #586575;
+  transform: translateY(-2px) rotate(45deg);
+  transition: transform 0.3s ease;
+}
+.detallesResumen[aria-expanded="true"]::after {
+  transform: translateY(2px) rotate(-135deg);
+}
+.detallesResumen:focus-visible {
+  outline: 2px solid #3158c9;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+/* Altura animada sin medirla: la fila del grid pasa de 0fr a 1fr (funciona en Safari). */
+.detallesPanel {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition: grid-template-rows 0.3s ease, opacity 0.25s ease, visibility 0s linear 0.3s;
+}
+.detallesPanelAbierto {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+}
+.detallesInterior {
+  min-height: 0;
+  overflow: hidden;
+}
+@media (prefers-reduced-motion: reduce) {
+  .detallesPanel,
+  .detallesResumen::after {
+    transition: none;
+  }
+}
 .detallesProducto {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   width: 100%;
   margin: 0;
-  padding: 28px 0;
-  border-top: 1px solid #e6e8ec;
-  border-bottom: 1px solid #e6e8ec;
+  padding: 4px 0 28px;
   gap: 24px;
 }
 .detalleProducto dt {
@@ -503,7 +567,7 @@ a.marcaLink:hover {
   }
   .detallesProducto {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    padding: 22px 0;
+    padding: 2px 0 24px;
     gap: 20px;
   }
 }

@@ -17,7 +17,6 @@ function TarjetaProducto({ producto }) {
     const descuento = enOferta
         ? Math.round((1 - producto.precio / producto.precioAnterior) * 100)
         : 0;
-    const ahorro = enOferta ? producto.precioAnterior - producto.precio : 0;
     const precioPorUnidad = producto.precioPorUnidad
         ? `$${producto.precioPorUnidad.monto.toLocaleString("es-CL")} x ${producto.precioPorUnidad.unidad}`
         : null;
@@ -49,25 +48,7 @@ function TarjetaProducto({ producto }) {
             </div>
 
             <div className={styles.info}>
-                <div className={styles.precios}>
-                    <span className={styles.precio}>
-                        {"$\u202F"}{producto.precio.toLocaleString("es-CL")}
-                    </span>
-                    {precioPorUnidad && <span className={styles.precioUnidad}>{precioPorUnidad}</span>}
-                </div>
-                {/* Fila de oferta SIEMPRE presente (vac\u00EDa si no hay oferta) para
-                    que todas las tarjetas alineen sus filas siguientes. */}
-                <div className={styles.ofertaInfo}>
-                    {enOferta && (
-                        <>
-                            <span className={styles.precioAntes}>
-                                {"$\u202F"}{producto.precioAnterior.toLocaleString("es-CL")}
-                            </span>
-                            <span className={styles.ahorro}>Ahorras ${ahorro.toLocaleString("es-CL")}</span>
-                        </>
-                    )}
-                </div>
-                {/* Marca SIEMPRE presente (espacio reservado si no hay marca). */}
+                {/* Marca y nombre primero (reservan su espacio para alinear la grilla). */}
                 <p className={styles.marca}>{producto.marca?.nombre ?? "\u00A0"}</p>
                 <h3 className={styles.nombre}>
                     <Link
@@ -77,6 +58,18 @@ function TarjetaProducto({ producto }) {
                         {producto.nombre}
                     </Link>
                 </h3>
+                <div className={styles.precios}>
+                    <span className={styles.precio}>
+                        {"$\u202F"}{producto.precio.toLocaleString("es-CL")}
+                    </span>
+                    {enOferta && (
+                        <span className={styles.precioAntes}>
+                            {"$\u202F"}{producto.precioAnterior.toLocaleString("es-CL")}
+                        </span>
+                    )}
+                </div>
+                {/* Siempre presente (vacío si no hay dato) para alinear el botón. */}
+                <p className={styles.precioUnidad}>{precioPorUnidad ?? "\u00A0"}</p>
                 <button
                     type="button"
                     className={styles.boton}
@@ -85,15 +78,12 @@ function TarjetaProducto({ producto }) {
                 >
                     Agregar
                 </button>
-                {producto.resenas?.conteo > 0 && producto.resenas.promedio !== null ? (
+                {/* Estrellas solo si hay reseñas: "sin calificar" repetido era ruido. */}
+                {producto.resenas?.conteo > 0 && producto.resenas.promedio !== null && (
                     <p className={styles.calificacion}>
                         <i className="fa-solid fa-star" aria-hidden="true"></i>
                         <span className={styles.calificacionPromedio}>{producto.resenas.promedio.toFixed(1)}</span>
-                    </p>
-                ) : (
-                    <p className={`${styles.calificacion} ${styles.sinCalificar}`}>
-                        <i className="fa-solid fa-star" aria-hidden="true"></i>
-                        <span className={styles.textoSinCalificar}>Producto sin calificar</span>
+                        <span className={styles.calificacionConteo}>({producto.resenas.conteo})</span>
                     </p>
                 )}
             </div>

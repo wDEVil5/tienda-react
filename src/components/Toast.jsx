@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import styles from "./Toast.module.css";
 import { useCarritoContext } from "../context/CarritoContext.jsx";
 import Icono from "./Icono.jsx";
+import ImagenProducto from "./ImagenProducto.jsx";
 
 const DURACION_MS = 2600; // aviso simple
 const DURACION_ACCION_MS = 5000; // con botón: más tiempo para reaccionar
@@ -10,6 +11,7 @@ function Toast({
   ubicacion = "global",
   soloAccion = false,
   ocultarSiAccion = false,
+  onVerCarrito,
 }) {
   const { aviso, descartarAviso } = useCarritoContext();
   const visible =
@@ -45,21 +47,34 @@ function Toast({
       : "checkCirculo";
 
   return (
+    // key: un aviso nuevo remonta el toast y reinicia la entrada y la barra de tiempo.
     <div
+      key={aviso.key}
       className={`${styles.toast} ${ubicacion === "carrito" ? styles.toastCarrito : ""}`}
       role={esAdvertencia ? "alert" : "status"}
     >
-      <Icono
-        nombre={icono}
-        className={`${styles.icono} ${
-          aviso.accion
-            ? styles.iconoAccion
-            : esAdvertencia
-              ? styles.iconoAdvertencia
-              : ""
-        }`}
-      />
-      <span className={styles.texto}>{aviso.mensaje}</span>
+      {aviso.imagen ? (
+        <span className={styles.miniaturaWrap}>
+          <ImagenProducto className={styles.miniatura} src={aviso.imagen} alt="" />
+        </span>
+      ) : (
+        <span
+          className={`${styles.medallon} ${
+            aviso.accion ? styles.medallonAccion : esAdvertencia ? styles.medallonAdvertencia : ""
+          }`}
+        >
+          <Icono nombre={icono} />
+        </span>
+      )}
+      <div className={styles.cuerpo}>
+        {aviso.titulo && (
+          <span className={styles.titulo}>
+            <Icono nombre="checkCirculo" className={styles.iconoTitulo} />
+            {aviso.titulo}
+          </span>
+        )}
+        <span className={styles.texto}>{aviso.mensaje}</span>
+      </div>
       {aviso.accion && (
         <button
           className={styles.accion}
@@ -71,6 +86,21 @@ function Toast({
           {aviso.accion.texto}
         </button>
       )}
+      {aviso.verCarrito && onVerCarrito && (
+        <button
+          className={styles.accion}
+          onClick={() => {
+            descartarAviso();
+            onVerCarrito();
+          }}
+        >
+          Ver carrito
+        </button>
+      )}
+      <span
+        className={`${styles.barra} ${aviso.accion ? styles.barraLarga : ""}`}
+        aria-hidden="true"
+      />
     </div>
   );
 }

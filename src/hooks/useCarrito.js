@@ -106,8 +106,9 @@ export function useCarrito() {
   // opcional permite restaurar un ítem eliminado sin persistir un historial completo.
   const [aviso, setAviso] = useState(null);
   const descartarAviso = () => setAviso(null);
-  const mostrarAviso = (mensaje, accion = null, tipo = "exito") =>
-    setAviso({ mensaje, key: Date.now(), accion, tipo });
+  // `extra` (opcional): titulo, imagen y verCarrito para el aviso de "agregado".
+  const mostrarAviso = (mensaje, accion = null, tipo = "exito", extra = {}) =>
+    setAviso({ mensaje, key: Date.now(), accion, tipo, ...extra });
 
   // Funciones "envoltorio" traducen una intención a una acción y la despachan.
   // Quien usa el hook no necesita saber que por dentro hay un reducer.
@@ -129,13 +130,15 @@ export function useCarrito() {
 
     const cantidadAceptada = stockConocido ? Math.min(cantidad, disponible) : cantidad;
     dispatch({ type: "AGREGAR", producto, cantidad: cantidadAceptada });
-    mostrarAviso(
-      cantidadAceptada < cantidad
-        ? `Solo quedan ${cantidadAceptada} unidades de ${producto.nombre}`
-        : `${producto.nombre} se agregó al carrito`,
-      null,
-      cantidadAceptada < cantidad ? "advertencia" : "exito",
-    );
+    if (cantidadAceptada < cantidad) {
+      mostrarAviso(`Solo quedan ${cantidadAceptada} unidades de ${producto.nombre}`, null, "advertencia");
+    } else {
+      mostrarAviso(producto.nombre, null, "exito", {
+        titulo: "Agregado al carrito",
+        imagen: producto.imagen,
+        verCarrito: true,
+      });
+    }
   };
 
   // Guardamos el ítem y su posición ANTES de borrarlo, para poder devolverlo

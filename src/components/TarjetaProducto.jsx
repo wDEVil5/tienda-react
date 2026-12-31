@@ -48,8 +48,22 @@ function TarjetaProducto({ producto }) {
             </div>
 
             <div className={styles.info}>
-                {/* Marca y nombre primero (reservan su espacio para alinear la grilla). */}
-                <p className={styles.marca}>{producto.marca?.nombre ?? "\u00A0"}</p>
+                {/* Marca (izq.) y calificación (der.) en una sola línea: la línea ya está
+                    reservada, así que las estrellas no agregan altura a la tarjeta. */}
+                <div className={styles.cabecera}>
+                    <p className={styles.marca}>{producto.marca?.nombre ?? "\u00A0"}</p>
+                    {/* Estrellas solo si hay reseñas: "sin calificar" repetido era ruido. */}
+                    {producto.resenas?.conteo > 0 && producto.resenas.promedio !== null && (
+                        <span
+                            className={styles.calificacion}
+                            aria-label={`Calificación ${producto.resenas.promedio.toFixed(1)} de 5, ${producto.resenas.conteo} reseñas`}
+                        >
+                            <i className="fa-solid fa-star" aria-hidden="true"></i>
+                            <span className={styles.calificacionPromedio}>{producto.resenas.promedio.toFixed(1)}</span>
+                            <span className={styles.calificacionConteo}>({producto.resenas.conteo})</span>
+                        </span>
+                    )}
+                </div>
                 <h3 className={styles.nombre}>
                     <Link
                         to={`/producto/${slugProducto}`}
@@ -78,14 +92,6 @@ function TarjetaProducto({ producto }) {
                 >
                     Agregar
                 </button>
-                {/* Estrellas solo si hay reseñas: "sin calificar" repetido era ruido. */}
-                {producto.resenas?.conteo > 0 && producto.resenas.promedio !== null && (
-                    <p className={styles.calificacion}>
-                        <i className="fa-solid fa-star" aria-hidden="true"></i>
-                        <span className={styles.calificacionPromedio}>{producto.resenas.promedio.toFixed(1)}</span>
-                        <span className={styles.calificacionConteo}>({producto.resenas.conteo})</span>
-                    </p>
-                )}
             </div>
         </article>
     );

@@ -321,7 +321,8 @@ function Carrito({ onCerrar, abierto, productos }) {
                 if (confirmado) vaciarCarrito();
               }}
             >
-              Vaciar carrito
+              <Icono nombre="papelera" />
+              Vaciar
             </button>
           </div>
         </div>

@@ -86,23 +86,34 @@
   color: #3158c9;
 }
 
-.calificacion {
+/* Marca a la izquierda, calificación a la derecha, misma línea. */
+.cabecera {
   display: flex;
-  align-items: center;
-  gap: 5px;
-  margin: 10px 0 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.calificacion {
+  display: inline-flex;
+  align-items: baseline;
+  flex: 0 0 auto;
+  gap: 3px;
   color: #f5a623; /* estrella ámbar de calificación */
-  font-size: 13px;
+  font-size: 11px;
+  /* line-height 1: que la línea de estrellas nunca sea más alta que la de la marca. */
+  line-height: 1;
+  white-space: nowrap;
 }
 
 .calificacionConteo {
   color: #8490a0;
-  font-size: 12px;
+  font-size: 11px;
 }
 
 .calificacionPromedio {
-  color: var(--color-texto);
-  font-size: 13px;
+  color: #586575;
+  font-size: 12px;
   font-weight: 600;
 }
 
@@ -148,6 +159,11 @@
   line-height: 1.2;
   /* Reservada aunque el producto no tenga marca (espacio en blanco). */
   min-height: 1.2em;
+  /* Si la marca es larga se recorta: así la calificación nunca baja de línea. */
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 /* Corazón de favoritos: arriba-derecha, no choca con el badge (arriba-izq). */
@@ -188,11 +204,12 @@
   color: var(--color-oferta);
 }
 
-/* Botón de ancho completo bajo el nombre. margin-top:auto lo ancla (junto con la
-   calificación) al fondo de la tarjeta, manteniendo las filas alineadas. */
+/* Botón de ancho completo bajo el nombre. Sin margin-top:auto a propósito: nombre,
+   precios y precio por unidad ya reservan su alto, así que el botón cae alineado
+   en todas las tarjetas sin depender de cómo se estire la tarjeta. */
 .boton {
   width: 100%;
-  margin-top: auto;
+  margin-top: 6px;
   height: 44px;
   display: flex;
   align-items: center;

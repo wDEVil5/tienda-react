@@ -875,12 +875,13 @@
   transition-delay: 0s;
 }
 .menuTitulo {
-  margin-top: 8px;
-  font-family: var(--bnv-mono);
-  font-size: 11px;
-  letter-spacing: 0.1em;
+  margin: 8px 0 4px;
+  font-family: var(--font-nav);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
-  color: var(--bnv-tenue);
+  color: #8490a0;
 }
 .menuCategorias {
   display: flex;
@@ -895,16 +896,17 @@
   line-height: 1.2;
   background: none;
   border: none;
-  border-bottom: 1px solid var(--bnv-borde);
-  font-family: inherit;
-  font-size: 15px;
-  color: var(--bnv-texto-2);
+  border-bottom: 1px solid #e6e8ec;
+  font-family: var(--font-nav);
+  font-size: 16px;
+  font-weight: 500;
+  color: #172942;
   text-align: left;
   text-decoration: none;
   cursor: pointer;
 }
 .menuLink:hover {
-  color: var(--bnv-tinta);
+  color: #3158c9;
 }
 .menuAcceso {
   display: flex;
@@ -917,22 +919,22 @@
   align-items: center;
   justify-content: center;
   flex: 1;
-  height: 46px;
-  border-radius: var(--radio-pill);
-  font-family: inherit;
-  font-size: 14px;
-  font-weight: 500;
+  height: 48px;
+  border-radius: 12px;
+  font-family: var(--font-nav);
+  font-size: 15px;
+  font-weight: 600;
   text-decoration: none;
   cursor: pointer;
 }
 .menuEntrar {
-  border: 1px solid var(--bnv-borde);
-  background: none;
-  color: var(--bnv-tinta);
+  border: none;
+  background-color: #f1f2f4;
+  color: #172942;
 }
 .menuCrear {
   border: none;
-  background-color: var(--bnv-verde-claro);
+  background-color: #3158c9;
   color: #fff;
 }
 
